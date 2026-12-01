@@ -147,6 +147,23 @@ proxyListUrls = [
     'https://www.zdaye.com/free/4/',
     'https://www.zdaye.com/free/5/',
     'https://ip.ihuan.me/',
+    # === 深度报告来源（已验证可访问） ===
+    'https://raw.githubusercontent.com/mzyui/proxy-list/main/all.txt',
+    'https://raw.githubusercontent.com/mzyui/proxy-list/main/socks5.txt',
+    'https://raw.githubusercontent.com/iplocate/free-proxy-list/main/protocols/http.txt',
+    'https://raw.githubusercontent.com/iplocate/free-proxy-list/main/protocols/socks5.txt',
+    'https://raw.githubusercontent.com/proxmint/free-proxy-list/main/proxies/all.txt',
+    'https://raw.githubusercontent.com/proxmint/free-proxy-list/main/proxies/socks4.txt',
+    'https://raw.githubusercontent.com/Thordata/awesome-free-proxy-list/main/proxies/all.txt',
+    'https://raw.githubusercontent.com/gproxynet/free-proxy-list/main/all.txt',
+    'https://raw.githubusercontent.com/databay-labs/free-proxy-list/master/by-country/us/http.txt',
+    'https://raw.githubusercontent.com/FusionProxies/free-proxy-list/main/proxies/all.txt',
+    'https://raw.githubusercontent.com/maximilianfeix/free-proxy-list/main/all.txt',
+    'https://raw.githubusercontent.com/proxy-free/free-proxy-list/main/all.txt',
+    # dahono 免费 API：5,212 存活，带 uptime/延迟，单页 50 条，共 105 页
+    'https://router.dahono.com/api/proxy/free?limit=500&page=1',
+    'https://router.dahono.com/api/proxy/free?limit=500&page=2',
+    'https://router.dahono.com/api/proxy/free?limit=500&page=3',
     # === 纯文本 API ===
     'https://api.proxyscrape.com/v4/free-proxy-list/get?request=display_proxies&proxy_format=protocolipport&format=text',
     'https://www.proxy-list.download/api/v1/get?type=socks4',

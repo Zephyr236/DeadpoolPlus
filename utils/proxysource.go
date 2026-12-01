@@ -28,6 +28,8 @@ func parseProxySource(rawURL, content string) int {
 			return parseGeonodeJSON(content)
 		case strings.Contains(host, "proxyscrape"):
 			return parseProxyScrapeJSON(content)
+		case strings.Contains(host, "dahono.com"):
+			return parseDahonoJSON(content)
 		}
 	}
 	// ip.ihuan.me 的分页 token 是混淆值，必须先于通用表格解析处理
@@ -186,6 +188,48 @@ func parseProxyScrapeJSON(content string) int {
 		if normalized, ok := normalizeProxy(proto + "://" + r.Proxy); ok {
 			addSocks(normalized)
 			count++
+		}
+	}
+	return count
+}
+
+// parseDahonoJSON 解析 router.dahono.com/api/proxy/free。
+// 该源自带存活标记、uptime 与延迟，可直接做质量过滤。
+func parseDahonoJSON(content string) int {
+	var payload struct {
+		Proxies []struct {
+			IP        string   `json:"ip"`
+			Port      int      `json:"port"`
+			Protocols []string `json:"protocols"`
+			Alive     bool     `json:"alive"`
+			Uptime    float64  `json:"uptime_pct"`
+			Latency   int      `json:"latency_ms"`
+		} `json:"proxies"`
+	}
+	if err := json.Unmarshal([]byte(content), &payload); err != nil {
+		return 0
+	}
+	count := 0
+	for _, r := range payload.Proxies {
+		if r.IP == "" || r.Port <= 0 || !r.Alive {
+			continue
+		}
+		if r.Uptime > 0 && r.Uptime < 30 {
+			continue
+		}
+		if r.Latency > 0 && r.Latency > 3000 {
+			continue
+		}
+		addr := fmt.Sprintf("%s:%d", r.IP, r.Port)
+		for _, p := range r.Protocols {
+			proto := strings.ToLower(p)
+			if !supportedProxyScheme(proto) {
+				continue
+			}
+			if normalized, ok := normalizeProxy(proto + "://" + addr); ok {
+				addSocks(normalized)
+				count++
+			}
 		}
 	}
 	return count

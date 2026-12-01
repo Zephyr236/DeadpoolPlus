@@ -187,6 +187,10 @@ proxyListUrls = [
 | HTML 表格 | `89ip.cn`、`ip3366.net`、`free-proxy-list.net`、`us-proxy.org`、`sslproxies.org` | 自动成对解析 IP 列与端口列 |
 | HTML 行结构 | `zdaye.com`（ul-row/proxy_ip）、`ip.ihuan.me`（混淆分页 token） | 结构化字段解析，自动跟随页面内全部分页链接 |
 
+### 深度报告来源
+
+`data-sources-report` 调研过的源已逐一验证并接入：mzyui/proxy-list（108,908 行）、IPLocate 按协议拆分、Proxmint（CC BY 4.0）、Thordata（MIT）、gproxynet、Databay 按国家、FusionProxies、maximilianfeix、proxy-free，以及 **Dahono 免费 API**（5,212 存活，自带 uptime/延迟，支持分页）。
+
 ### 反爬站点的绕过
 
 部分站点按**来源 IP** 封禁（如 zdaye.com 的阿里云 WAF 对机房 IP 返回 405）。这类源直连失败时，`fetchViaFallbackProxy` 会自动改用**已测活的代理**重试；有效池为空时（CI 全量重建刚开始）回退到上次的 `lastData.txt`。只有拿不到合格响应才放弃。
