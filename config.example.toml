@@ -29,7 +29,7 @@ includeKeywords=['中国']#格式如：['中国','北京']则只获取中国北�
 switch = 'open'                                   # open:启用 close:禁用
 apiUrl='https://fofoapi.com/api/v1/search/all'
 email = 'your@email.com'                          # FOFA 账号邮箱
-key = '2pve0ooug6kmwwuk0vc2b2io8wa8l7mn'         # FOFA API Key
+key = 'your-fofa-key'         # FOFA API Key（本地填入；CI 用 secrets.FOFA_KEY 注入）
 # SOCKS5 代理查询语句（按国家分别查询，绕过单次10000条限制）
 # 已筛选实际产量>100条的高产国家，排除CN/HK/MO
 queryStrings = [

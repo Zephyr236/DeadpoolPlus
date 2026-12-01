@@ -13,6 +13,7 @@ import (
 	"net/url"
 	"os"
 	"sort"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -33,6 +34,35 @@ func parseProxyURL(proxyURL string) (scheme string, address string) {
 		return u.Scheme, u.Host
 	}
 	return "socks5", proxyURL
+}
+
+// normalizeProxy 校验并规范化一条代理，返回 (规范化结果, 是否合法)。
+// 只接受 socks5/http/https 且 host 必须是合法的 IP:PORT 或域名:PORT；
+// 列表源里混入的 vless://、订阅链接、HTML/JSON 垃圾都会在这里被丢弃。
+func normalizeProxy(line string) (string, bool) {
+	line = strings.TrimSpace(line)
+	if line == "" {
+		return "", false
+	}
+	scheme, addr := parseProxyURL(line)
+	if !supportedProxyScheme(scheme) {
+		return "", false
+	}
+	// 必须带端口，且端口合法
+	host, port, err := net.SplitHostPort(addr)
+	if err != nil || host == "" || port == "" {
+		return "", false
+	}
+	if p, err := strconv.Atoi(port); err != nil || p < 1 || p > 65535 {
+		return "", false
+	}
+	// host 要么是 IP，要么是域名
+	if net.ParseIP(host) == nil {
+		if !strings.Contains(host, ".") || strings.ContainsAny(host, " \t/?#") {
+			return "", false
+		}
+	}
+	return scheme + "://" + net.JoinHostPort(host, port), true
 }
 
 // dialViaHTTPConnect 通过 HTTP CONNECT 代理建立隧道连接
@@ -350,9 +380,14 @@ func fetchContent(baseURL string, method string, timeout int, urlParams map[stri
 	}
 	defer resp.Body.Close()
 
-	body, err := io.ReadAll(resp.Body)
+	// 限制单个响应体大小，避免异常源耗尽内存（代理列表/FOFA 结果远小于 32MB）
+	const maxBodySize = 32 << 20
+	body, err := io.ReadAll(io.LimitReader(resp.Body, maxBodySize))
 	if err != nil {
 		return "", err
+	}
+	if resp.StatusCode >= 400 {
+		return string(body), fmt.Errorf("HTTP %d", resp.StatusCode)
 	}
 	return string(body), nil
 }
@@ -373,8 +408,13 @@ func RemoveDuplicates(list *[]string) {
 func CheckProxy(checkSocks CheckSocksConfig, socksListParam []string) {
 	startTime := time.Now()
 	maxConcurrentReq := checkSocks.MaxConcurrentReq
+	if maxConcurrentReq <= 0 {
+		maxConcurrentReq = 100
+	}
 	timeout := checkSocks.Timeout
-	semaphore = make(chan struct{}, maxConcurrentReq)
+	// 局部并发闸门，避免快速启动后台检测与 cron 自检互相覆盖
+	semaphore := make(chan struct{}, maxConcurrentReq)
+	var wg sync.WaitGroup
 
 	checkRspKeywords := checkSocks.CheckRspKeywords
 	checkGeolocateConfig := checkSocks.CheckGeolocate
@@ -392,28 +432,32 @@ func CheckProxy(checkSocks CheckSocksConfig, socksListParam []string) {
 	var tmpMu sync.Mutex
 	for _, proxyAddr := range socksListParam {
 
-		Wg.Add(1)
+		wg.Add(1)
 		semaphore <- struct{}{}
 		go func(proxyAddr string) {
 			tmpMu.Lock()
 			num++
 			fmt.Printf(ColorCyan+"\r正检测第 [ %v/%v ] 个代理,异步处理中...                    "+ColorReset, num, total)
 			tmpMu.Unlock()
-			defer Wg.Done()
+			defer wg.Done()
 			defer func() {
 
 				<-semaphore
 
 			}()
 
-			// 解析代理协议
+			// 解析代理协议；不支持的协议直接判失败。
+			// 注意：绝不能让它落到下面的 default（Proxy=nil）分支，否则请求会直连检测 URL。
 			scheme, addr := parseProxyURL(proxyAddr)
+			if !supportedProxyScheme(scheme) {
+				return
+			}
 
 			// 构建 http.Client，根据协议选择代理方式
 			tr := &http.Transport{
-					DisableKeepAlives:    true,
-					MaxIdleConnsPerHost:  -1,
-				TLSClientConfig: &tls.Config{InsecureSkipVerify: true},
+				DisableKeepAlives:   true,
+				MaxIdleConnsPerHost: -1,
+				TLSClientConfig:     &tls.Config{InsecureSkipVerify: true},
 			}
 
 			switch scheme {
@@ -463,6 +507,9 @@ func CheckProxy(checkSocks CheckSocksConfig, socksListParam []string) {
 					}
 					return tlsConn, nil
 				}
+			default:
+				// 理论上不会到这里（上面已过滤），保险起见直接判失败
+				return
 			}
 
 			client := &http.Client{
@@ -510,23 +557,19 @@ func CheckProxy(checkSocks CheckSocksConfig, socksListParam []string) {
 			tmpMu.Unlock()
 		}(proxyAddr)
 	}
-	Wg.Wait()
+	wg.Wait()
 	mu.Lock()
-	if len(EffectiveList) == 0 {
-		// 首次检测，全量替换
-		EffectiveList = make([]string, len(tmpEffectiveList))
-		copy(EffectiveList, tmpEffectiveList)
-	} else {
-		// 增量追加（后台检测模式），避免重复
-	Existing:
-		for _, newProxy := range tmpEffectiveList {
-			for _, existing := range EffectiveList {
-				if newProxy == existing {
-					continue Existing
-				}
-			}
-			EffectiveList = append(EffectiveList, newProxy)
+	// 用 set 去重：487k 规模下逐条线性扫描是 O(n²)，后台检测会卡死
+	existing := make(map[string]struct{}, len(EffectiveList)+len(tmpEffectiveList))
+	for _, p := range EffectiveList {
+		existing[p] = struct{}{}
+	}
+	for _, newProxy := range tmpEffectiveList {
+		if _, ok := existing[newProxy]; ok {
+			continue
 		}
+		existing[newProxy] = struct{}{}
+		EffectiveList = append(EffectiveList, newProxy)
 	}
 	if len(tmpEffectiveList) > 0 {
 		proxyIndex = rand.Intn(len(EffectiveList))
@@ -539,6 +582,27 @@ func CheckProxy(checkSocks CheckSocksConfig, socksListParam []string) {
 		sec = 1
 	}
 	fmt.Printf(ColorGreen+"\n根据配置规则检测完成,用时 [ %vs ] ,共发现 [ %v ] 个可用 (当前池: %d)\n"+ColorReset, sec, len(tmpEffectiveList), len(EffectiveList))
+}
+
+// PoolSize 线程安全地返回当前有效池大小
+func PoolSize() int {
+	mu.Lock()
+	defer mu.Unlock()
+	return len(EffectiveList)
+}
+
+// ResetPool 清空有效池与统计信息（用于 --collect-only 全量重建）
+func ResetPool() {
+	mu.Lock()
+	EffectiveList = nil
+	StatsMap = make(map[string]*ProxyStats)
+	proxyIndex = 0
+	mu.Unlock()
+}
+
+// WriteLinesToFileSorted 兼容旧名字，写入逻辑已统一为排序输出
+func WriteLinesToFileSorted() error {
+	return WriteLinesToFile()
 }
 
 // InitEffectiveFromFile 从 lastData.txt 直接加载已验证代理到有效池
@@ -574,14 +638,22 @@ func InitEffectiveFromFile(filename string) int {
 }
 
 func WriteLinesToFile() error {
+	// 快照后再写：运行时 delInvalidProxy 会并发修改 EffectiveList
+	mu.Lock()
+	snapshot := make([]string, len(EffectiveList))
+	copy(snapshot, EffectiveList)
+	mu.Unlock()
+
 	file, err := os.Create(LastDataFile)
 	if err != nil {
 		return err
 	}
 	defer file.Close()
 
+	// 排序输出：CI 每次采集后 diff 稳定，且方便人工浏览
+	sort.Strings(snapshot)
 	writer := bufio.NewWriter(file)
-	for _, line := range EffectiveList {
+	for _, line := range snapshot {
 		if _, err := writer.WriteString(line + "\n"); err != nil {
 			return err
 		}
@@ -744,17 +816,22 @@ func delInvalidProxy(proxy string) bool {
 // 从各平台和本地文件获取代理（protocol://IP:PORT 格式）
 
 func GetSocks(config Config) {
+	// 局部 WaitGroup，避免与快速启动的后台检测任务共用全局状态
+	sourceWg := &sync.WaitGroup{}
+	// 本地文件历史代理（快速启动模式下后台检测会用到）。
+	// CI 全量重建时由 main 调用，此时会再次检测旧代理——旧代理若已失效会被
+	// 下面的 CheckProxy 全量替换掉，因此不会污染结果；读取它可保留仍存活的老代理。
 	GetSocksFromFile(LastDataFile)
 	//从fofa获取 SOCKS5
-	Wg.Add(1)
+	sourceWg.Add(1)
 	go GetSocksFromFofa(config.FOFA)
 	//从代理池爬取
-	Wg.Add(1)
+	sourceWg.Add(1)
 	go GetProxiesFromPools(config.FOFA)
 	//从公开代理列表获取
-	Wg.Add(1)
+	sourceWg.Add(1)
 	go GetProxiesFromURLs(config.FOFA.ProxyListURLs)
-	Wg.Wait()
+	sourceWg.Wait()
 	//去重（同一 IP:PORT 不同协议视为不同代理）
 	RemoveDuplicates(&SocksList)
 }

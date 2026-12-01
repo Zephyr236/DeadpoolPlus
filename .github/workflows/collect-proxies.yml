@@ -2,8 +2,8 @@ name: Collect Proxies
 
 on:
   workflow_dispatch:
-  # schedule:
-  #   - cron: "0 */1 * * *"
+  schedule:
+    - cron: "0 */6 * * *"   # 每 6 小时自动采集一次（与 README 一致）
 
 jobs:
   collect:
@@ -23,10 +23,18 @@ jobs:
         with:
           go-version: "1.23"
 
+      - name: Prepare config
+        run: |
+          # 仓库只提交不含密钥的 config.example.toml，真实 key 由 secret 注入
+          sed "s/your-fofa-key/${{ secrets.FOFA_KEY }}/" config.example.toml > config_ci.toml
+          if ! grep -q "${{ secrets.FOFA_KEY }}" config_ci.toml; then
+            echo "FOFA_KEY 注入失败：config.example.toml 中缺少 your-fofa-key 占位符"; exit 1
+          fi
+
       - name: Collect Proxies
         run: |
-          sed "s/your-fofa-key/${{ secrets.FOFA_KEY }}/" config.toml > config_ci.toml
           go build -ldflags="-s -w" -o deadpool main.go
+          # --collect-only 每次全量重建：只写入本轮检测存活的代理（排序输出，diff 稳定）
           ./deadpool -c config_ci.toml --collect-only
           echo "Collection done, proxies: $(wc -l < lastData.txt 2>/dev/null || echo 0)"
 
@@ -37,7 +45,7 @@ jobs:
           if [ -s lastData.txt ]; then
             git add lastData.txt
             git commit -m "chore: update proxy list [skip ci] ($(date +%Y-%m-%d))" || echo "no changes"
-            git push
+            git push origin HEAD:main
           else
             echo "lastData.txt is empty or missing, skip commit"
           fi

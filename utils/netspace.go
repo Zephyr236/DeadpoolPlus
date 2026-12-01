@@ -14,7 +14,6 @@ import (
 
 // 从FOFA获取，结果为 protocol://IP:PORT
 func GetSocksFromFofa(fofa FOFAConfig) {
-	defer Wg.Done()
 	if fofa.Switch != "open" {
 		fmt.Println("---未开启fofa---")
 		return
@@ -77,7 +76,6 @@ func GetSocksFromFofa(fofa FOFAConfig) {
 
 // GetProxiesFromPools 从 FOFA 搜索公开代理池并爬取已维护好的代理
 func GetProxiesFromPools(fofa FOFAConfig) {
-	defer Wg.Done()
 	if fofa.Switch != "open" || fofa.PoolQuery == "" {
 		return
 	}
@@ -147,7 +145,9 @@ func GetProxiesFromPools(fofa FOFAConfig) {
 			for _, p := range proxies {
 				if p.LastStatus {
 					for _, proto := range []string{"socks5", "socks4", "http", "https"} {
-						addSocks(proto + "://" + p.Proxy)
+						if normalized, ok := normalizeProxy(proto + "://" + p.Proxy); ok {
+							addSocks(normalized)
+						}
 					}
 					count++
 				}
@@ -166,7 +166,6 @@ func GetProxiesFromPools(fofa FOFAConfig) {
 
 // GetProxiesFromURLs 从公开代理列表 URL 获取代理
 func GetProxiesFromURLs(urls []string) {
-	defer Wg.Done()
 	if len(urls) == 0 {
 		return
 	}
@@ -203,15 +202,23 @@ func GetProxiesFromURLs(urls []string) {
 				}
 
 				if strings.Contains(line, "://") {
-					// 有协议前缀，直接使用
-					addSocks(line)
-					count++
-				} else {
-					// 无协议前缀，生成所有协议变体
-					for _, proto := range []string{"socks5", "socks4", "http", "https"} {
-						addSocks(proto + "://" + line)
+					// 有协议前缀：只接受受支持的协议，其余（vless/trojan/...）直接丢弃
+					if normalized, ok := normalizeProxy(line); ok {
+						addSocks(normalized)
+						count++
 					}
-					count++
+				} else {
+					// 无协议前缀，生成所有协议变体（由 normalizeProxy 校验格式）
+					matched := false
+					for _, proto := range []string{"socks5", "socks4", "http", "https"} {
+						if normalized, ok := normalizeProxy(proto + "://" + line); ok {
+							addSocks(normalized)
+							matched = true
+						}
+					}
+					if matched {
+						count++
+					}
 				}
 			}
 			totalMu.Lock()
@@ -240,8 +247,8 @@ func GetSocksFromFile(socksFileName string) {
 
 		for scanner.Scan() {
 			line := scanner.Text()
-			if strings.TrimSpace(line) != "" {
-				addSocks(line) // 使用线程安全的 addSocks，避免并发写入冲突
+			if normalized, ok := normalizeProxy(line); ok {
+				addSocks(normalized) // 使用线程安全的 addSocks，避免并发写入冲突
 			}
 		}
 		// 检查扫描过程中是否发生了错误

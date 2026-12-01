@@ -1,0 +1,16 @@
+# 编译产物
+build/
+/deadpool
+/deadpoolplus
+DeadpoolPlus_*
+*.exe
+
+# 配置与临时文件（config.toml 含密钥，仅提交 config.example.toml）
+config_ci.toml
+.dump_stats
+
+# 运行时数据
+*.log
+
+# 本地真实配置（含密钥），仓库只提交 config.example.toml
+config.toml

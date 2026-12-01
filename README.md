@@ -1,6 +1,6 @@
 # DeadpoolPlus — 全球多协议代理池
 
-DeadpoolPlus 是一个多源、多协议的 SOCKS5 代理池工具，受 [Deadpool](https://github.com/thinkoaa/Deadpool) 启发并大幅增强。可从 **FOFA 空间测绘**、**公开代理池服务**、**GitHub/API 公开列表** 等多种渠道自动化采集代理，支持 **SOCKS5 / SOCKS4 / HTTP / HTTPS** 四种协议，经存活检测后汇聚成本地 SOCKS5 代理池，供 Burp Suite、Proxifier、SwitchyOmega 等工具轮询切换出口 IP。
+DeadpoolPlus 是一个多源、多协议的 SOCKS5 代理池工具，受 [Deadpool](https://github.com/thinkoaa/Deadpool) 启发并大幅增强。可从 **FOFA 空间测绘**、**公开代理池服务**、**GitHub/API 公开列表** 等多种渠道自动化采集代理，支持 **SOCKS5 / HTTP / HTTPS** 三种协议，经存活检测后汇聚成本地 SOCKS5 代理池，供 Burp Suite、Proxifier、SwitchyOmega 等工具轮询切换出口 IP。
 
 > 🚀 **一句话：** 自动从全网搜集代理 → 多协议死/活检测 → 本地 SOCKS5 服务 → 工具接入即用
 
@@ -8,7 +8,11 @@ DeadpoolPlus 是一个多源、多协议的 SOCKS5 代理池工具，受 [Deadpo
 
 ### 1. 配置
 
-编辑 `config.toml`，填入 FOFA 账号：
+复制示例配置并填入 FOFA 账号（`config.toml` 已被 `.gitignore` 忽略，不会提交密钥）：
+
+```bash
+cp config.example.toml config.toml
+```
 
 ```toml
 [FOFA]
@@ -64,7 +68,7 @@ curl -O https://raw.githubusercontent.com/Zephyr236/DeadpoolPlus/main/lastData.t
 ```
 ┌─────────────┐   ┌──────────────┐   ┌──────────────┐
 │ FOFA SOCKS5 │   │ 代理池爬取    │   │ 公开列表下载  │
-│ (24国查询)   │   │ (pool/all)   │   │ (30+ GitHub) │
+│ (23条查询)  │   │ (pool/all)   │   │ (60+ GitHub) │
 └──────┬──────┘   └──────┬───────┘   └──────┬───────┘
        │                  │                   │
        └──────────────────┼───────────────────┘
@@ -110,7 +114,7 @@ switch = 'open'
 email = 'your@email.com'
 key = 'your-fofa-key'
 
-# SOCKS5 查询（24 个高产国家）
+# SOCKS5 查询（默认 23 条，覆盖 21 个国家）
 queryStrings = [
     'protocol=="socks5" && country="JP" && banner="Method:No Authentication"',
     ...
@@ -121,7 +125,7 @@ resultSize = 10000
 poolQueryString = 'body="get all proxy from proxy pool"'
 poolResultSize = 10000
 
-# 公开列表：30+ GitHub/API 源
+# 公开列表：60+ GitHub/API 源
 proxyListUrls = [
     'https://raw.githubusercontent.com/TheSpeedX/PROXY-List/refs/heads/master/socks5.txt',
     ...
@@ -133,13 +137,13 @@ proxyListUrls = [
 ## 代理来源
 
 ### 1. FOFA 空间测绘
-按国家查询 SOCKS5 代理（已筛选 24 个高产国家 >100 条/国），单次最多 10,000 条/国。
+按国家查询 SOCKS5 代理（`config.toml` 中默认 23 条查询，覆盖 21 个国家），单次最多 10,000 条/国。
 
 ### 2. 代理池爬取
 从 FOFA 搜索公开的代理池服务（`body="get all proxy from proxy pool"`），并发请求 `/all` 接口获取已维护代理。实测 358 个池 → 2,138 个可用代理。
 
 ### 3. 公开列表下载
-从 30+ GitHub/API 源批量下载代理列表，支持有/无协议前缀两种格式。无协议前缀的 IP:PORT 自动生成四种协议变体，由健康检测筛选。
+从 60+ GitHub/API 源批量下载代理列表，支持有/无协议前缀两种格式。无协议前缀的 IP:PORT 自动生成协议变体，由健康检测筛选。所有条目都会经过格式与协议校验：**只接受 `socks5://`、`http://`、`https://`**，`socks4`/`vless`/`trojan`/订阅链接等一律丢弃。
 
 ### 4. 本地文件
 `lastData.txt` 每行一个代理（`protocol://IP:PORT` 或 `IP:PORT`），随程序启动自动加载。
@@ -148,16 +152,17 @@ proxyListUrls = [
 
 ## 多协议支持
 
-DeadpoolPlus 支持四种上游代理协议：
+DeadpoolPlus 支持三种上游代理协议（暂不支持 SOCKS4）：
 
 | 协议 | 拨号方式 | 备注 |
 |---|---|---|
 | SOCKS5 | `golang.org/x/net/proxy.SOCKS5()` | 标准实现 |
-| SOCKS4 | 自实现拨号器 | 仅 IPv4 |
 | HTTP | HTTP CONNECT 隧道 | 明文代理 |
 | HTTPS | TLS + HTTP CONNECT | 加密代理 |
 
-**智能协议探测：** 当代理来源只提供 IP:PORT 而无协议信息时，自动生成 `socks5://`、`socks4://`、`http://`、`https://` 四种变体，由健康检测筛选有效协议。不同协议的同 IP:PORT 视为不同代理。
+**智能协议探测：** 当代理来源只提供 IP:PORT 而无协议信息时，自动生成 `socks5://`、`http://`、`https://` 变体，由健康检测筛选有效协议。不同协议的同 IP:PORT 视为不同代理。
+
+> 未实现的协议在采集与检测阶段都会被过滤，避免出现"检测通过但无法使用"的假活代理。
 
 ---
 
@@ -219,11 +224,13 @@ DeadpoolPlus 支持四种上游代理协议：
 
 项目已内置 CI 工作流 `.github/workflows/collect-proxies.yml`，每 6 小时自动采集代理并提交 `lastData.txt`。
 
+每次运行都是**全量重建**：只写入本轮检测存活的代理（按协议排序输出，diff 稳定），不会把已死代理永久留在文件里。
+
 **部署步骤：**
 1. Fork/Import 本仓库（**设为 Private**）
 2. Settings → Actions → General → 勾选 Read and write permissions
-3. Settings → Secrets → Actions → 添加 `FOFA_KEY`
-4. Actions 标签页手动触发或等待定时执行
+3. Settings → Secrets → Actions → 添加 `FOFA_KEY`（CI 会把它注入到 `config.example.toml` 的 `your-fofa-key` 占位符）
+4. Actions 标签页手动触发或等待定时执行（每 6 小时）
 
 ---
 
@@ -231,13 +238,13 @@ DeadpoolPlus 支持四种上游代理协议：
 
 ```bash
 # 单平台
-go build -ldflags="-s -w" -o deadpoolplus main.go
+go build -ldflags="-s -w" -o deadpoolplus .
 
-# 多平台
-GOOS=linux GOARCH=amd64 go build -ldflags="-s -w" -o build/DeadpoolPlus_linux_amd64 .
+# 多平台（build/ 被 .gitignore 忽略，二进制请走 Releases 分发）
+GOOS=linux   GOARCH=amd64 go build -ldflags="-s -w" -o build/DeadpoolPlus_linux_amd64 .
 GOOS=windows GOARCH=amd64 go build -ldflags="-s -w" -o build/DeadpoolPlus_windows_amd64.exe .
-GOOS=darwin GOARCH=amd64 go build -ldflags="-s -w" -o build/DeadpoolPlus_darwin_amd64 .
-GOOS=darwin GOARCH=arm64 go build -ldflags="-s -w" -o build/DeadpoolPlus_darwin_arm64 .
+GOOS=darwin  GOARCH=amd64 go build -ldflags="-s -w" -o build/DeadpoolPlus_darwin_amd64 .
+GOOS=darwin  GOARCH=arm64 go build -ldflags="-s -w" -o build/DeadpoolPlus_darwin_arm64 .
 ```
 
 ---

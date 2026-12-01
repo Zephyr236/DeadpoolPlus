@@ -50,10 +50,10 @@ type FOFAConfig struct {
 	APIURL         string   `toml:"apiUrl"`
 	Email          string   `toml:"email"`
 	Key            string   `toml:"key"`
-	QueryStrings   []string `toml:"queryStrings"`     // SOCKS5 查询语句列表
-	PoolQuery      string   `toml:"poolQueryString"`  // 代理池搜索语句
-	PoolResultSize int      `toml:"poolResultSize"`   // 代理池搜索数量
-	ProxyListURLs  []string `toml:"proxyListUrls"`    // 公开代理列表 URL
+	QueryStrings   []string `toml:"queryStrings"`    // SOCKS5 查询语句列表
+	PoolQuery      string   `toml:"poolQueryString"` // 代理池搜索语句
+	PoolResultSize int      `toml:"poolResultSize"`  // 代理池搜索数量
+	ProxyListURLs  []string `toml:"proxyListUrls"`   // 公开代理列表 URL
 	ResultSize     int      `toml:"resultSize"`
 }
 

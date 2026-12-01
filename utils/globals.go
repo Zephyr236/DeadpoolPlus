@@ -7,6 +7,21 @@ import (
 	"time"
 )
 
+// validProxySchemes 采集与检测只接受这些协议。
+// 其余协议（socks4/vless/trojan/...）既没有可用拨号器，又会在健康检测中被
+// http.Transport 当作"无代理"直连，从而被误判为可用，必须在入口处过滤掉。
+var validProxySchemes = map[string]struct{}{
+	"socks5": {},
+	"http":   {},
+	"https":  {},
+}
+
+// supportedProxyScheme 判断方案是否受支持
+func supportedProxyScheme(scheme string) bool {
+	_, ok := validProxySchemes[scheme]
+	return ok
+}
+
 // ProxyStats 单个代理的统计信息
 type ProxyStats struct {
 	UseCount      int           // 总使用次数
@@ -24,9 +39,7 @@ var (
 	Timeout       int
 	LastDataFile  = "lastData.txt"
 	LogLevel      = "normal" // normal: 只打印重要信息, debug: 打印每个请求的代理
-	Wg            sync.WaitGroup
 	mu            sync.Mutex
-	semaphore     chan struct{}
 
 	// 代理统计信息：key 为 "IP:PORT"
 	StatsMap map[string]*ProxyStats

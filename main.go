@@ -84,16 +84,29 @@ func main() {
 	utils.Timeout = config.CheckSocks.Timeout
 
 	// 快速启动：如果 lastData.txt 存在，直接加载已验证代理，立即启动 SOCKS5 服务
-	// 新代理的采集和检测在后台异步进行
-	// 但 --collect-only 模式下不使用快速启动，需阻塞等所有检测完成再写入
+	// 新代理的采集和检测在后台异步进行。
+	// --collect-only 模式视为"全量重建"：不加载旧文件，只保留本轮检测存活的结果，
+	// 否则死代理会永远留在 lastData.txt 里（CI 之前只增不减的根因）。
 	quickStart := false
-	existingCount := utils.InitEffectiveFromFile(utils.LastDataFile)
-	if existingCount > 0 && !collectOnly {
-		quickStart = true
-		fmt.Printf(utils.ColorGreen+"从 %s 加载了 %d 个已验证代理，立即启动服务\n"+utils.ColorReset, utils.LastDataFile, existingCount)
+	if collectOnly {
+		utils.ResetPool()
+	} else {
+		if existingCount := utils.InitEffectiveFromFile(utils.LastDataFile); existingCount > 0 {
+			quickStart = true
+			fmt.Printf(utils.ColorGreen+"从 %s 加载了 %d 个已验证代理，立即启动服务\n"+utils.ColorReset, utils.LastDataFile, existingCount)
+		}
 	}
 
-	if !quickStart {
+	if collectOnly {
+		// CI 模式：忽略旧的 lastData.txt，从各数据源完整采集并全量检测
+		utils.GetSocks(config)
+		if len(utils.SocksList) == 0 {
+			fmt.Print(utils.ColorRed + "未发现代理数据,请调整配置信息,或向" + utils.LastDataFile + "中直接写入IP:PORT格式的代理\n程序退出" + utils.ColorReset + "\n")
+			os.Exit(1)
+		}
+		fmt.Printf(utils.ColorCyan+"根据IP:PORT去重后，共发现%v个代理\n检测可用性中......\n"+utils.ColorReset, len(utils.SocksList))
+		utils.CheckProxy(config.CheckSocks, utils.SocksList)
+	} else if !quickStart {
 		// 传统模式：先采集+检测所有代理，再启动服务
 		if lastDataPath == utils.LastDataFile {
 			utils.GetSocks(config)
@@ -154,7 +167,7 @@ func main() {
 		cron.Start()
 	}
 
-	if len(utils.EffectiveList) == 0 {
+	if utils.PoolSize() == 0 {
 		fmt.Println(utils.ColorRed + "根据规则检测后，未发现满足要求的代理,请调整配置,程序退出" + utils.ColorReset)
 		os.Exit(1)
 	}
@@ -162,7 +175,7 @@ func main() {
 	utils.WriteLinesToFile() //有效代理写入硬盘，以备下次启动直接读取
 
 	if collectOnly {
-		fmt.Printf(utils.ColorGreen+"采集完成！%d 个可用代理已保存至 %s\n"+utils.ColorReset, len(utils.EffectiveList), utils.LastDataFile)
+		fmt.Printf(utils.ColorGreen+"采集完成！%d 个可用代理已保存至 %s\n"+utils.ColorReset, utils.PoolSize(), utils.LastDataFile)
 		return
 	}
 
