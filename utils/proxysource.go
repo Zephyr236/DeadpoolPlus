@@ -62,10 +62,11 @@ func parseTextProxyList(content string) int {
 
 // parseFineProxyJSON 解析 fineproxy.org 的 /data/free-proxies/*.json
 type fineProxyRow struct {
-	IP     string   `json:"ip"`
-	Port   int      `json:"port"`
-	Protos []string `json:"protos"`
-	Up     float64  `json:"up"`
+	IP      string   `json:"ip"`
+	Port    int      `json:"port"`
+	Protos  []string `json:"protos"`
+	Up      float64  `json:"up"`
+	Latency float64  `json:"latency"`
 }
 
 func parseFineProxyJSON(content string) int {
@@ -78,6 +79,10 @@ func parseFineProxyJSON(content string) int {
 	count := 0
 	for _, r := range payload.Rows {
 		if r.IP == "" || r.Port <= 0 {
+			continue
+		}
+		// 质量闸门：结构化的存活率/延迟字段可用时，剔除明显劣质项
+		if (r.Up > 0 && r.Up < 30) || (r.Latency > 0 && r.Latency > 3000) {
 			continue
 		}
 		addr := fmt.Sprintf("%s:%d", r.IP, r.Port)
@@ -108,6 +113,8 @@ func parseGeonodeJSON(content string) int {
 			IP        string   `json:"ip"`
 			Port      string   `json:"port"`
 			Protocols []string `json:"protocols"`
+			UpTime    *float64 `json:"upTime"`
+			Latency   float64  `json:"latency"`
 		} `json:"data"`
 	}
 	if err := json.Unmarshal([]byte(content), &payload); err != nil {
@@ -116,6 +123,12 @@ func parseGeonodeJSON(content string) int {
 	count := 0
 	for _, r := range payload.Data {
 		if r.IP == "" || r.Port == "" {
+			continue
+		}
+		if r.UpTime != nil && *r.UpTime < 30 {
+			continue
+		}
+		if r.Latency > 0 && r.Latency > 3000 {
 			continue
 		}
 		addr := r.IP + ":" + r.Port

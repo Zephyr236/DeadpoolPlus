@@ -74,7 +74,7 @@ poolResultSize=10000 #FOFA搜索结果数（最大10000）
 #从GitHub/API等公开URL下载代理（每行一个，支持protocol://IP:PORT或纯IP:PORT）
 #纯IP:PORT会自动生成socks5/socks4/http/https四种协议变体，由健康检测筛选
 proxyListUrls = [
-    # === 结构化 JSON 源（带协议/存活信息，自动识别） ===
+    # === 结构化 JSON 源（带协议/存活信息，自动识别；存活率<30% 或延迟>3s 会被剔除） ===
     'https://fineproxy.org/data/free-proxies/all.json',
     'https://fineproxy.org/data/free-proxies/us.json',
     'https://fineproxy.org/data/free-proxies/gb.json',
@@ -83,7 +83,15 @@ proxyListUrls = [
     'https://fineproxy.org/data/free-proxies/fr.json',
     'https://fineproxy.org/data/free-proxies/ru.json',
     'https://fineproxy.org/data/free-proxies/in.json',
-    'https://proxylist.geonode.com/api/proxy-list?limit=500&page=1&sort_by=lastChecked&sort_type=desc',
+    'https://proxylist.geonode.com/api/proxy-list?limit=500&page=1&protocols=socks5&sort_by=lastChecked&sort_type=desc',
+    'https://proxylist.geonode.com/api/proxy-list?limit=500&page=2&protocols=socks5&sort_by=lastChecked&sort_type=desc',
+    'https://proxylist.geonode.com/api/proxy-list?limit=500&page=3&protocols=socks5&sort_by=lastChecked&sort_type=desc',
+    'https://proxylist.geonode.com/api/proxy-list?limit=500&page=1&protocols=http&sort_by=lastChecked&sort_type=desc',
+    'https://proxylist.geonode.com/api/proxy-list?limit=500&page=2&protocols=http&sort_by=lastChecked&sort_type=desc',
+    'https://proxylist.geonode.com/api/proxy-list?limit=500&page=3&protocols=http&sort_by=lastChecked&sort_type=desc',
+    'https://proxylist.geonode.com/api/proxy-list?limit=500&page=1&protocols=https&sort_by=lastChecked&sort_type=desc',
+    'https://proxylist.geonode.com/api/proxy-list?limit=500&page=2&protocols=https&sort_by=lastChecked&sort_type=desc',
+    'https://proxylist.geonode.com/api/proxy-list?limit=500&page=3&protocols=https&sort_by=lastChecked&sort_type=desc',
     'https://api.proxyscrape.com/v4/free-proxy-list/get?request=display_proxies&proxy_format=ipport&format=json&limit=2000',
     # === 纯文本 API ===
     'https://api.proxyscrape.com/v4/free-proxy-list/get?request=display_proxies&proxy_format=protocolipport&format=text',

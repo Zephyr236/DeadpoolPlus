@@ -405,7 +405,132 @@ func RemoveDuplicates(list *[]string) {
 	*list = result
 }
 
+// probeProxyProtocol 快速探测某个 IP:PORT 真正支持哪个协议。
+// 免费列表里同一 IP:PORT 常被标注成多种协议，实测握手能通过才保留。
+func probeProxyProtocol(scheme, addr string, timeout time.Duration) bool {
+	conn, err := net.DialTimeout("tcp", addr, timeout)
+	if err != nil {
+		return false
+	}
+	defer conn.Close()
+	_ = conn.SetDeadline(time.Now().Add(timeout))
+
+	switch scheme {
+	case "socks5":
+		// 握手：0x05 0x01 0x00（版本5，1种方法，无需认证）
+		if _, err = conn.Write([]byte{0x05, 0x01, 0x00}); err != nil {
+			return false
+		}
+		buf := make([]byte, 2)
+		if _, err = io.ReadFull(conn, buf); err != nil {
+			return false
+		}
+		return buf[0] == 0x05 // 0x00=无需认证, 0x02=需要认证 均视为可解析
+	case "socks4":
+		// SOCKS4 CONNECT 到 127.0.0.1:1，只看响应字节结构
+		req := []byte{0x04, 0x01, 0x00, 0x01, 127, 0, 0, 1, 0x00, 0x00}
+		req = append(req, 0x00) // 空 userid
+		if _, err = conn.Write(req); err != nil {
+			return false
+		}
+		buf := make([]byte, 8)
+		if _, err = io.ReadFull(conn, buf); err != nil {
+			return false
+		}
+		return buf[0] == 0x00 // 0x5A 表示成功，0x5B+ 表示失败但仍是 SOCKS4 服务
+	case "http", "https":
+		// 任意 TCP 端口都可能回 HTTP 风格响应，够用即可
+		if scheme == "https" {
+			tlsConn := tls.Client(conn, &tls.Config{InsecureSkipVerify: true})
+			if err := tlsConn.Handshake(); err != nil {
+				return false
+			}
+			conn = tlsConn
+		}
+		if _, err = conn.Write([]byte("CONNECT 127.0.0.1:1 HTTP/1.1\r\nHost: 127.0.0.1:1\r\n\r\n")); err != nil {
+			return false
+		}
+		buf := make([]byte, 16)
+		n, err := conn.Read(buf)
+		if err != nil || n == 0 {
+			return false
+		}
+		return strings.HasPrefix(string(buf[:n]), "HTTP/")
+	}
+	return false
+}
+
+// expandProtocolVariants 把「裸 IP:PORT」按协议真实支持情况展开。
+// 先并发探测 4 种协议，只把握手成功的变体交给后面的完整存活检测。
+func expandProtocolVariants(list []string, timeout time.Duration) []string {
+	// 找出需要展开的裸地址（没有 socks5/http/https 前缀的一律视为待探测）
+	type job struct {
+		addr string
+	}
+	addrs := make(map[string]struct{})
+	var out []string // 已带前缀的保留
+	for _, item := range list {
+		scheme, addr := parseProxyURL(item)
+		if !supportedProxyScheme(scheme) || !strings.Contains(item, "://") {
+			addrs[addr] = struct{}{}
+			continue
+		}
+		out = append(out, item)
+	}
+	if len(addrs) == 0 {
+		return out
+	}
+
+	probeTimeout := 1200 * time.Millisecond
+	if timeout < 2*time.Second && timeout > 0 {
+		probeTimeout = timeout / 2
+	}
+	protocols := []string{"socks5", "socks4", "http", "https"}
+	type result struct{ variant string }
+	results := make(chan result, len(addrs)*len(protocols))
+	sem := make(chan struct{}, 2000)
+	var wg sync.WaitGroup
+	for addr := range addrs {
+		for _, proto := range protocols {
+			wg.Add(1)
+			sem <- struct{}{}
+			go func(addr, proto string) {
+				defer wg.Done()
+				defer func() { <-sem }()
+				if probeProxyProtocol(proto, addr, probeTimeout) {
+					results <- result{variant: proto + "://" + addr}
+				}
+			}(addr, proto)
+		}
+	}
+	wg.Wait()
+	close(results)
+
+	// 裸地址映射回原始格式：优先用探测结果；一个都没通过则退回默认协议由完整检测裁决
+	probed := make(map[string][]string)
+	for r := range results {
+		_, addr := parseProxyURL(r.variant)
+		probed[addr] = append(probed[addr], r.variant)
+	}
+	for addr := range addrs {
+		if v, ok := probed[addr]; ok {
+			out = append(out, v...)
+			continue
+		}
+		// 探测全失败：仍按 http 走完整检测，避免因探测误杀
+		out = append(out, "http://"+addr)
+	}
+	return out
+}
+
+// CheckProxy 是两阶段检测入口：扩展协议变体 → 完整存活检测。
+// 调用方(周期任务/快速启动)仍用原来的签名。
 func CheckProxy(checkSocks CheckSocksConfig, socksListParam []string) {
+	expanded := expandProtocolVariants(socksListParam, time.Duration(checkSocks.Timeout)*time.Second)
+	checkProxyFull(checkSocks, expanded)
+}
+
+func checkProxyFull(checkSocks CheckSocksConfig, socksListParam []string) {
 	startTime := time.Now()
 	maxConcurrentReq := checkSocks.MaxConcurrentReq
 	if maxConcurrentReq <= 0 {
