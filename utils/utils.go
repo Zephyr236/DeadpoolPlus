@@ -816,21 +816,41 @@ func delInvalidProxy(proxy string) bool {
 // 从各平台和本地文件获取代理（protocol://IP:PORT 格式）
 
 func GetSocks(config Config) {
+	GetSocksInternal(config, true)
+}
+
+// GetSocksSkippingFile 只从网络数据源采集，不读取本地 lastData.txt。
+// 用于 --collect-only 全量重建，避免把旧文件里的历史代理再检测一遍。
+func GetSocksSkippingFile(config Config) {
+	GetSocksInternal(config, false)
+}
+
+func GetSocksInternal(config Config, includeLocalFile bool) {
 	// 局部 WaitGroup，避免与快速启动的后台检测任务共用全局状态
 	sourceWg := &sync.WaitGroup{}
-	// 本地文件历史代理（快速启动模式下后台检测会用到）。
-	// CI 全量重建时由 main 调用，此时会再次检测旧代理——旧代理若已失效会被
-	// 下面的 CheckProxy 全量替换掉，因此不会污染结果；读取它可保留仍存活的老代理。
-	GetSocksFromFile(LastDataFile)
+	if includeLocalFile {
+		// 本地文件历史代理：其中的旧代理会被 CheckProxy 重新验证并保留，
+		// 已失效的在检测时丢弃。
+		GetSocksFromFile(LastDataFile)
+	}
 	//从fofa获取 SOCKS5
 	sourceWg.Add(1)
-	go GetSocksFromFofa(config.FOFA)
+	go func() {
+		defer sourceWg.Done()
+		GetSocksFromFofa(config.FOFA)
+	}()
 	//从代理池爬取
 	sourceWg.Add(1)
-	go GetProxiesFromPools(config.FOFA)
+	go func() {
+		defer sourceWg.Done()
+		GetProxiesFromPools(config.FOFA)
+	}()
 	//从公开代理列表获取
 	sourceWg.Add(1)
-	go GetProxiesFromURLs(config.FOFA.ProxyListURLs)
+	go func() {
+		defer sourceWg.Done()
+		GetProxiesFromURLs(config.FOFA.ProxyListURLs)
+	}()
 	sourceWg.Wait()
 	//去重（同一 IP:PORT 不同协议视为不同代理）
 	RemoveDuplicates(&SocksList)

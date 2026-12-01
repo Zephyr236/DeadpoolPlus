@@ -98,8 +98,8 @@ func main() {
 	}
 
 	if collectOnly {
-		// CI 模式：忽略旧的 lastData.txt，从各数据源完整采集并全量检测
-		utils.GetSocks(config)
+		// CI 模式：忽略旧的 lastData.txt，只用各数据源本轮采集的结果全量检测
+		utils.GetSocksSkippingFile(config)
 		if len(utils.SocksList) == 0 {
 			fmt.Print(utils.ColorRed + "未发现代理数据,请调整配置信息,或向" + utils.LastDataFile + "中直接写入IP:PORT格式的代理\n程序退出" + utils.ColorReset + "\n")
 			os.Exit(1)
