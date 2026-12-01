@@ -194,33 +194,7 @@ func GetProxiesFromURLs(urls []string) {
 				return
 			}
 
-			count := 0
-			for _, line := range strings.Split(content, "\n") {
-				line = strings.TrimSpace(line)
-				if line == "" || strings.HasPrefix(line, "#") {
-					continue
-				}
-
-				if strings.Contains(line, "://") {
-					// 有协议前缀：只接受受支持的协议，其余（vless/trojan/...）直接丢弃
-					if normalized, ok := normalizeProxy(line); ok {
-						addSocks(normalized)
-						count++
-					}
-				} else {
-					// 无协议前缀，生成所有协议变体（由 normalizeProxy 校验格式）
-					matched := false
-					for _, proto := range []string{"socks5", "socks4", "http", "https"} {
-						if normalized, ok := normalizeProxy(proto + "://" + line); ok {
-							addSocks(normalized)
-							matched = true
-						}
-					}
-					if matched {
-						count++
-					}
-				}
-			}
+			count := parseProxySource(url, content)
 			totalMu.Lock()
 			totalCollected += count
 			totalMu.Unlock()

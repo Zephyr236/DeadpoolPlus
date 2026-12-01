@@ -1,0 +1,163 @@
+package utils
+
+import (
+	"encoding/json"
+	"fmt"
+	"net/url"
+	"strings"
+)
+
+// 结构化代理源的解析。文本源（每行 IP:PORT 或 protocol://IP:PORT）走
+// parseTextProxyList；JSON 源按 URL 特征分派到对应解析器。
+
+// parseProxySource 根据 URL 与内容自动选择解析方式，返回新增数量。
+func parseProxySource(rawURL, content string) int {
+	u, _ := url.Parse(rawURL)
+	host := ""
+	if u != nil {
+		host = strings.ToLower(u.Host)
+	}
+	trimmed := strings.TrimSpace(content)
+	isJSON := strings.HasPrefix(trimmed, "{") || strings.HasPrefix(trimmed, "[")
+
+	if isJSON {
+		switch {
+		case strings.Contains(host, "fineproxy.org"):
+			return parseFineProxyJSON(content)
+		case strings.Contains(host, "geonode"):
+			return parseGeonodeJSON(content)
+		case strings.Contains(host, "proxyscrape"):
+			return parseProxyScrapeJSON(content)
+		}
+	}
+	return parseTextProxyList(content)
+}
+
+// parseTextProxyList 解析每行一个代理的文本列表
+func parseTextProxyList(content string) int {
+	count := 0
+	for _, line := range strings.Split(content, "\n") {
+		line = strings.TrimSpace(line)
+		if line == "" || strings.HasPrefix(line, "#") || strings.HasPrefix(line, ";") {
+			continue
+		}
+		if strings.Contains(line, "://") {
+			if normalized, ok := normalizeProxy(line); ok {
+				addSocks(normalized)
+				count++
+			}
+			continue
+		}
+		if normalized, ok := normalizeProxy("http://" + line); ok {
+			// 无协议前缀：同一 IP:PORT 可能是任意协议，全部生成由检测筛选
+			_, addr := parseProxyURL(normalized)
+			for _, proto := range []string{"socks5", "socks4", "http", "https"} {
+				addSocks(proto + "://" + addr)
+			}
+			count++
+		}
+	}
+	return count
+}
+
+// parseFineProxyJSON 解析 fineproxy.org 的 /data/free-proxies/*.json
+type fineProxyRow struct {
+	IP     string   `json:"ip"`
+	Port   int      `json:"port"`
+	Protos []string `json:"protos"`
+	Up     float64  `json:"up"`
+}
+
+func parseFineProxyJSON(content string) int {
+	var payload struct {
+		Rows []fineProxyRow `json:"rows"`
+	}
+	if err := json.Unmarshal([]byte(content), &payload); err != nil {
+		return 0
+	}
+	count := 0
+	for _, r := range payload.Rows {
+		if r.IP == "" || r.Port <= 0 {
+			continue
+		}
+		addr := fmt.Sprintf("%s:%d", r.IP, r.Port)
+		added := false
+		for _, p := range r.Protos {
+			proto := strings.ToLower(p)
+			// fineproxy 标注的可用协议直接采用，命中率更高
+			if !supportedProxyScheme(proto) {
+				continue
+			}
+			if normalized, ok := normalizeProxy(proto + "://" + addr); ok {
+				addSocks(normalized)
+				count++
+				added = true
+			}
+		}
+		if !added {
+			continue
+		}
+	}
+	return count
+}
+
+// parseGeonodeJSON 解析 proxylist.geonode.com 的 API
+func parseGeonodeJSON(content string) int {
+	var payload struct {
+		Data []struct {
+			IP        string   `json:"ip"`
+			Port      string   `json:"port"`
+			Protocols []string `json:"protocols"`
+		} `json:"data"`
+	}
+	if err := json.Unmarshal([]byte(content), &payload); err != nil {
+		return 0
+	}
+	count := 0
+	for _, r := range payload.Data {
+		if r.IP == "" || r.Port == "" {
+			continue
+		}
+		addr := r.IP + ":" + r.Port
+		for _, p := range r.Protocols {
+			proto := strings.ToLower(p)
+			if !supportedProxyScheme(proto) {
+				continue
+			}
+			if normalized, ok := normalizeProxy(proto + "://" + addr); ok {
+				addSocks(normalized)
+				count++
+			}
+		}
+	}
+	return count
+}
+
+// parseProxyScrapeJSON 解析 api.proxyscrape.com 的 v4 JSON（format=json）
+func parseProxyScrapeJSON(content string) int {
+	var payload struct {
+		Proxies []struct {
+			Proxy    string `json:"proxy"`
+			Protocol string `json:"protocol"`
+			Alive    bool   `json:"alive"`
+		} `json:"proxies"`
+	}
+	if err := json.Unmarshal([]byte(content), &payload); err != nil {
+		return 0
+	}
+	count := 0
+	for _, r := range payload.Proxies {
+		if !r.Alive || r.Proxy == "" {
+			continue
+		}
+		proto := strings.ToLower(r.Protocol)
+		if !supportedProxyScheme(proto) {
+			continue
+		}
+		if normalized, ok := normalizeProxy(proto + "://" + r.Proxy); ok {
+			addSocks(normalized)
+			count++
+		}
+	}
+	return count
+}

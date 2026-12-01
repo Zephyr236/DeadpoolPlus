@@ -177,7 +177,15 @@ proxyListUrls = [
 从 FOFA 搜索公开的代理池服务（`body="get all proxy from proxy pool"`），并发请求 `/all` 接口获取已维护代理。实测 358 个池 → 2,138 个可用代理。
 
 ### 3. 公开列表下载
-从 60+ GitHub/API 源批量下载代理列表，支持有/无协议前缀两种格式。无协议前缀的 IP:PORT 自动生成协议变体，由健康检测筛选。所有条目都会经过格式与协议校验：**只接受 `socks5://`、`http://`、`https://`**，`socks4`/`vless`/`trojan`/订阅链接等一律丢弃。
+从 60+ 个源批量下载代理，支持三种格式，按 URL 与内容自动识别：
+
+| 类型 | 示例 | 说明 |
+|---|---|---|
+| 结构化 JSON | `fineproxy.org/data/free-proxies/all.json`、geonode API、proxyscrape v4 JSON | 自带协议/存活信息，只取标注可用的协议 |
+| 纯文本 API | `proxy-list.download`、`sockslist.us` | 每行 `IP:PORT` |
+| GitHub 列表 | `ErcinDedeoglu/proxies`、`TuanMinPay/live-proxy` 等 | 每行 `IP:PORT` 或 `protocol://IP:PORT` |
+
+无协议前缀的 IP:PORT 自动生成协议变体，由健康检测筛选。所有条目都会经过格式与协议校验：**只接受 `socks5://`、`http://`、`https://`**，`socks4`/`vless`/`trojan`/订阅链接等一律丢弃。
 
 ### 4. 本地文件
 `lastData.txt` 每行一个代理（`protocol://IP:PORT` 或 `IP:PORT`），随程序启动自动加载。
