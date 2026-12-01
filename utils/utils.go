@@ -591,6 +591,15 @@ func PoolSize() int {
 	return len(EffectiveList)
 }
 
+// EffectiveSnapshot 线程安全地返回有效池的副本
+func EffectiveSnapshot() []string {
+	mu.Lock()
+	defer mu.Unlock()
+	out := make([]string, len(EffectiveList))
+	copy(out, EffectiveList)
+	return out
+}
+
 // ResetPool 清空有效池与统计信息（用于 --collect-only 全量重建）
 func ResetPool() {
 	mu.Lock()

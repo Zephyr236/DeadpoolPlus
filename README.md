@@ -92,6 +92,38 @@ curl -O https://raw.githubusercontent.com/Zephyr236/DeadpoolPlus/main/lastData.t
 
 ---
 
+## 按国家/地区分类的代理文件
+
+`--collect-only` 采集完成后，程序会查询每个代理 IP 的归属地（[ip-api.com](https://ip-api.com) 批量接口），把有效代理按国家/地区代码写入 `proxies/` 目录，并随 CI 一起提交到仓库：
+
+```
+proxies/
+├── all       # 全部可用代理（总计）
+├── US        # 美国
+├── CN        # 中国
+├── HK        # 香港
+├── JP        # 日本
+└── ZZ        # 归属地未知（查询失败或非公网 IP）
+```
+
+- 每行一个代理，格式 `protocol://IP:PORT`，按协议排序
+- 同一 IP 的不同协议会分别保留（`socks5://`、`http://`、`https://`）
+- 地区代码采用 ISO 3166-1 alpha-2（`US`、`CN`、`HK`、`JP`…），未知归入 `ZZ`
+- `geo_cache.json` 缓存已查询的 IP，避免每轮重复请求；可随时删除以强制刷新
+- 直接使用：
+
+```bash
+# 只要某个国家的代理
+curl -O https://raw.githubusercontent.com/Zephyr236/DeadpoolPlus/main/proxies/US
+
+# 全部代理
+curl -O https://raw.githubusercontent.com/Zephyr236/DeadpoolPlus/main/proxies/all
+```
+
+> 归属地按 IP 判断，与代理实际出口国家可能存在偏差（尤其是 CDN/云主机）。免费接口限速约 40 次/分钟，程序已自动分批与限速。
+
+---
+
 ## 配置说明
 
 ```toml

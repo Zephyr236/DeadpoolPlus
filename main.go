@@ -17,6 +17,29 @@ import (
 	"github.com/robfig/cron/v3"
 )
 
+// writeRegionFiles 对当前有效池做归属地分类并写入 proxies/ 目录，失败不影响主流程
+func writeRegionFiles() {
+	_, err := os.Stat(utils.LastDataFile)
+	if err != nil {
+		return
+	}
+	fmt.Print(utils.ColorCyan + "\n===按国家/地区分类代理===\n" + utils.ColorReset)
+	start := time.Now()
+	snapshot := utils.EffectiveSnapshot()
+	counts, failed, err := utils.ClassifyAndWrite(snapshot, utils.ProxyDataDir, utils.GeoCacheFile)
+	if err != nil {
+		fmt.Printf(utils.ColorRed+"[geo] 分类写入失败: %v\n"+utils.ColorReset, err)
+		return
+	}
+	utils.PrintRegionSummary(counts)
+	if failed > 0 {
+		fmt.Printf(utils.ColorYellow+"[geo] 有 %d 个批次查询失败，相关 IP 暂归入 %s，下轮会重试\n"+utils.ColorReset,
+			failed, utils.UnknownRegion)
+	}
+	fmt.Printf(utils.ColorGreen+"地区分类完成，用时 %ds，文件位于 %s/\n"+utils.ColorReset,
+		int(time.Since(start).Seconds()), utils.ProxyDataDir)
+}
+
 func main() {
 	utils.Banner()
 	fmt.Print(utils.ColorCyan + "By:thinkoaa GitHub:https://github.com/thinkoaa/Deadpool\n" + utils.ColorReset + "\n")
@@ -176,6 +199,8 @@ func main() {
 
 	if collectOnly {
 		fmt.Printf(utils.ColorGreen+"采集完成！%d 个可用代理已保存至 %s\n"+utils.ColorReset, utils.PoolSize(), utils.LastDataFile)
+		// 按国家/地区分类写入 proxies/（all 为总表，其余以 US/CN/HK 等代码命名）
+		writeRegionFiles()
 		return
 	}
 
