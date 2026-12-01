@@ -32,6 +32,14 @@ func parseProxySource(rawURL, content string) int {
 			return parseDahonoJSON(content)
 		}
 	}
+	// spys.one：端口经 document.write + XOR 混淆
+	if strings.Contains(host, "spys.one") {
+		return parseSpysXOR(content)
+	}
+	// my-proxy.com：ip:port#CC 文本
+	if strings.Contains(host, "my-proxy.com") {
+		return parseMyProxy(content)
+	}
 	// ip.ihuan.me 的分页 token 是混淆值，必须先于通用表格解析处理
 	if strings.Contains(host, "ihuan.me") {
 		return parseIhuanWithPagination(rawURL, content)

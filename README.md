@@ -186,10 +186,22 @@ proxyListUrls = [
 | GitHub 列表 | `ErcinDedeoglu/proxies`、`TuanMinPay/live-proxy` 等 | 每行 `IP:PORT` 或 `protocol://IP:PORT` |
 | HTML 表格 | `89ip.cn`、`ip3366.net`、`free-proxy-list.net`、`us-proxy.org`、`sslproxies.org` | 自动成对解析 IP 列与端口列 |
 | HTML 行结构 | `zdaye.com`（ul-row/proxy_ip）、`ip.ihuan.me`（混淆分页 token） | 结构化字段解析，自动跟随页面内全部分页链接 |
+| 混淆/反爬 | `spys.one`（端口 XOR 混淆）、`my-proxy.com`（ip:port#CC）、`hide.mn` | 内置解码器，无需浏览器 |
 
 ### 深度报告来源
 
 `data-sources-report` 调研过的源已逐一验证并接入：mzyui/proxy-list（108,908 行）、IPLocate 按协议拆分、Proxmint（CC BY 4.0）、Thordata（MIT）、gproxynet、Databay 按国家、FusionProxies、maximilianfeix、proxy-free，以及 **Dahono 免费 API**（5,212 存活，自带 uptime/延迟，支持分页）。
+
+### 混淆与反爬的处理方式
+
+| 站点 | 机制 | 处理 |
+|---|---|---|
+| spys.one | 端口以 `document.write(":"+(a^b)+(c^d))` 输出，密钥在页面脚本定义 | 解析变量表后按位位置 XOR 还原端口，纯 Go 实现 |
+| my-proxy.com | `ip:port#国家` 纯文本 | 直接解析 |
+| hide.mn | 直连受限，需正常会话 | 带 Cookie 会话抓取 |
+| zdaye.com | 阿里云 WAF 按来源 IP 封禁 | 直连失败自动经已测活代理重试 |
+
+以上均先确认 robots.txt 允许抓取；有官方接口的优先走官方接口，未做验证码破解或恶意绕过。
 
 ### 反爬站点的绕过
 
