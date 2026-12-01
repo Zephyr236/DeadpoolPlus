@@ -147,3 +147,80 @@ func parseLooseIPPort(content string) int {
 }
 
 var _ = fmt.Sprintf
+
+var ihuanPageToken = regexp.MustCompile(`\?page=([0-9a-zA-Z]+)"`)
+
+// parseIhuanWithPagination 解析 ip.ihuan.me：
+// 该站分页参数是混淆 token，只能从首页 HTML 里提取全部页面链接。
+// 首页内容由调用方传入（已下载），其余页面在此逐页抓取。
+func parseIhuanWithPagination(baseURL, homeContent string) int {
+	tokens := map[string]struct{}{}
+	for _, m := range ihuanPageToken.FindAllStringSubmatch(homeContent, -1) {
+		tokens[m[1]] = struct{}{}
+	}
+	count := parseHTMLProxyTable(homeContent)
+	for tok := range tokens {
+		if tok == "1" {
+			continue // 首页已解析
+		}
+		pageURL := "https://ip.ihuan.me/?page=" + tok
+		content, err := fetchContent(pageURL, "GET", 25, nil, nil, "")
+		if err != nil {
+			continue
+		}
+		count += parseHTMLProxyTable(content)
+	}
+	return count
+}
+
+var (
+	// zdaye 等站点：<ul class="ul-row"> ... <p class="proxy_ip">IP</p> ... Port：8080
+	ulRow      = regexp.MustCompile(`(?is)<(?:ul|div)[^>]*class="[^"]*(?:ul-row|row|item)[^"]*"[^>]*>(.*?)</(?:ul|div)>`)
+	zdayeIP    = regexp.MustCompile(`(?i)<p[^>]*class="[^"]*proxy_ip[^"]*"[^>]*>\s*([0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3})`)
+	zdayePort  = regexp.MustCompile(`(?i)Port[：:]\s*([0-9]{1,5})`)
+	anyIPInRaw = regexp.MustCompile(`\b([0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3})\b`)
+)
+
+// parseListItemSource 解析非表格型的行结构页面（如 zdaye 的 ul-row + proxy_ip/proxy_port）
+func parseListItemSource(content string) int {
+	count := 0
+	seen := make(map[string]struct{})
+	addAddr := func(ip, port string) bool {
+		addr := ip + ":" + port
+		if _, dup := seen[addr]; dup {
+			return false
+		}
+		p, err := strconv.Atoi(port)
+		if err != nil || p < 1 || p > 65535 {
+			return false
+		}
+		seen[addr] = struct{}{}
+		for _, proto := range []string{"socks5", "http", "https"} {
+			if normalized, ok := normalizeProxy(proto + "://" + addr); ok {
+				addSocks(normalized)
+			}
+		}
+		count++
+		return true
+	}
+
+	for _, row := range ulRow.FindAllStringSubmatch(content, -1) {
+		if len(row) < 2 {
+			continue
+		}
+		body := row[1]
+		ipm := zdayeIP.FindStringSubmatch(body)
+		pm := zdayePort.FindStringSubmatch(body)
+		if len(ipm) > 1 && len(pm) > 1 {
+			addAddr(ipm[1], pm[1])
+			continue
+		}
+		// 兜底：行内第一个 IP 与第一个 Port 数字配对
+		ips := anyIPInRaw.FindAllStringSubmatch(body, -1)
+		ports := regexp.MustCompile(`(?i)Port[：:]\s*([0-9]{1,5})`).FindAllStringSubmatch(body, -1)
+		if len(ips) > 0 && len(ports) > 0 {
+			addAddr(ips[0][1], ports[0][1])
+		}
+	}
+	return count
+}

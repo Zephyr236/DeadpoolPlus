@@ -188,10 +188,14 @@ func GetProxiesFromURLs(urls []string) {
 			defer func() { <-sem }()
 
 			fmt.Printf("***下载代理列表: %s***\n", url)
-			content, err := fetchContent(url, "GET", 30, nil, nil, "")
+			// 直连失败时回退到已测活的代理，绕过按来源 IP 封禁的站点
+			content, usedProxy, err := fetchViaFallbackProxy(url, 30)
 			if err != nil {
 				fmt.Printf("  下载失败: %v\n", err)
 				return
+			}
+			if usedProxy != "" {
+				fmt.Printf("  (直连失败，经代理 %s 抓取)\n", usedProxy)
 			}
 
 			count := parseProxySource(url, content)

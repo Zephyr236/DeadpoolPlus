@@ -30,6 +30,16 @@ func parseProxySource(rawURL, content string) int {
 			return parseProxyScrapeJSON(content)
 		}
 	}
+	// ip.ihuan.me 的分页 token 是混淆值，必须先于通用表格解析处理
+	if strings.Contains(host, "ihuan.me") {
+		return parseIhuanWithPagination(rawURL, content)
+	}
+	// zdaye 等使用 ul-row + proxy_ip/proxy_port 结构的站点
+	if strings.Contains(host, "zdaye.com") {
+		if n := parseListItemSource(content); n > 0 {
+			return n
+		}
+	}
 	// HTML 表格型站点（89ip.cn、ip3366.net 等）
 	if looksLikeHTML(content) {
 		if n := parseHTMLProxyTable(content); n > 0 {
@@ -57,7 +67,7 @@ func parseTextProxyList(content string) int {
 		if normalized, ok := normalizeProxy("http://" + line); ok {
 			// 无协议前缀：同一 IP:PORT 可能是任意协议，全部生成由检测筛选
 			_, addr := parseProxyURL(normalized)
-			for _, proto := range []string{"socks5", "socks4", "http", "https"} {
+			for _, proto := range []string{"socks5", "http", "https"} {
 				addSocks(proto + "://" + addr)
 			}
 			count++

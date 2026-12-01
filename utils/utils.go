@@ -339,12 +339,24 @@ func addSocks(socks5 string) {
 	addSocksMu.Unlock()
 }
 
+// fetchContent 发起请求。
+// 若传入的 headers 中含 X-Via-Proxy（格式 scheme://ip:port），
+// 则该请求经由该代理发出，用于绕过按 IP 封禁的数据源。
 func fetchContent(baseURL string, method string, timeout int, urlParams map[string]string, headers map[string]string, jsonBody string) (string, error) {
+	tr := &http.Transport{
+		TLSClientConfig: &tls.Config{InsecureSkipVerify: true},
+	}
+	if via := headers["X-Via-Proxy"]; via != "" {
+		delete(headers, "X-Via-Proxy")
+		ps, pa := parseProxyURLForTransport(via)
+		if err := attachProxy(tr, ps, pa); err != nil {
+			fmt.Printf(ColorYellow+"[proxy] %s 不可用，改用直连: %v\n"+ColorReset, via, err)
+			tr = &http.Transport{TLSClientConfig: &tls.Config{InsecureSkipVerify: true}}
+		}
+	}
 	client := &http.Client{
-		Transport: &http.Transport{
-			TLSClientConfig: &tls.Config{InsecureSkipVerify: true},
-		},
-		Timeout: time.Duration(timeout) * time.Second,
+		Transport: tr,
+		Timeout:   time.Duration(timeout) * time.Second,
 	}
 	u, err := url.Parse(baseURL)
 	if err != nil {
