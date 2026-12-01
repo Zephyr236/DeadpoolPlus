@@ -94,7 +94,9 @@ curl -O https://raw.githubusercontent.com/Zephyr236/DeadpoolPlus/main/lastData.t
 
 ## 按国家/地区分类的代理文件
 
-`--collect-only` 采集完成后，程序会查询每个代理 IP 的归属地（[ip-api.com](https://ip-api.com) 批量接口），把有效代理按国家/地区代码写入 `proxies/` 目录，并随 CI 一起提交到仓库：
+`--collect-only` 采集完成后，程序会查询每个代理 IP 的归属地，把有效代理按国家/地区代码写入 `proxies/` 目录，并随 CI 一起提交到仓库。
+
+归属地查询采用**多服务并行**：`ip-api.com`（100 IP/批）、`ipwho.is`、`api.country.is`、`api.iplocation.net`、`iplocate.io` 共享一个任务队列并发认领，查到即出队，单个 IP 不会被重复请求；某服务失败或限速时，IP 自动转给其他服务或下一轮重试。实测 200 个 IP 约 4 秒完成。
 
 ```
 proxies/
@@ -120,7 +122,7 @@ curl -O https://raw.githubusercontent.com/Zephyr236/DeadpoolPlus/main/proxies/US
 curl -O https://raw.githubusercontent.com/Zephyr236/DeadpoolPlus/main/proxies/all
 ```
 
-> 归属地按 IP 判断，与代理实际出口国家可能存在偏差（尤其是 CDN/云主机）。免费接口限速约 40 次/分钟，程序已自动分批与限速。
+> 归属地按 IP 判断，与代理实际出口国家可能存在偏差（尤其是 CDN/云主机）。各免费接口有各自的限速，程序自动分批、限速与失败重试；单个服务被限流只影响自身份额。
 
 ---
 

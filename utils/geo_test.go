@@ -3,14 +3,16 @@ package utils
 import (
 	"os"
 	"path/filepath"
+	"strconv"
+	"sync"
 	"testing"
 )
 
-func stubGeoLookup(t *testing.T, fn func([]string) (map[string]string, error)) {
+func stubGeoLookup(t *testing.T, fn func([]string) map[string]string) {
 	t.Helper()
-	old := geoLookup
-	geoLookup = fn
-	t.Cleanup(func() { geoLookup = old })
+	old := geoLookupAll
+	geoLookupAll = fn
+	t.Cleanup(func() { geoLookupAll = old })
 }
 
 func TestClassifyAndWriteUsesCache(t *testing.T) {
@@ -28,14 +30,14 @@ func TestClassifyAndWriteUsesCache(t *testing.T) {
 		t.Fatal(err)
 	}
 	// 3.3.3.3 走 stub，返回 US；其余应命中缓存
-	stubGeoLookup(t, func(ips []string) (map[string]string, error) {
+	stubGeoLookup(t, func(ips []string) map[string]string {
 		out := map[string]string{}
 		for _, ip := range ips {
 			if ip == "3.3.3.3" {
 				out[ip] = "US"
 			}
 		}
-		return out, nil
+		return out
 	})
 
 	proxies := []string{
@@ -114,4 +116,58 @@ func splitNonEmpty(s string) []string {
 		}
 	}
 	return out
+}
+
+func TestLookupAllProvidersEachIPClaimedOnce(t *testing.T) {
+	var mu sync.Mutex
+	seen := map[string]int{}
+	var totalCalls int
+	mk := func(name string, batch int, failEvery int) *geoProvider {
+		calls := 0
+		return &geoProvider{name: name, batch: batch, fetch: func(ips []string) (map[string]string, error) {
+			mu.Lock()
+			totalCalls++
+			calls++
+			fail := failEvery > 0 && calls%failEvery == 0
+			for _, ip := range ips {
+				if !fail {
+					seen[ip]++
+				}
+			}
+			mu.Unlock()
+			out := map[string]string{}
+			if !fail {
+				for _, ip := range ips {
+					out[ip] = "US"
+				}
+			}
+			return out, nil
+		}}
+	}
+	oldProviders, oldLookup := geoProviders, geoLookupAll
+	geoProviders = func() []*geoProvider {
+		return []*geoProvider{mk("a", 3, 0), mk("b", 1, 2), mk("c", 1, 3)}
+	}
+	geoLookupAll = lookupAllProviders
+	t.Cleanup(func() { geoProviders, geoLookupAll = oldProviders, oldLookup })
+
+	var ips []string
+	for i := 0; i < 50; i++ {
+		ips = append(ips, "10.0.0."+strconv.Itoa(i))
+	}
+	res := lookupAllProviders(ips)
+
+	if len(res) != len(ips) {
+		t.Errorf("应解析全部 %d 个 IP，实际 %d", len(ips), len(res))
+	}
+	mu.Lock()
+	defer mu.Unlock()
+	for ip, n := range seen {
+		if n != 1 {
+			t.Errorf("IP %s 被成功查询 %d 次，应恰好 1 次（共享队列去重失效）", ip, n)
+		}
+	}
+	if totalCalls > len(ips)*3 {
+		t.Errorf("请求次数 %d 过高，说明失败重试失控", totalCalls)
+	}
 }
