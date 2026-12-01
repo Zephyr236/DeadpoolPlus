@@ -30,6 +30,12 @@ func parseProxySource(rawURL, content string) int {
 			return parseProxyScrapeJSON(content)
 		}
 	}
+	// HTML 表格型站点（89ip.cn、ip3366.net 等）
+	if looksLikeHTML(content) {
+		if n := parseHTMLProxyTable(content); n > 0 {
+			return n
+		}
+	}
 	return parseTextProxyList(content)
 }
 

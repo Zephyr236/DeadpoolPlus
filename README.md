@@ -181,9 +181,10 @@ proxyListUrls = [
 
 | 类型 | 示例 | 说明 |
 |---|---|---|
-| 结构化 JSON | `fineproxy.org/data/free-proxies/all.json`、geonode API、proxyscrape v4 JSON | 自带协议/存活信息，只取标注可用的协议 |
-| 纯文本 API | `proxy-list.download`、`sockslist.us` | 每行 `IP:PORT` |
+| 结构化 JSON | `fineproxy.org/data/free-proxies/all.json`、geonode API、proxyscrape v4 JSON | 自带协议/存活信息，只取标注可用的协议；可按 `country=` 定向取某国 |
+| 纯文本 API | `proxy-list.download`、`openproxylist.xyz`、`proxyspace.pro` | 每行 `IP:PORT` |
 | GitHub 列表 | `ErcinDedeoglu/proxies`、`TuanMinPay/live-proxy` 等 | 每行 `IP:PORT` 或 `protocol://IP:PORT` |
+| HTML 表格 | `89ip.cn`、`ip3366.net`、`free-proxy-list.net`、`us-proxy.org`、`sslproxies.org` | 自动成对解析 IP 列与端口列 |
 
 无协议前缀的 IP:PORT 自动生成协议变体，由健康检测筛选。所有条目都会经过格式与协议校验：**只接受 `socks5://`、`http://`、`https://`**，`socks4`/`vless`/`trojan`/订阅链接等一律丢弃。
 
