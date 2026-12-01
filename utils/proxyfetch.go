@@ -153,15 +153,41 @@ func readProxyFile(path string, max int) []string {
 	return out
 }
 
-// fetchViaFallbackProxy 直连失败时，依次尝试通过已测活代理抓取。
-// 成功返回内容与所用代理；全部失败返回错误。
+// 仅对这些站点启用"经代理重试"。
+// 它们按来源 IP 封禁（如 zdaye.com 的阿里云 WAF 对机房 IP 返回 405），
+// 换代理出口才有意义。其余站点（如 Cloudflare 后的 spys.one）直连本身正常，
+// 盲目经代理反而会失败，因此只做直连重试。
+var proxyFallbackHosts = []string{"zdaye.com"}
+
+func needsProxyFallback(rawURL string) bool {
+	for _, h := range proxyFallbackHosts {
+		if strings.Contains(rawURL, h) {
+			return true
+		}
+	}
+	return false
+}
+
+// fetchViaFallbackProxy 抓取数据源：
+//   - 直连失败时，对需要代理的站点依次尝试已测活代理；
+//   - 其余站点仅重试一次直连（应对瞬时抖动）。
 func fetchViaFallbackProxy(baseURL string, timeout int) (string, string, error) {
-	// 先直连
 	if content, err := fetchContent(baseURL, "GET", timeout, nil, nil, ""); err == nil && len(strings.TrimSpace(content)) > 0 {
 		return content, "", nil
 	}
-	maxTries := 8
-	cands := proxyCandidates(maxTries)
+	if !needsProxyFallback(baseURL) {
+		// 直连重试一次
+		content, err := fetchContent(baseURL, "GET", timeout, nil, nil, "")
+		if err == nil && len(strings.TrimSpace(content)) > 0 {
+			return content, "", nil
+		}
+		if err != nil {
+			return "", "", err
+		}
+		return "", "", fmt.Errorf("直连返回空内容")
+	}
+
+	cands := proxyCandidates(8)
 	if len(cands) == 0 {
 		return "", "", fmt.Errorf("直连失败且没有可用代理")
 	}
