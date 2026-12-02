@@ -164,9 +164,8 @@ proxyListUrls = [
     'https://router.dahono.com/api/proxy/free?limit=500&page=1',
     'https://router.dahono.com/api/proxy/free?limit=500&page=2',
     'https://router.dahono.com/api/proxy/free?limit=500&page=3',
-    # === 混淆/反爬站点（已实现解密与结构化解析） ===
-    'https://spys.one/en/free-proxy-list/',
-    'https://spys.one/en/socks-proxy-list/',
+    # === 混淆/反爬站点 ===
+    # 注：spys.one 官方条款仅允许使用其 TXT 入口、禁止自动解析 HTML，已移除
     'https://www.my-proxy.com/free-socks-5-proxy.html',
     'https://www.my-proxy.com/free-proxy-list.html',
     'https://hide.mn/en/proxy-list/',
