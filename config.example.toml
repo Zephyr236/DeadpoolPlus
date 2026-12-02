@@ -15,7 +15,7 @@ periodicGetSocks=''#如0 6 * * 6为每周六早上6点去通过fofa、hunter、q
 checkURL='http://www.msftconnecttest.com/connecttest.txt'#检测目标URL
 checkRspKeywords='Microsoft Connect Test'#响应中必须包含的关键字
 maxConcurrentReq=1000 #并发检测数（VPS建议500-1000，本机建议50-100）
-timeout=5 #单个代理检测超时（秒），5秒可多筛出约 20-30% 慢速但可用的代理；追求速度可改回 3
+timeout=8 #单个代理检测超时（秒）。矩阵分片后耗时充裕，放宽可多捞慢速代理；追求速度可改回 3
 
 [checkSocks.checkGeolocate]##******非特殊情况，默认即可******通过访问返回IP归属地信息的URL和关键字判断，来排除某些代理，如：某些情况下，真正要访问的系统限制只有大陆地区IP可以访问
 switch='close' #open:启用，非open:禁用
