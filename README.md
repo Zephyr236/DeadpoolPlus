@@ -59,7 +59,7 @@ curl -O https://raw.githubusercontent.com/Zephyr236/DeadpoolPlus/main/lastData.t
 ./DeadpoolPlus_linux_amd64
 ```
 
-> 前提：仓库已配置 GitHub Actions 定时采集（见下方章节），产出 `lastData.txt` 并自动提交到仓库。
+> 前提：仓库已配置 GitHub Actions 采集（见下方章节），手动触发后产出 `lastData.txt` 并自动提交到仓库。
 
 ---
 
@@ -316,7 +316,9 @@ SHARD_INDEX=0 SHARD_TOTAL=4 ./deadpool -c config.toml --shard check \
 
 ## GitHub Actions 定时采集
 
-项目已内置 CI 工作流 `.github/workflows/collect-proxies.yml`，每 6 小时自动采集代理并提交 `lastData.txt`。
+项目已内置 CI 工作流 `.github/workflows/collect-proxies.yml`。
+
+> **当前配置为仅手动触发**：`schedule` 已注释，不会自动运行。需要定时采集时，在 workflow 中取消 `schedule` 两行的注释即可。
 
 每次运行都是**全量重建**：只写入本轮检测存活的代理（按协议排序输出，diff 稳定），不会把已死代理永久留在文件里。
 
@@ -324,7 +326,7 @@ SHARD_INDEX=0 SHARD_TOTAL=4 ./deadpool -c config.toml --shard check \
 1. Fork/Import 本仓库（**设为 Private**）
 2. Settings → Actions → General → 勾选 Read and write permissions
 3. Settings → Secrets → Actions → 添加 `FOFA_KEY`（CI 会把它注入到 `config.example.toml` 的 `your-fofa-key` 占位符）
-4. Actions 标签页手动触发或等待定时执行（每 6 小时）
+4. 在 Actions 标签页手动点击 Run workflow 触发（当前未启用定时执行）
 
 ---
 

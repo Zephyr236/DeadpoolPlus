@@ -1,9 +1,10 @@
 name: Collect Proxies
 
 on:
+  # 仅手动触发；自动定时采集已注释，需要时取消下面两行注释即可恢复
   workflow_dispatch:
-  schedule:
-    - cron: "0 */6 * * *"   # 每 6 小时自动采集一次（与 README 一致）
+  # schedule:
+  #   - cron: "0 */6 * * *"   # 每 6 小时自动采集一次
 
 env:
   SHARD_TOTAL: 4
