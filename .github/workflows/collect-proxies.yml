@@ -108,7 +108,13 @@ jobs:
           if [ -s lastData.txt ]; then
             git add lastData.txt proxies geo_cache.json
             git commit -m "chore: update proxy list [skip ci] ($(date +%Y-%m-%d))" || echo "no changes"
-            git push origin HEAD:main
+            # 运行期间若有人推了新代码，先 rebase 再重试，避免 push 被拒
+            for i in 1 2 3; do
+              if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+                echo "pushed on attempt $i"; break
+              fi
+              echo "push 第 $i 次失败，重试..."; sleep 5
+            done
           else
             echo "lastData.txt empty or missing, skip commit"
           fi
