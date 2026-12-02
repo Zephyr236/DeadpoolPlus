@@ -5,39 +5,101 @@ on:
   schedule:
     - cron: "0 */6 * * *"   # 每 6 小时自动采集一次（与 README 一致）
 
+env:
+  SHARD_TOTAL: 4
+
 jobs:
+  # 1) 只采集候选列表，各分片共用
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
-    permissions:
-      contents: write
-
+    timeout-minutes: 20
+    outputs:
+      count: ${{ steps.collect.outputs.count }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Setup Go
-        uses: actions/setup-go@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
         with:
           go-version: "1.23"
-
       - name: Prepare config
         run: |
-          # 仓库只提交不含密钥的 config.example.toml，真实 key 由 secret 注入
           sed "s/your-fofa-key/${{ secrets.FOFA_KEY }}/" config.example.toml > config_ci.toml
-          if ! grep -q "${{ secrets.FOFA_KEY }}" config_ci.toml; then
-            echo "FOFA_KEY 注入失败：config.example.toml 中缺少 your-fofa-key 占位符"; exit 1
-          fi
-
-      - name: Collect Proxies
+          grep -q "${{ secrets.FOFA_KEY }}" config_ci.toml || { echo "FOFA_KEY 注入失败"; exit 1; }
+      - name: Collect candidates
+        id: collect
         run: |
           go build -ldflags="-s -w" -o deadpool main.go
-          # --collect-only 每次全量重建：只写入本轮检测存活的代理（排序输出，diff 稳定）
-          ./deadpool -c config_ci.toml --collect-only
-          echo "Collection done, proxies: $(wc -l < lastData.txt 2>/dev/null || echo 0)"
+          ./deadpool -c config_ci.toml --shard collect --candidates candidates.txt
+          echo "count=$(wc -l < candidates.txt)" >> $GITHUB_OUTPUT
+      - uses: actions/upload-artifact@v4
+        with:
+          name: candidates
+          path: candidates.txt
+          retention-days: 1
 
+  # 2) 分片并行检测
+  check:
+    needs: collect
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+      - name: Prepare config
+        run: |
+          sed "s/your-fofa-key/${{ secrets.FOFA_KEY }}/" config.example.toml > config_ci.toml
+      - uses: actions/download-artifact@v4
+        with:
+          name: candidates
+          path: .
+      - name: Check shard ${{ matrix.shard }}
+        env:
+          SHARD_INDEX: ${{ matrix.shard }}
+        run: |
+          go build -ldflags="-s -w" -o deadpool main.go
+          ./deadpool -c config_ci.toml --shard check \
+            --candidates candidates.txt \
+            --shard-out shard_${{ matrix.shard }}.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.shard }}
+          path: shard_${{ matrix.shard }}.txt
+          retention-days: 1
+
+  # 3) 合并 + 地区分类 + 提交
+  merge:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+      - name: Prepare config
+        run: sed "s/your-fofa-key/${{ secrets.FOFA_KEY }}/" config.example.toml > config_ci.toml
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shard-*
+          path: shards
+          merge-multiple: true
+      - name: Merge and classify
+        run: |
+          go build -ldflags="-s -w" -o deadpool main.go
+          FILES=$(ls shards/shard_*.txt | paste -sd, -)
+          echo "shard files: $FILES"
+          test -n "$FILES" || { echo "没有可用的分片结果"; exit 1; }
+          ./deadpool -c config_ci.toml --shard merge --shard-files "$FILES"
+          echo "Collection done, proxies: $(wc -l < lastData.txt 2>/dev/null || echo 0)"
       - name: Commit and Push
         run: |
           git config user.name "github-actions[bot]"
@@ -47,5 +109,5 @@ jobs:
             git commit -m "chore: update proxy list [skip ci] ($(date +%Y-%m-%d))" || echo "no changes"
             git push origin HEAD:main
           else
-            echo "lastData.txt is empty or missing, skip commit"
+            echo "lastData.txt empty or missing, skip commit"
           fi

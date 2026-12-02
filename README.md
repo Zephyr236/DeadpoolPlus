@@ -297,6 +297,23 @@ DeadpoolPlus 支持三种上游代理协议（暂不支持 SOCKS4）：
 
 ---
 
+## 矩阵并行检测
+
+CI 把采集拆成三段，检测按 4 个分片并行跑，总耗时约为单进程的 1/4：
+
+| 阶段 | 命令 | 作用 |
+|---|---|---|
+| collect | `--shard collect` | 只采集候选，写 `candidates.txt` |
+| check ×4 | `--shard check` + `SHARD_INDEX/SHARD_TOTAL` | 每个分片检测 `index%total==shard` 的候选 |
+| merge | `--shard merge` | 合并去重、按地区分类、提交 |
+
+```bash
+SHARD_INDEX=0 SHARD_TOTAL=4 ./deadpool -c config.toml --shard check \
+  --candidates candidates.txt --shard-out shard_0.txt
+```
+
+---
+
 ## GitHub Actions 定时采集
 
 项目已内置 CI 工作流 `.github/workflows/collect-proxies.yml`，每 6 小时自动采集代理并提交 `lastData.txt`。

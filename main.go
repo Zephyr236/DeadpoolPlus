@@ -40,6 +40,44 @@ func writeRegionFiles() {
 		int(time.Since(start).Seconds()), utils.ProxyDataDir)
 }
 
+// runShardMode 执行矩阵分片的某个阶段
+func runShardMode(mode string, config utils.Config, candidatesPath, shardOut, shardFileList string) {
+	switch mode {
+	case "collect":
+		n, err := utils.WriteCandidates(config, candidatesPath)
+		if err != nil {
+			fmt.Printf(utils.ColorRed+"[collect] 写出候选失败: %v\n"+utils.ColorReset, err)
+			os.Exit(1)
+		}
+		fmt.Printf(utils.ColorGreen+"[collect] 候选已写入 %s，共 %d 条\n"+utils.ColorReset, candidatesPath, n)
+	case "check":
+		shard, total := utils.ParseShardEnv()
+		alive, totalCand, err := utils.CheckShard(config, candidatesPath, shardOut, shard, total)
+		if err != nil {
+			fmt.Printf(utils.ColorRed+"[check] 失败: %v\n"+utils.ColorReset, err)
+			os.Exit(1)
+		}
+		fmt.Printf(utils.ColorGreen+"[check] 分片 %d/%d 完成：候选 %d，存活 %d，结果 %s\n"+utils.ColorReset,
+			shard+1, total, totalCand, alive, shardOut)
+	case "merge":
+		var paths []string
+		for _, p := range strings.Split(shardFileList, ",") {
+			if p = strings.TrimSpace(p); p != "" {
+				paths = append(paths, p)
+			}
+		}
+		n, err := utils.MergeShards(config, paths, utils.LastDataFile)
+		if err != nil {
+			fmt.Printf(utils.ColorRed+"[merge] 失败: %v\n"+utils.ColorReset, err)
+			os.Exit(1)
+		}
+		fmt.Printf(utils.ColorGreen+"合并完成：%d 个可用代理已写入 %s\n"+utils.ColorReset, n, utils.LastDataFile)
+	default:
+		fmt.Printf(utils.ColorRed+"未知的 --shard 模式: %s\n"+utils.ColorReset, mode)
+		os.Exit(1)
+	}
+}
+
 func main() {
 	utils.Banner()
 	fmt.Print(utils.ColorCyan + "By:thinkoaa GitHub:https://github.com/thinkoaa/Deadpool\n" + utils.ColorReset + "\n")
@@ -49,6 +87,10 @@ func main() {
 	lastDataPath := utils.LastDataFile
 	help := false
 	collectOnly := false
+	shardMode := "" // collect | check | merge
+	candidatesPath := "candidates.txt"
+	shardOut := ""      // check 模式输出
+	shardFileList := "" // merge 模式：逗号分隔的分片文件
 
 	for i := 1; i < len(os.Args); i++ {
 		arg := os.Args[i]
@@ -67,6 +109,26 @@ func main() {
 			}
 		} else if arg == "--collect-only" {
 			collectOnly = true
+		} else if arg == "--shard" {
+			if i+1 < len(os.Args) {
+				shardMode = os.Args[i+1]
+				i++
+			}
+		} else if arg == "--candidates" {
+			if i+1 < len(os.Args) {
+				candidatesPath = os.Args[i+1]
+				i++
+			}
+		} else if arg == "--shard-out" {
+			if i+1 < len(os.Args) {
+				shardOut = os.Args[i+1]
+				i++
+			}
+		} else if arg == "--shard-files" {
+			if i+1 < len(os.Args) {
+				shardFileList = os.Args[i+1]
+				i++
+			}
 		}
 	}
 
@@ -76,6 +138,7 @@ func main() {
 		fmt.Println(utils.ColorCyan + "  -c, --config <path> 指定配置文件路径 (默认: config.toml)" + utils.ColorReset)
 		fmt.Println(utils.ColorCyan + "  -l, --lastdata <path> 指定lastdata文件路径 (默认: lastData.txt)" + utils.ColorReset)
 		fmt.Println(utils.ColorCyan + "  --collect-only       仅采集+检测代理后退出，不启动SOCKS5服务" + utils.ColorReset)
+		fmt.Println(utils.ColorCyan + "  --shard <collect|check|merge>  矩阵分片采集（CI 内部使用）" + utils.ColorReset)
 		os.Exit(0)
 	}
 
@@ -118,6 +181,11 @@ func main() {
 			quickStart = true
 			fmt.Printf(utils.ColorGreen+"从 %s 加载了 %d 个已验证代理，立即启动服务\n"+utils.ColorReset, utils.LastDataFile, existingCount)
 		}
+	}
+
+	if shardMode != "" {
+		runShardMode(shardMode, config, candidatesPath, shardOut, shardFileList)
+		return
 	}
 
 	if collectOnly {
