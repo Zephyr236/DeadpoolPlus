@@ -187,7 +187,6 @@ func GetProxiesFromURLs(urls []string) {
 			defer urlWg.Done()
 			defer func() { <-sem }()
 
-			fmt.Printf("***下载代理列表: %s***\n", url)
 			// 直连失败时回退到已测活的代理，绕过按来源 IP 封禁的站点
 			content, usedProxy, err := fetchViaFallbackProxy(url, 30)
 			if err != nil {
@@ -202,7 +201,9 @@ func GetProxiesFromURLs(urls []string) {
 			totalMu.Lock()
 			totalCollected += count
 			totalMu.Unlock()
-			fmt.Printf("  %s → %d 个代理\n", url, count)
+			if !Quiet {
+				fmt.Printf("  %-70s %6d 条\n", truncateURL(url, 70), count)
+			}
 		}(u)
 	}
 	urlWg.Wait()
@@ -236,4 +237,12 @@ func GetSocksFromFile(socksFileName string) {
 	} else {
 		fmt.Println(socksFileName + "文件不存在，将根据配置信息从网络空间测绘平台取代理")
 	}
+}
+
+// truncateURL 截断过长 URL，保持日志对齐
+func truncateURL(u string, max int) string {
+	if len(u) <= max {
+		return u
+	}
+	return "..." + u[len(u)-(max-3):]
 }

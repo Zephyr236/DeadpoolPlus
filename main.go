@@ -174,7 +174,8 @@ func main() {
 	// --collect-only 模式视为"全量重建"：不加载旧文件，只保留本轮检测存活的结果，
 	// 否则死代理会永远留在 lastData.txt 里（CI 之前只增不减的根因）。
 	quickStart := false
-	if collectOnly {
+	if collectOnly || shardMode != "" {
+		// 全量重建 / 分片检测：从空池开始，避免旧 lastData.txt 污染本轮结果
 		utils.ResetPool()
 	} else {
 		if existingCount := utils.InitEffectiveFromFile(utils.LastDataFile); existingCount > 0 {
@@ -184,6 +185,8 @@ func main() {
 	}
 
 	if shardMode != "" {
+		// CI 分片模式默认安静输出，只保留结果与失败信息
+		utils.Quiet = true
 		runShardMode(shardMode, config, candidatesPath, shardOut, shardFileList)
 		return
 	}

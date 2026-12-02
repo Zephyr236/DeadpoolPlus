@@ -38,7 +38,8 @@ var (
 	proxyIndex    int
 	Timeout       int
 	LastDataFile  = "lastData.txt"
-	LogLevel      = "normal" // normal: 只打印重要信息, debug: 打印每个请求的代理
+	LogLevel      = "normal" // quiet: 仅结果, normal: 重要信息, debug: 每个请求的代理
+	Quiet         bool       // CI 模式：抑制逐源明细
 	mu            sync.Mutex
 
 	// 代理统计信息：key 为 "IP:PORT"

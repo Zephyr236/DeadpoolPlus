@@ -291,7 +291,9 @@ func lookupRoundOnce(ips []string) (map[string]string, []string) {
 			parts = append(parts, fmt.Sprintf("%s=%d", name, n))
 		}
 		sort.Strings(parts)
-		fmt.Printf(ColorGray+"[geo] 各服务贡献: %s\n"+ColorReset, strings.Join(parts, " "))
+		if !Quiet {
+			fmt.Printf(ColorGray+"[geo] 各服务贡献: %s\n"+ColorReset, strings.Join(parts, " "))
+		}
 	}
 	return result, failed
 }
@@ -356,7 +358,9 @@ func ClassifyAndWrite(effectiveList []string, dataDir, cachePath string) (counts
 
 	// 2. 多服务并行查询缺失的 IP；未解析的下一轮补查
 	for round := 0; round < geoMaxRounds && len(missing) > 0; round++ {
-		fmt.Printf(ColorCyan+"[geo] 第 %d 轮查询 %d 个 IP（多服务并行）\n"+ColorReset, round+1, len(missing))
+		if !Quiet {
+			fmt.Printf(ColorCyan+"[geo] 第 %d 轮查询 %d 个 IP（多服务并行）\n"+ColorReset, round+1, len(missing))
+		}
 		start := time.Now()
 		got := geoLookupAll(missing)
 		for ip, code := range got {

@@ -537,6 +537,50 @@ func expandProtocolVariants(list []string, timeout time.Duration) []string {
 
 // CheckProxy 是两阶段检测入口：扩展协议变体 → 完整存活检测。
 // 调用方(周期任务/快速启动)仍用原来的签名。
+// 进度打印节流：CI 中日志量巨大，改为每 2 秒或每 5% 打印一次。
+// isTTY 为 false（CI/重定向）时用换行输出而非 \r 覆盖，避免日志粘连。
+var (
+	progressMu   sync.Mutex
+	lastProgress time.Time
+	lastPercent  int
+	progressTTY  = isTerminal(os.Stdout)
+)
+
+func isTerminal(f *os.File) bool {
+	fi, err := f.Stat()
+	if err != nil {
+		return false
+	}
+	return fi.Mode()&os.ModeCharDevice != 0
+}
+
+func reportProgress(num, total int) {
+	percent := 0
+	if total > 0 {
+		percent = num * 100 / total
+	}
+	progressMu.Lock()
+	now := time.Now()
+	// 终端下 500ms 刷新，非终端（CI）2 秒一次；同时跨 5% 档位必定打印
+	if now.Sub(lastProgress) < 500*time.Millisecond && percent/5 == lastPercent/5 {
+		progressMu.Unlock()
+		return
+	}
+	if !progressTTY && now.Sub(lastProgress) < 2*time.Second && percent/5 == lastPercent/5 {
+		progressMu.Unlock()
+		return
+	}
+	lastProgress = now
+	lastPercent = percent
+	progressMu.Unlock()
+
+	if progressTTY {
+		fmt.Printf("\r"+ColorCyan+"正检测第 [ %v/%v ] 个代理...                    "+ColorReset, num, total)
+	} else {
+		fmt.Printf(ColorCyan+"[进度] %d/%d (%d%%)\n"+ColorReset, num, total, percent)
+	}
+}
+
 func CheckProxy(checkSocks CheckSocksConfig, socksListParam []string) {
 	expanded := expandProtocolVariants(socksListParam, time.Duration(checkSocks.Timeout)*time.Second)
 	checkProxyFull(checkSocks, expanded)
@@ -574,8 +618,9 @@ func checkProxyFull(checkSocks CheckSocksConfig, socksListParam []string) {
 		go func(proxyAddr string) {
 			tmpMu.Lock()
 			num++
-			fmt.Printf(ColorCyan+"\r正检测第 [ %v/%v ] 个代理,异步处理中...                    "+ColorReset, num, total)
+			n := num
 			tmpMu.Unlock()
+			reportProgress(n, total)
 			defer wg.Done()
 			defer func() {
 
