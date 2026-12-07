@@ -107,13 +107,19 @@ func (r *scrapeRequester) viaProxy(rawURL, method, body string, timeout int, p s
 	return fetchContent(rawURL, method, timeout, nil, h, body)
 }
 
-// Fetch 抓取一页。preferProxy 为 true 时优先走代理（用于被限速的站点），
-// 代理失败再回退直连；为 false 时直连优先，失败再用代理兜底。
+// Fetch 抓取一页，不关心使用了哪个代理
 func (r *scrapeRequester) Fetch(rawURL, method, body string, timeout int, preferProxy bool) (string, error) {
+	c, _, err := r.FetchUsed(rawURL, method, body, timeout, preferProxy)
+	return c, err
+}
+
+// FetchUsed 同 Fetch，额外返回实际使用的代理（直连返回空串）。
+// FOFA 等站点会在响应体里返回"IP 被禁"，需要据此标记该代理不可用。
+func (r *scrapeRequester) FetchUsed(rawURL, method, body string, timeout int, preferProxy bool) (string, string, error) {
 	direct := func() (string, error) {
 		return fetchContent(rawURL, method, timeout, nil, nil, body)
 	}
-	tryProxies := func(tries int) (string, error) {
+	tryProxies := func(tries int) (string, string, error) {
 		var lastErr error
 		for i := 0; i < tries; i++ {
 			p := r.nextProxy()
@@ -122,7 +128,7 @@ func (r *scrapeRequester) Fetch(rawURL, method, body string, timeout int, prefer
 			}
 			c, err := r.viaProxy(rawURL, method, body, timeout, p)
 			if err == nil && len(strings.TrimSpace(c)) > 0 {
-				return c, nil
+				return c, p, nil
 			}
 			lastErr = err
 			r.markBad(p)
@@ -130,17 +136,18 @@ func (r *scrapeRequester) Fetch(rawURL, method, body string, timeout int, prefer
 		if lastErr == nil {
 			lastErr = fmt.Errorf("无可用代理")
 		}
-		return "", lastErr
+		return "", "", lastErr
 	}
 
 	if preferProxy {
-		if c, err := tryProxies(2); err == nil {
-			return c, nil
+		if c, p, err := tryProxies(2); err == nil {
+			return c, p, nil
 		}
-		return direct()
+		c, err := direct()
+		return c, "", err
 	}
 	if c, err := direct(); err == nil {
-		return c, nil
+		return c, "", nil
 	}
 	return tryProxies(2)
 }

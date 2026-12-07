@@ -1,0 +1,217 @@
+package utils
+
+import (
+	"encoding/base64"
+	"encoding/json"
+	"fmt"
+	"net/url"
+	"strconv"
+	"strings"
+	"sync"
+	"time"
+)
+
+// FOFA 网页端匿名查询。
+//
+// 网页版结果由前端调用 https://api.fofa.info/v1/search 获取，不需要 API Key。
+// 但 FOFA 对来源 IP 有爬虫检测：短时间内多次请求会返回
+//   {"code":-3000,"message":"[-3000] IP访问异常，疑似为爬虫被暂时禁止访问，登录账号可用。"}
+// 因此这里采用与分页抓取相同的策略：
+//   - 优先使用上一轮的高纯净代理（proxies/pure）轮换出口
+//   - 全局限速，避免同一出口连续请求
+//   - 命中 -3000 时立即标记该代理并换下一个
+// 查询语法直接复用配置中的 [FOFA].queryStrings。
+
+const fofaSearchURL = "https://api.fofa.info/v1/search"
+
+// fofaWebGate 全局请求节流：所有 FOFA 请求串行，间隔至少 interval
+type fofaWebGate struct {
+	mu       sync.Mutex
+	last     time.Time
+	interval time.Duration
+}
+
+func (g *fofaWebGate) wait() {
+	g.mu.Lock()
+	defer g.mu.Unlock()
+	if !g.last.IsZero() {
+		if d := g.interval - time.Since(g.last); d > 0 {
+			time.Sleep(d)
+		}
+	}
+	g.last = time.Now()
+}
+
+type fofaAsset struct {
+	ID   string          `json:"id"`
+	IP   string          `json:"ip"`
+	Port json.RawMessage `json:"port"`
+}
+
+func (a fofaAsset) hostPort() (string, string) {
+	// id 形如 "1.2.3.4:8080"，最可靠
+	if a.ID != "" {
+		if i := strings.LastIndex(a.ID, ":"); i > 0 {
+			return a.ID[:i], a.ID[i+1:]
+		}
+	}
+	if a.IP == "" {
+		return "", ""
+	}
+	port := ""
+	if len(a.Port) > 0 {
+		// port 可能是数字或字符串
+		s := strings.Trim(string(a.Port), `"`)
+		if _, err := strconv.Atoi(s); err == nil {
+			port = s
+		}
+	}
+	return a.IP, port
+}
+
+type fofaResp struct {
+	Code    int    `json:"code"`
+	Message string `json:"message"`
+	// data 在出错时是空字符串，成功时才是对象，故用 RawMessage 惰性解析
+	Data json.RawMessage `json:"data"`
+}
+
+type fofaData struct {
+	Assets []fofaAsset `json:"assets"`
+	Total  int         `json:"total"`
+}
+
+func (r fofaResp) assets() []fofaAsset {
+	if len(r.Data) == 0 {
+		return nil
+	}
+	var d fofaData
+	if json.Unmarshal(r.Data, &d) != nil {
+		return nil
+	}
+	return d.Assets
+}
+
+// GetProxiesFromFofaWeb 按配置中的语法查询 FOFA 网页端，把 ip:port 加入采集列表。
+// 返回新增条数与是否因 IP 被封而提前停止。
+func GetProxiesFromFofaWeb(config FOFAConfig, req *scrapeRequester) (int, bool) {
+	if strings.ToLower(strings.TrimSpace(config.WebSwitch)) == "close" {
+		fmt.Println("  [fofa-web] 已关闭")
+		return 0, false
+	}
+	queries := config.QueryStrings
+	if len(queries) == 0 {
+		return 0, false
+	}
+
+	maxPages := config.WebMaxPages
+	if maxPages <= 0 {
+		maxPages = 1
+	}
+	interval := config.WebInterval
+	if interval <= 0 {
+		interval = 8
+	}
+	gate := &fofaWebGate{interval: time.Duration(interval) * time.Second}
+
+	if req == nil {
+		req = newScrapeRequester(40)
+	}
+
+	count := 0
+	blocked := 0
+	// 先用直连（CI 的新出口 IP 通常可用）；一旦被 FOFA 判为爬虫，
+	// 后续请求切到纯净代理轮换。
+	useProxy := false
+	proxyMiss := 0
+	abort := false
+
+	for qi, q := range queries {
+		if abort {
+			break
+		}
+		q = strings.TrimSpace(q)
+		if q == "" {
+			continue
+		}
+		b64 := base64.StdEncoding.EncodeToString([]byte(q))
+		for page := 1; page <= maxPages; page++ {
+			u := fmt.Sprintf("%s?qbase64=%s&size=100&page=%d",
+				fofaSearchURL, url.QueryEscape(b64), page)
+			gate.wait()
+
+			var body, used string
+			var err error
+			got := false
+			for attempt := 0; attempt < 2; attempt++ {
+				body, used, err = req.FetchUsed(u, "GET", "", 12, useProxy)
+				if err != nil {
+					break
+				}
+				var probe fofaResp
+				if json.Unmarshal([]byte(body), &probe) != nil {
+					break
+				}
+				if probe.Code == -3000 {
+					if used == "" {
+						// 直连被禁：之后一律走代理
+						useProxy = true
+						proxyMiss++
+					} else {
+						// 该代理出口被禁：标记并换下一个
+						req.markBad(used)
+					}
+					if useProxy && proxyMiss >= 3 && used == "" {
+						abort = true
+					}
+					gate.wait()
+					continue
+				}
+				got = true
+				break
+			}
+			if !got {
+				if err == nil {
+					blocked++
+				}
+				break
+			}
+
+			var resp fofaResp
+			if json.Unmarshal([]byte(body), &resp) != nil {
+				break
+			}
+			if resp.Code != 0 {
+				fmt.Printf(ColorYellow+"  [fofa-web] 查询异常 code=%d %s\n"+ColorReset, resp.Code, resp.Message)
+				break
+			}
+			assets := resp.assets()
+			if len(assets) == 0 {
+				break
+			}
+			for _, a := range assets {
+				ip, port := a.hostPort()
+				if ip == "" || port == "" {
+					continue
+				}
+				if normalized, ok := normalizeProxy("socks5://" + ip + ":" + port); ok {
+					addSocks(normalized)
+					count++
+				}
+			}
+			if len(assets) < 100 {
+				break // 已到末页
+			}
+		}
+		if !Quiet && (qi+1)%5 == 0 {
+			fmt.Printf("  [fofa-web] 进度 %d/%d，累计 %d 条\n", qi+1, len(queries), count)
+		}
+	}
+
+	fmt.Printf("  [fofa-web] %-16s %6d 条", "FOFA 网页端", count)
+	if blocked > 0 {
+		fmt.Printf("（%d 条查询因 IP 被封跳过）", blocked)
+	}
+	fmt.Println()
+	return count, blocked > 0
+}

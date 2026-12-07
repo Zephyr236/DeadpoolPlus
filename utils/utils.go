@@ -1048,6 +1048,12 @@ func GetSocksInternal(config Config, includeLocalFile bool) {
 		defer sourceWg.Done()
 		ScrapeAllExternal()
 	}()
+	// FOFA 网页端匿名查询（无需 API Key，复用配置中的语法）
+	sourceWg.Add(1)
+	go func() {
+		defer sourceWg.Done()
+		GetProxiesFromFofaWeb(config.FOFA, nil)
+	}()
 	sourceWg.Wait()
 	//去重（同一 IP:PORT 不同协议视为不同代理）
 	RemoveDuplicates(&SocksList)

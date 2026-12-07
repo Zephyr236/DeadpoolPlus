@@ -64,6 +64,14 @@ queryStrings = [
 ]
 resultSize=10000 #每条查询最大返回条数（最大10000）
 
+#=========FOFA 网页端匿名查询=========
+# 直接调用 api.fofa.info 的网页接口，不需要 API Key，语法复用上面的 queryStrings。
+# FOFA 会检测爬虫：同一出口 IP 连续请求会返回 [-3000] IP访问异常，
+# 程序会优先用上一轮的高纯净代理轮换出口，并自动限速。
+webSwitch='open'   # open:启用 close:禁用
+webMaxPages=1      # 每条语法最多翻几页（翻页越多越容易触发封禁）
+webInterval=8      # 两次 FOFA 请求的最小间隔（秒）
+
 #=========代理池爬取=========
 #从FOFA搜索公开代理池服务（body="get all proxy from proxy pool"）
 #对每个代理池请求/all接口获取已维护好的代理列表
