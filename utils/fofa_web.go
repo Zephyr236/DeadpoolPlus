@@ -162,8 +162,8 @@ func GetProxiesFromFofaWeb(config FOFAConfig, req *scrapeRequester) (int, bool) 
 
 	state := &fofaRunState{req: req, gate: gate, retries: retries,
 		blockWait: blockWait, deadline: deadline}
-	// 有代理池时优先逐条轮换出口（匿名额度按 IP 计，单一出口只够查两条）
-	state.useProxy = len(req.proxies) > 0
+	// 直连优先：实测新 runner IP 能查若干条；代理池几乎全被 FOFA 判为爬虫，
+	// 只在直连被拒后才用它兜底。
 
 	count := 0
 	blocked := 0
@@ -236,14 +236,16 @@ var fofaNarrowPorts = []string{"1080", "9050", "7890", "3128", "8080", "1081", "
 const fofaPortProbes = 4
 
 type fofaRunState struct {
-	req       *scrapeRequester
-	gate      *fofaWebGate
-	retries   int
-	blockWait int
-	deadline  time.Time
-	useProxy  bool
-	proxyMiss int
-	abort     bool
+	req        *scrapeRequester
+	gate       *fofaWebGate
+	retries    int
+	blockWait  int
+	deadline   time.Time
+	useProxy   bool
+	proxyMiss  int
+	proxyBlock int // 连续被 -3000 拒绝的代理次数
+	proxyErr   int // 连续网络失败的代理次数
+	abort      bool
 }
 
 // fetchPage 请求一页，内部处理 -3000 换出口与重试。ok 表示拿到了有效响应（可能是 82xxxx 错误码）。
@@ -272,6 +274,11 @@ func (st *fofaRunState) fetchPage(q string, page, size int) ([]fofaAsset, int, s
 		if err != nil {
 			if used != "" {
 				st.req.markBad(used)
+				st.proxyErr++
+				if st.proxyErr >= 10 {
+					st.abort = true
+					return nil, 0, "代理连续失败", false
+				}
 			}
 			continue
 		}
@@ -283,6 +290,11 @@ func (st *fofaRunState) fetchPage(q string, page, size int) ([]fofaAsset, int, s
 			if used != "" {
 				// 该出口被 FOFA 判为爬虫：换下一个代理
 				st.req.markBad(used)
+				st.proxyBlock++
+				if st.proxyBlock >= 6 {
+					st.abort = true
+					return nil, resp.Code, resp.Message, false
+				}
 			} else {
 				// 直连被封：之后一律走代理并退避
 				st.useProxy = true
@@ -295,6 +307,8 @@ func (st *fofaRunState) fetchPage(q string, page, size int) ([]fofaAsset, int, s
 			}
 			continue
 		}
+		st.proxyBlock = 0
+		st.proxyErr = 0
 		return resp.assets(), resp.Code, resp.Message, true
 	}
 	return nil, 0, "重试耗尽", false
