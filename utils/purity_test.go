@@ -104,7 +104,10 @@ func TestIPsumDownloadLive(t *testing.T) {
 	if testing.Short() {
 		t.Skip()
 	}
-	bl := LoadIPsumBlacklist(1)
+	bl, ok := LoadIPsumBlacklist(1)
+	if !ok {
+		t.Fatal("黑名单下载失败")
+	}
 	if bl.Len() < 1000 {
 		t.Errorf("黑名单条数异常: %d", bl.Len())
 	}

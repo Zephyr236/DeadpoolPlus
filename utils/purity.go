@@ -292,7 +292,14 @@ func AnalyzePurity(nodes []string, cachePath string, workers int) ([]string, map
 	// 黑名单每日更新，每轮现拉；失败时为空表，不影响其它维度
 	var bl *IPBlacklist = NewIPBlacklist()
 	if PurityBlacklistEnabled {
-		bl = LoadIPsumBlacklist(PurityBlacklistLevel)
+		var ok bool
+		bl, ok = LoadIPsumBlacklist(PurityBlacklistLevel)
+		if !ok {
+			// 拿不到最新黑名单时宁可这一轮不产出，也不放过可能已被拉黑的 IP
+			stats := map[string]int{"total_ips": len(ipSet), "pure_ips": 0,
+				"pure_nodes": 0, "total_nodes": len(nodes)}
+			return nil, stats
+		}
 	}
 	var todo []string
 	stale := 0

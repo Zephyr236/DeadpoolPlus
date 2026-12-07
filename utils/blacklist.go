@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"strings"
 	"sync"
+	"time"
 )
 
 // IPsum 黑名单（https://github.com/stamparm/ipsum）
@@ -75,25 +76,34 @@ func parseIPsum(content string) *IPBlacklist {
 	return bl
 }
 
-// LoadIPsumBlacklist 下载并解析指定等级的黑名单；失败时返回空表（不阻断主流程）
-func LoadIPsumBlacklist(level int) *IPBlacklist {
+// LoadIPsumBlacklist 每次运行都重新下载最新黑名单（绝不使用过期副本）。
+// 返回 (黑名单, 是否成功)；失败重试 3 次，仍失败则 ok=false。
+func LoadIPsumBlacklist(level int) (*IPBlacklist, bool) {
 	if level < 1 {
 		level = 1
 	}
 	url := ipsumBaseURL + itoaLevel(level) + ".txt"
-	content, err := fetchContent(url, "GET", 60, nil, nil, "")
-	if err != nil {
-		if !Quiet {
-			// 失败不影响纯净度检测的其它维度
-			fmt.Printf(ColorYellow+"[purity] 黑名单下载失败: %v\n"+ColorReset, err)
+	var lastErr error
+	for attempt := 0; attempt < 3; attempt++ {
+		content, err := fetchContent(url, "GET", 60, nil, nil, "")
+		if err == nil && strings.TrimSpace(content) != "" {
+			bl := parseIPsum(content)
+			if bl.Len() > 0 {
+				if !Quiet {
+					fmt.Printf(ColorCyan+"[purity] 已加载 IPsum 黑名单 %d 条（level=%d，本轮最新）\n",
+						bl.Len(), level)
+				}
+				return bl, true
+			}
+			err = fmt.Errorf("黑名单内容为空")
 		}
-		return NewIPBlacklist()
+		lastErr = err
+		if attempt < 2 {
+			time.Sleep(2 * time.Second)
+		}
 	}
-	bl := parseIPsum(content)
-	if !Quiet {
-		fmt.Printf(ColorCyan+"[purity] 已加载 IPsum 黑名单 %d 条（level=%d）\n"+ColorReset, bl.Len(), level)
-	}
-	return bl
+	fmt.Printf(ColorRed+"[purity] IPsum 黑名单下载失败（%v），本轮不输出高纯净列表\n"+ColorReset, lastErr)
+	return NewIPBlacklist(), false
 }
 
 func itoaLevel(n int) string {
