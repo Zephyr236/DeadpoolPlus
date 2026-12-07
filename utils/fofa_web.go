@@ -112,6 +112,13 @@ func GetProxiesFromFofaWeb(config FOFAConfig, req *scrapeRequester) (int, bool) 
 	if interval <= 0 {
 		interval = 8
 	}
+	pageSize := config.WebSize
+	if pageSize <= 0 {
+		pageSize = 10 // 匿名访问的常见单页上限；设 100 会返回 820004 数量超限
+	}
+	if pageSize > 100 {
+		pageSize = 100
+	}
 	gate := &fofaWebGate{interval: time.Duration(interval) * time.Second}
 
 	if req == nil {
@@ -136,29 +143,28 @@ func GetProxiesFromFofaWeb(config FOFAConfig, req *scrapeRequester) (int, bool) 
 		}
 		b64 := base64.StdEncoding.EncodeToString([]byte(q))
 		for page := 1; page <= maxPages; page++ {
-			u := fmt.Sprintf("%s?qbase64=%s&size=100&page=%d",
-				fofaSearchURL, url.QueryEscape(b64), page)
+			u := fmt.Sprintf("%s?qbase64=%s&size=%d&page=%d",
+				fofaSearchURL, url.QueryEscape(b64), pageSize, page)
 			gate.wait()
 
 			var body, used string
 			var err error
+			var resp fofaResp
 			got := false
 			for attempt := 0; attempt < 2; attempt++ {
 				body, used, err = req.FetchUsed(u, "GET", "", 12, useProxy)
 				if err != nil {
 					break
 				}
-				var probe fofaResp
-				if json.Unmarshal([]byte(body), &probe) != nil {
+				if json.Unmarshal([]byte(body), &resp) != nil {
 					break
 				}
-				if probe.Code == -3000 {
+				if resp.Code == -3000 {
+					// IP 被判定为爬虫：直连被禁则切代理，代理被禁则换下一个
 					if used == "" {
-						// 直连被禁：之后一律走代理
 						useProxy = true
 						proxyMiss++
 					} else {
-						// 该代理出口被禁：标记并换下一个
 						req.markBad(used)
 					}
 					if useProxy && proxyMiss >= 3 && used == "" {
@@ -176,13 +182,11 @@ func GetProxiesFromFofaWeb(config FOFAConfig, req *scrapeRequester) (int, bool) 
 				}
 				break
 			}
-
-			var resp fofaResp
-			if json.Unmarshal([]byte(body), &resp) != nil {
-				break
-			}
 			if resp.Code != 0 {
-				fmt.Printf(ColorYellow+"  [fofa-web] 查询异常 code=%d %s\n"+ColorReset, resp.Code, resp.Message)
+				// 82xxxx 属于账号/权限类错误（如 820004 数量超限），
+				// 不是反爬，说明访问是通的；跳过该语法，继续下一条。
+				fmt.Printf(ColorYellow+"  [fofa-web] 跳过语法（code=%d %s）\n"+ColorReset,
+					resp.Code, resp.Message)
 				break
 			}
 			assets := resp.assets()
@@ -199,7 +203,7 @@ func GetProxiesFromFofaWeb(config FOFAConfig, req *scrapeRequester) (int, bool) 
 					count++
 				}
 			}
-			if len(assets) < 100 {
+			if len(assets) < pageSize {
 				break // 已到末页
 			}
 		}

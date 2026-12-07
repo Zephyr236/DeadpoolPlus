@@ -58,6 +58,7 @@ type FOFAConfig struct {
 	// 网页端匿名查询（api.fofa.info），不需要 API Key
 	WebSwitch   string `toml:"webSwitch"`   // open/close，默认 open
 	WebMaxPages int    `toml:"webMaxPages"` // 每条语法最多翻几页，默认 1
+	WebSize     int    `toml:"webSize"`     // 每页条数，默认 10（匿名上限）
 	WebInterval int    `toml:"webInterval"` // 两次 FOFA 请求的最小间隔（秒），默认 8
 }
 
