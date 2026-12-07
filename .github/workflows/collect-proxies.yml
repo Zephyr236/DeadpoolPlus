@@ -106,7 +106,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           if [ -s lastData.txt ]; then
-            git add lastData.txt proxies geo_cache.json
+            git add lastData.txt proxies geo_cache.json purity_cache.json
             git commit -m "chore: update proxy list [skip ci] ($(date +%Y-%m-%d))" || echo "no changes"
             # 运行期间若有人推了新代码，先 rebase 再重试，避免 push 被拒
             for i in 1 2 3; do
