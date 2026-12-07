@@ -13,7 +13,7 @@ jobs:
   # 1) 只采集候选列表，各分片共用
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     outputs:
       count: ${{ steps.collect.outputs.count }}
     steps:
