@@ -213,6 +213,7 @@ proxyListUrls = [
 | 纯文本 API | `proxy-list.download`、`openproxylist.xyz`、`proxyspace.pro` | 每行 `IP:PORT` |
 | GitHub 列表 | `ErcinDedeoglu/proxies`、`TuanMinPay/live-proxy` 等 | 每行 `IP:PORT` 或 `protocol://IP:PORT` |
 | HTML 表格 | `89ip.cn`、`ip3366.net`、`free-proxy-list.net`、`us-proxy.org`、`sslproxies.org` | 自动成对解析 IP 列与端口列 |
+| 分页站点 | `iproyal.com`（617 页）、`stormsia`（JSON）、`911proxy`（29 页）、`freeproxy.world`（862 页）、`proxydb.net`（306 页） | 逐页抓取，约 6 万条 |
 | HTML 行结构 | `zdaye.com`（ul-row/proxy_ip）、`ip.ihuan.me`（混淆分页 token） | 结构化字段解析，自动跟随页面内全部分页链接 |
 | 混淆/反爬 | `my-proxy.com`（ip:port#CC）、`hide.mn` | 内置解码器，无需浏览器 |
 

@@ -1042,6 +1042,12 @@ func GetSocksInternal(config Config, includeLocalFile bool) {
 		defer sourceWg.Done()
 		GetProxiesFromURLs(config.FOFA.ProxyListURLs)
 	}()
+	//从需要分页抓取的站点获取（iproyal/stormsia/911proxy/freeproxy.world/proxydb）
+	sourceWg.Add(1)
+	go func() {
+		defer sourceWg.Done()
+		ScrapeAllExternal()
+	}()
 	sourceWg.Wait()
 	//去重（同一 IP:PORT 不同协议视为不同代理）
 	RemoveDuplicates(&SocksList)
