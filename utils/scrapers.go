@@ -7,6 +7,7 @@ import (
 	"strings"
 	"sync"
 	"sync/atomic"
+	"time"
 )
 
 // 抓取 5 个公开代理列表网站。它们没有现成的纯文本列表，需要按各自的分页
@@ -75,39 +76,88 @@ func parseHTMLProxyRows(html string) []proxyTriple {
 	return out
 }
 
-// runScrape 按 pages 逐页抓取，workers 控制并发
+// runScrape 按 pages 逐页抓取，workers 控制并发。
+// 为防止个别站点限速/挂起拖垮整个采集，加入两项保护：
+//   - 总时限 4 分钟，超时后停止提交新页；
+//   - 连续失败达到 threshold 后熔断，不再继续请求。
 func runScrape(name string, pages, workers int, one func(page int) []proxyTriple) int {
-	var total int64
+	var total, failed int64
 	var wg sync.WaitGroup
-	sem := make(chan struct{}, workers)
-	for p := 0; p < pages; p++ {
+	stop := make(chan struct{})
+	var once sync.Once
+	shutdown := func() { once.Do(func() { close(stop) }) }
+
+	pageCh := make(chan int, workers)
+	go func() {
+		for p := 0; p < pages; p++ {
+			select {
+			case pageCh <- p:
+			case <-stop:
+				close(pageCh)
+				return
+			}
+		}
+		close(pageCh)
+	}()
+
+	deadline := time.After(4 * time.Minute)
+	start := time.Now()
+	threshold := int64(workers * 10)
+	if threshold < 10 {
+		threshold = 10
+	}
+
+	for w := 0; w < workers; w++ {
 		wg.Add(1)
-		sem <- struct{}{}
-		go func(page int) {
+		go func() {
 			defer wg.Done()
-			defer func() { <-sem }()
-			for _, t := range one(page) {
-				scheme := t.Scheme
-				if scheme == "socks" {
-					scheme = "socks5"
+			for page := range pageCh {
+				select {
+				case <-stop:
+					return
+				case <-deadline:
+					shutdown()
+					return
+				default:
 				}
-				if normalized, ok := normalizeProxy(scheme + "://" + t.IP + ":" + t.Port); ok {
-					addSocks(normalized)
-					atomic.AddInt64(&total, 1)
+				triples := one(page)
+				if len(triples) == 0 {
+					if atomic.AddInt64(&failed, 1) >= threshold {
+						shutdown()
+						return
+					}
 					continue
 				}
-				// ip 站点常把 http 代理同时标成 https，补一个变体交给检测裁决
-				if scheme == "http" {
-					if normalized, ok := normalizeProxy("https://" + t.IP + ":" + t.Port); ok {
+				atomic.StoreInt64(&failed, 0)
+				for _, t := range triples {
+					scheme := t.Scheme
+					if scheme == "socks" {
+						scheme = "socks5"
+					}
+					if normalized, ok := normalizeProxy(scheme + "://" + t.IP + ":" + t.Port); ok {
 						addSocks(normalized)
 						atomic.AddInt64(&total, 1)
+						continue
+					}
+					if scheme == "http" {
+						if normalized, ok := normalizeProxy("https://" + t.IP + ":" + t.Port); ok {
+							addSocks(normalized)
+							atomic.AddInt64(&total, 1)
+						}
 					}
 				}
 			}
-		}(p)
+		}()
 	}
 	wg.Wait()
-	fmt.Printf("  [scrape] %-16s %6d 条\n", name, total)
+
+	status := ""
+	select {
+	case <-stop:
+		status = "（提前停止）"
+	default:
+	}
+	fmt.Printf("  [scrape] %-16s %6d 条 %5.1fs%s\n", name, total, time.Since(start).Seconds(), status)
 	return int(total)
 }
 
@@ -157,7 +207,7 @@ func ScrapeStormsia() int {
 func Scrape911Proxy() int {
 	return runScrape("911proxy", 29, 4, func(page int) []proxyTriple {
 		url := fmt.Sprintf("https://www.911proxy.com/proxy-api/free-list?page_size=60&page=%d", page+1)
-		content, err := fetchContent(url, "GET", 20, nil, nil, "")
+		content, err := fetchContent(url, "GET", 12, nil, nil, "")
 		if err != nil {
 			return nil
 		}
@@ -269,7 +319,7 @@ func ScrapeIPRoyal() int {
 func ScrapeFreeProxyWorld() int {
 	return runScrape("freeproxy.world", 862, 4, func(page int) []proxyTriple {
 		url := fmt.Sprintf("https://www.freeproxy.world/?page=%d", page+1)
-		content, err := fetchContent(url, "GET", 20, nil, nil, "")
+		content, err := fetchContent(url, "GET", 12, nil, nil, "")
 		if err != nil {
 			return nil
 		}
@@ -285,7 +335,7 @@ func ScrapeProxyDB() int {
 	pages := (total + perPage - 1) / perPage
 	return runScrape("proxydb.net", pages, 6, func(page int) []proxyTriple {
 		url := fmt.Sprintf("https://proxydb.net/?offset=%d", page*perPage)
-		content, err := fetchContent(url, "GET", 20, nil, nil, "")
+		content, err := fetchContent(url, "GET", 12, nil, nil, "")
 		if err != nil {
 			return nil
 		}
