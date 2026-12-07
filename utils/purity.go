@@ -204,7 +204,7 @@ func looksLikeHosting(isp, asn string) bool {
 }
 
 // evaluatePurity 计算单个 IP 的纯净度
-func evaluatePurity(rec ipAPIRecord, deep bool) purityResult {
+func evaluatePurity(rec ipAPIRecord, deep bool, bl *IPBlacklist) purityResult {
 	res := purityResult{
 		IP:      rec.Query,
 		ISP:     rec.ISP,
@@ -218,6 +218,10 @@ func evaluatePurity(rec ipAPIRecord, deep bool) purityResult {
 			risk = score
 		}
 		res.Reasons = append(res.Reasons, reason)
+	}
+	if bl.Contains(rec.Query) {
+		// 出现在 IPsum 黑名单（任一公开恶意列表）中：直接判为不纯净
+		add(95, "ipsum:blacklist")
 	}
 	if rec.Proxy {
 		add(85, "ip-api:proxy")
@@ -268,7 +272,7 @@ func evaluatePurity(rec ipAPIRecord, deep bool) purityResult {
 	default:
 		res.Level = "low"
 	}
-	res.Pure = !rec.Proxy && !rec.Hosting && !ip2Proxy && risk < 40 && confirmed
+	res.Pure = !rec.Proxy && !rec.Hosting && !ip2Proxy && risk < 40 && confirmed && !bl.Contains(rec.Query)
 	return res
 }
 
@@ -285,6 +289,11 @@ func AnalyzePurity(nodes []string, cachePath string, workers int) ([]string, map
 
 	cache := LoadPurityCache(cachePath)
 	now := time.Now()
+	// 黑名单每日更新，每轮现拉；失败时为空表，不影响其它维度
+	var bl *IPBlacklist = NewIPBlacklist()
+	if PurityBlacklistEnabled {
+		bl = LoadIPsumBlacklist(PurityBlacklistLevel)
+	}
 	var todo []string
 	stale := 0
 	for ip := range ipSet {
@@ -316,7 +325,7 @@ func AnalyzePurity(nodes []string, cachePath string, workers int) ([]string, map
 
 		results := map[string]purityResult{}
 		for ip, r := range recs {
-			results[ip] = evaluatePurity(r, false)
+			results[ip] = evaluatePurity(r, false, bl)
 		}
 		if len(cand) > 0 && workers < 1 {
 			workers = 8
@@ -330,7 +339,7 @@ func AnalyzePurity(nodes []string, cachePath string, workers int) ([]string, map
 			go func(ip string) {
 				defer wg.Done()
 				defer func() { <-sem }()
-				res := evaluatePurity(recs[ip], true)
+				res := evaluatePurity(recs[ip], true, bl)
 				mu.Lock()
 				results[ip] = res
 				mu.Unlock()
@@ -351,7 +360,7 @@ func AnalyzePurity(nodes []string, cachePath string, workers int) ([]string, map
 
 	pureIPs := map[string]struct{}{}
 	for ip, r := range cache {
-		if r.Pure && purityFresh(r, time.Now()) {
+		if r.Pure && purityFresh(r, time.Now()) && !bl.Contains(ip) {
 			pureIPs[ip] = struct{}{}
 		}
 	}

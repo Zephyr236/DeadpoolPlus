@@ -178,6 +178,14 @@ func main() {
 
 	utils.Timeout = config.CheckSocks.Timeout
 
+	// 纯净度检测：IPsum 黑名单开关与等级
+	if strings.ToLower(strings.TrimSpace(config.Purity.Switch)) == "close" {
+		utils.PurityBlacklistEnabled = false
+	}
+	if config.Purity.BlacklistLevel > 0 {
+		utils.PurityBlacklistLevel = config.Purity.BlacklistLevel
+	}
+
 	// 快速启动：如果 lastData.txt 存在，直接加载已验证代理，立即启动 SOCKS5 服务
 	// 新代理的采集和检测在后台异步进行。
 	// --collect-only 模式视为"全量重建"：不加载旧文件，只保留本轮检测存活的结果，

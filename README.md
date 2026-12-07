@@ -111,9 +111,13 @@ risk = max(ip-api 代理 85, ip-api 机房 60, ASN 机房特征 55,
            ip2location 代理 80, scamalytics Fraud Score)
 ```
 
-高纯净 = **非代理 ∧ 非机房 ∧ risk < 40**。复核源全部失败时不做判定、不写缓存，
+高纯净 = **非代理 ∧ 非机房 ∧ risk < 40 ∧ 不在 IPsum 黑名单**。复核源全部失败时不做判定、不写缓存，
 留给下一轮重试。
 
+> 另接入 [IPsum](https://github.com/stamparm/ipsum) 黑名单（30+ 公开恶意
+> IP 列表汇总，每日更新）：只要 IP 出现在 `levels/1.txt`，无论其它指标多干净，
+> 都直接判为不纯净、不进入 `proxies/pure`。黑名单每轮现拉并用于输出前复核。
+>
 > **缓存有有效期**：地理位置几乎不变，可以长期缓存；但纯净度会随滥用举报、
 > 名单更新、IP 重新分配而变化，所以 `purity_cache.json` 默认 **6 小时过期**，
 > 过期后重新检测（`PURITY_TTL_HOURS` 环境变量可调）。

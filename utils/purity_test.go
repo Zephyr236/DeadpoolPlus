@@ -24,7 +24,7 @@ func TestLooksLikeHosting(t *testing.T) {
 
 func TestEvaluatePurityCoarse(t *testing.T) {
 	// 代理 + 机房：直接判非纯净，风险 85
-	r := evaluatePurity(ipAPIRecord{Query: "1.2.3.4", Proxy: true, Hosting: true}, false)
+	r := evaluatePurity(ipAPIRecord{Query: "1.2.3.4", Proxy: true, Hosting: true}, false, NewIPBlacklist())
 	if r.Pure {
 		t.Error("proxy+hosting 不应判为纯净")
 	}
@@ -36,7 +36,7 @@ func TestEvaluatePurityCoarse(t *testing.T) {
 	}
 
 	// 干净且非深检：风险为 0
-	r2 := evaluatePurity(ipAPIRecord{Query: "5.6.7.8", ISP: "China Telecom", AS: "AS4134"}, false)
+	r2 := evaluatePurity(ipAPIRecord{Query: "5.6.7.8", ISP: "China Telecom", AS: "AS4134"}, false, NewIPBlacklist())
 	if r2.Risk != 0 {
 		t.Errorf("干净 IP 风险应为 0，实际 %d", r2.Risk)
 	}
@@ -46,7 +46,7 @@ func TestEvaluatePurityCoarse(t *testing.T) {
 }
 
 func TestEvaluatePurityMobile(t *testing.T) {
-	r := evaluatePurity(ipAPIRecord{Query: "9.9.9.9", Mobile: true}, false)
+	r := evaluatePurity(ipAPIRecord{Query: "9.9.9.9", Mobile: true}, false, NewIPBlacklist())
 	if r.Type != "mobile" {
 		t.Errorf("type 应为 mobile，实际 %s", r.Type)
 	}
@@ -66,4 +66,47 @@ func TestPurityTTL(t *testing.T) {
 	if purityFresh(legacy, now) {
 		t.Error("无时间戳的旧缓存应失效")
 	}
+}
+
+func TestIPsumBlacklist(t *testing.T) {
+	content := "# header\n1.2.3.4\n5.6.7.8   7\n\n# comment\n9.9.9.9\t3\n"
+	bl := parseIPsum(content)
+	if bl.Len() != 3 {
+		t.Fatalf("应解析 3 个 IP，实际 %d", bl.Len())
+	}
+	if !bl.Contains("1.2.3.4") || !bl.Contains("9.9.9.9") {
+		t.Error("黑名单命中判断错误")
+	}
+	if bl.Contains("8.8.8.8") {
+		t.Error("未收录的 IP 不应命中")
+	}
+
+	// 黑名单里的 IP 即使 ip-api 判定干净，也必须判为不纯净
+	r := evaluatePurity(ipAPIRecord{Query: "1.2.3.4", ISP: "China Telecom", AS: "AS4134"}, false, bl)
+	if r.Pure {
+		t.Error("黑名单 IP 不应判为纯净")
+	}
+	if r.Risk < 90 {
+		t.Errorf("黑名单 IP 风险应 >=90，实际 %d", r.Risk)
+	}
+	found := false
+	for _, x := range r.Reasons {
+		if x == "ipsum:blacklist" {
+			found = true
+		}
+	}
+	if !found {
+		t.Error("缺少 ipsum:blacklist 原因")
+	}
+}
+
+func TestIPsumDownloadLive(t *testing.T) {
+	if testing.Short() {
+		t.Skip()
+	}
+	bl := LoadIPsumBlacklist(1)
+	if bl.Len() < 1000 {
+		t.Errorf("黑名单条数异常: %d", bl.Len())
+	}
+	t.Logf("IPsum level1: %d 条", bl.Len())
 }

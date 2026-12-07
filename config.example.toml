@@ -24,6 +24,13 @@ checkURL='https://qifu-api.baidubce.com/ip/local/geo/v1/district'#访问此url�
 excludeKeywords=['澳门','香港','台湾']#格式如：['澳门','香港']优先级最高，返回的body内容中，存在任一关键字，则跳过，
 includeKeywords=['中国']#格式如：['中国','北京']则只获取中国北京的代理，如果是['中国'],排除上述关键字的前提下则获取中国所有其他地区代理
 
+[purity]
+#=========高纯净出口检测=========
+# 参考 xykt/IPQuality 与 zouchenzhen/proxy-audit，详见 README。
+# 命中 IPsum 黑名单（https://github.com/stamparm/ipsum）的 IP 直接判为不纯净。
+switch='open'        # open:启用 close:禁用
+blacklistLevel=1     # 1=出现在任一公开黑名单即排除（最严）；3=至少 3 个黑名单
+
 [FOFA]
 #=========FOFA 空间测绘配置=========
 switch = 'open'                                   # open:启用 close:禁用

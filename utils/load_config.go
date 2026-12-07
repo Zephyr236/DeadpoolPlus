@@ -14,6 +14,13 @@ type Config struct {
 	Task       TaskConfig       `toml:"task"`
 	CheckSocks CheckSocksConfig `toml:"checkSocks"`
 	FOFA       FOFAConfig       `toml:"FOFA"`
+	Purity     PurityConfig     `toml:"purity"`
+}
+
+// PurityConfig 高纯净出口检测配置
+type PurityConfig struct {
+	Switch         string `toml:"switch"`         // open/close，默认 open
+	BlacklistLevel int    `toml:"blacklistLevel"` // IPsum 等级，1=出现在任一黑名单即排除
 }
 
 type ListenerConfig struct {
