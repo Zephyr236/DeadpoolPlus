@@ -29,6 +29,21 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "1.10.185.111": {
+  "ip": "1.10.185.111",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "TOT Public Company Limited",
+  "asn": "AS23969 TOT Public Company Limited",
+  "country": "TH",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "1.10.248.195": {
   "ip": "1.10.248.195",
   "risk": 85,
@@ -59,6 +74,21 @@
   "confirmed": true,
   "checked_at": 1796660683
  },
+ "1.10.248.236": {
+  "ip": "1.10.248.236",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "TOT Public Company Limited",
+  "asn": "AS23969 TOT Public Company Limited",
+  "country": "TH",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "1.10.248.241": {
   "ip": "1.10.248.241",
   "risk": 85,
@@ -73,6 +103,21 @@
   "country": "TH",
   "confirmed": true,
   "checked_at": 1796659268
+ },
+ "1.10.248.242": {
+  "ip": "1.10.248.242",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "TOT Public Company Limited",
+  "asn": "AS23969 TOT Public Company Limited",
+  "country": "TH",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "1.10.248.248": {
   "ip": "1.10.248.248",
@@ -118,6 +163,21 @@
   "country": "TH",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "1.20.101.16": {
+  "ip": "1.20.101.16",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "TOT Public Company Limited",
+  "asn": "AS23969 TOT Public Company Limited",
+  "country": "TH",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "1.20.101.17": {
   "ip": "1.20.101.17",
@@ -224,6 +284,21 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "1.20.101.30": {
+  "ip": "1.20.101.30",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "TOT Public Company Limited",
+  "asn": "AS23969 TOT Public Company Limited",
+  "country": "TH",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "1.20.101.31": {
   "ip": "1.20.101.31",
   "risk": 85,
@@ -238,6 +313,21 @@
   "country": "TH",
   "confirmed": true,
   "checked_at": 1796653675
+ },
+ "1.20.101.32": {
+  "ip": "1.20.101.32",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "TOT Public Company Limited",
+  "asn": "AS23969 TOT Public Company Limited",
+  "country": "TH",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "1.20.101.33": {
   "ip": "1.20.101.33",
@@ -329,6 +419,21 @@
   "confirmed": true,
   "checked_at": 1796659268
  },
+ "1.4.141.34": {
+  "ip": "1.4.141.34",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "TOT Public Company Limited",
+  "asn": "AS23969 TOT Public Company Limited",
+  "country": "TH",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "1.4.141.40": {
   "ip": "1.4.141.40",
   "risk": 85,
@@ -358,6 +463,36 @@
   "country": "TH",
   "confirmed": true,
   "checked_at": 1796660683
+ },
+ "1.4.141.44": {
+  "ip": "1.4.141.44",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "TOT Public Company Limited",
+  "asn": "AS23969 TOT Public Company Limited",
+  "country": "TH",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
+ "1.4.141.66": {
+  "ip": "1.4.141.66",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "TOT Public Company Limited",
+  "asn": "AS23969 TOT Public Company Limited",
+  "country": "TH",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "1.4.141.80": {
   "ip": "1.4.141.80",
@@ -505,6 +640,22 @@
   "country": "CN",
   "confirmed": true,
   "checked_at": 1796653675
+ },
+ "101.2.166.73": {
+  "ip": "101.2.166.73",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "Chittagong Online Limited.",
+  "asn": "AS38592 Chittagong Online Limited AS38592 AP",
+  "country": "BD",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "101.251.204.174": {
   "ip": "101.251.204.174",
@@ -656,6 +807,21 @@
   "confirmed": true,
   "checked_at": 1796658234
  },
+ "101.255.209.250": {
+  "ip": "101.255.209.250",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Remala Abadi",
+  "asn": "AS38511 PT Remala Abadi",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "101.255.210.9": {
   "ip": "101.255.210.9",
   "risk": 85,
@@ -700,6 +866,21 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796660683
+ },
+ "101.255.32.42": {
+  "ip": "101.255.32.42",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Remala Abadi",
+  "asn": "AS38511 PT Remala Abadi",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "101.36.104.239": {
   "ip": "101.36.104.239",
@@ -812,6 +993,22 @@
   "country": "TH",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "101.53.238.37": {
+  "ip": "101.53.238.37",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "Cyber Internet Services Pakistan",
+  "asn": "AS9541 Cyber Internet Services (Pvt) Ltd.",
+  "country": "PK",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "101.53.9.226": {
   "ip": "101.53.9.226",
@@ -932,6 +1129,21 @@
   "country": "KE",
   "confirmed": true,
   "checked_at": 1796653675
+ },
+ "102.0.35.122": {
+  "ip": "102.0.35.122",
+  "risk": 3,
+  "level": "low",
+  "type": "residential_or_business",
+  "pure": true,
+  "reasons": [
+   "scamalytics:3"
+  ],
+  "isp": "Airtel KE Mobile \u0026 Fixed Internet",
+  "asn": "AS36926 Airtel Networks Kenya Limited",
+  "country": "KE",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "102.0.42.136": {
   "ip": "102.0.42.136",
@@ -1071,6 +1283,21 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "102.208.166.30": {
+  "ip": "102.208.166.30",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Alwen Networks Co. Limited",
+  "asn": "AS329452 Alwen Networks Co. Limited",
+  "country": "KE",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "102.209.0.138": {
   "ip": "102.209.0.138",
   "risk": 85,
@@ -1177,6 +1404,21 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "102.210.40.125": {
+  "ip": "102.210.40.125",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Skylink Networks",
+  "asn": "AS329387 Skylink Networks LTD",
+  "country": "KE",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "102.211.145.31": {
   "ip": "102.211.145.31",
   "risk": 85,
@@ -1192,6 +1434,22 @@
   "confirmed": true,
   "checked_at": 1796658234
  },
+ "102.211.147.207": {
+  "ip": "102.211.147.207",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "Unwired Communications Ltd",
+  "asn": "AS328490 Unwired Communications Limited",
+  "country": "KE",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "102.212.152.2": {
   "ip": "102.212.152.2",
   "risk": 85,
@@ -1206,6 +1464,21 @@
   "country": "ZA",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "102.213.179.113": {
+  "ip": "102.213.179.113",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "NEXT THING NETWORKS Limited",
+  "asn": "AS329261 NEXT THING NETWORKS Limited",
+  "country": "KE",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "102.213.179.210": {
   "ip": "102.213.179.210",
@@ -1296,6 +1569,22 @@
   "country": "ZA",
   "confirmed": true,
   "checked_at": 1796653675
+ },
+ "102.220.13.208": {
+  "ip": "102.220.13.208",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "Express Data Networks Ltd",
+  "asn": "AS328858 Express Data Networks Limited",
+  "country": "KE",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "102.220.189.201": {
   "ip": "102.220.189.201",
@@ -1463,6 +1752,21 @@
   "country": "LY",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "102.38.15.44": {
+  "ip": "102.38.15.44",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Giga for Telecommunication and Technology Limited",
+  "asn": "AS328539 Giga for Telecommunication and Technology Limited",
+  "country": "LY",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "102.38.21.1": {
   "ip": "102.38.21.1",
@@ -2100,6 +2404,40 @@
   "confirmed": true,
   "checked_at": 1796659268
  },
+ "103.110.80.238": {
+  "ip": "103.110.80.238",
+  "risk": 95,
+  "level": "high",
+  "type": "datacenter",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy",
+   "ip-api:hosting",
+   "asn:hosting"
+  ],
+  "isp": "VAPELINE1",
+  "asn": "AS401696 cognetcloud INC",
+  "country": "HK",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
+ "103.112.139.98": {
+  "ip": "103.112.139.98",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "PT Trans Link Internasional",
+  "asn": "AS153803 PT Trans Link Internasional",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.112.163.131": {
   "ip": "103.112.163.131",
   "risk": 85,
@@ -2222,6 +2560,21 @@
   "confirmed": true,
   "checked_at": 1796658234
  },
+ "103.116.82.142": {
+  "ip": "103.116.82.142",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT SSR Digital Informatika",
+  "asn": "AS150959 PT SSR Digital Informatika",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.116.82.149": {
   "ip": "103.116.82.149",
   "risk": 85,
@@ -2297,6 +2650,21 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "103.118.47.205": {
+  "ip": "103.118.47.205",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Today Communication Co., Ltd",
+  "asn": "AS135375 Today Communication Co.,Ltd",
+  "country": "KH",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.118.85.75": {
   "ip": "103.118.85.75",
   "risk": 85,
@@ -2311,6 +2679,21 @@
   "country": "BD",
   "confirmed": true,
   "checked_at": 1796659268
+ },
+ "103.119.101.59": {
+  "ip": "103.119.101.59",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Dot Internet",
+  "asn": "AS134732 Dot Internet",
+  "country": "BD",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "103.119.60.219": {
   "ip": "103.119.60.219",
@@ -2356,6 +2739,21 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "103.120.76.46": {
+  "ip": "103.120.76.46",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Haci Telekomunikasi Indonesia",
+  "asn": "AS150501 PT Haci Telekomunikasi Indonesia",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "103.122.0.162": {
   "ip": "103.122.0.162",
@@ -2461,6 +2859,21 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796653675
+ },
+ "103.122.1.61": {
+  "ip": "103.122.1.61",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT. Java Digital Nusantara",
+  "asn": "AS135477 PT. Java Digital Nusantara",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "103.122.142.174": {
   "ip": "103.122.142.174",
@@ -2868,6 +3281,21 @@
   "confirmed": true,
   "checked_at": 1796659268
  },
+ "103.124.199.116": {
+  "ip": "103.124.199.116",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "INTEK",
+  "asn": "AS138096 PT INFORMASI NUSANTARA TEKNOLOGI",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.124.226.80": {
   "ip": "103.124.226.80",
   "risk": 95,
@@ -2943,6 +3371,21 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "103.125.174.123": {
+  "ip": "103.125.174.123",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Trinity Teknologi Nusantara",
+  "asn": "AS139415 PT Trinity Teknologi Nusantara",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "103.125.174.151": {
   "ip": "103.125.174.151",
@@ -3094,6 +3537,21 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "103.130.63.13": {
+  "ip": "103.130.63.13",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Fastama",
+  "asn": "AS138079 PT. Fiqran Solusindo Mediatama",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.130.82.64": {
   "ip": "103.130.82.64",
   "risk": 85,
@@ -3214,6 +3672,21 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "103.132.52.20": {
+  "ip": "103.132.52.20",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Adeaksa Indo Jayatama",
+  "asn": "AS138123 PT. ADEAKSA INDO JAYATAMA",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.132.52.48": {
   "ip": "103.132.52.48",
   "risk": 85,
@@ -3228,6 +3701,21 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796653675
+ },
+ "103.132.54.18": {
+  "ip": "103.132.54.18",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT. ADEAKSA INDO JAYATAMA",
+  "asn": "AS138123 PT. ADEAKSA INDO JAYATAMA",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "103.132.54.242": {
   "ip": "103.132.54.242",
@@ -3682,6 +4170,21 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "103.137.218.166": {
+  "ip": "103.137.218.166",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Nandbalaji Connecting Zone Pvt. Ltd",
+  "asn": "AS132972 Nandbalaji Connecting Zone Pvt. Ltd.",
+  "country": "IN",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.137.218.233": {
   "ip": "103.137.218.233",
   "risk": 85,
@@ -3712,6 +4215,21 @@
   "country": "BD",
   "confirmed": true,
   "checked_at": 1796660683
+ },
+ "103.137.91.250": {
+  "ip": "103.137.91.250",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "SLT Network Co., LTD",
+  "asn": "AS138934 SLT Network Co.,LTD",
+  "country": "LA",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "103.138.145.130": {
   "ip": "103.138.145.130",
@@ -3983,6 +4501,21 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "103.140.25.230": {
+  "ip": "103.140.25.230",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Ali Akber",
+  "asn": "AS139227 Hello IT",
+  "country": "BD",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.140.25.33": {
   "ip": "103.140.25.33",
   "risk": 85,
@@ -4028,6 +4561,21 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "103.142.255.227": {
+  "ip": "103.142.255.227",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT.CITRA BERDIKARI NUSANTARA",
+  "asn": "AS139381 PT.CITRA BERDIKARI NUSANTARA",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.142.255.32": {
   "ip": "103.142.255.32",
   "risk": 85,
@@ -4072,6 +4620,21 @@
   "country": "IN",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "103.143.197.90": {
+  "ip": "103.143.197.90",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "JERNIHNETWORK",
+  "asn": "AS139409 PT JERNIH MULTI KOMUNIKASI",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "103.143.8.126": {
   "ip": "103.143.8.126",
@@ -4132,6 +4695,21 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "103.145.176.162": {
+  "ip": "103.145.176.162",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT. Indonesia Comnets Plus",
+  "asn": "AS9341 PT INDONESIA COMNETS PLUS",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "103.145.34.10": {
   "ip": "103.145.34.10",
@@ -4585,6 +5163,36 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "103.148.225.82": {
+  "ip": "103.148.225.82",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Rising Star Cable TV Services",
+  "asn": "AS132054 Rising Star Cable TV Services",
+  "country": "PH",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
+ "103.148.24.40": {
+  "ip": "103.148.24.40",
+  "risk": 0,
+  "level": "low",
+  "type": "residential_or_business",
+  "pure": true,
+  "reasons": [
+   "scamalytics:0"
+  ],
+  "isp": "Menaksopal Link Nusantara",
+  "asn": "AS139981 PT. Menaksopal Link Nusantara",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.148.28.233": {
   "ip": "103.148.28.233",
   "risk": 85,
@@ -4629,6 +5237,36 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796658234
+ },
+ "103.148.39.10": {
+  "ip": "103.148.39.10",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Broadway Communication Pvt Ltd",
+  "asn": "AS139564 Broadway Communication Pvt Ltd",
+  "country": "IN",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
+ "103.148.39.38": {
+  "ip": "103.148.39.38",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Broadway Communication Pvt Ltd",
+  "asn": "AS139564 Broadway Communication Pvt Ltd",
+  "country": "IN",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "103.148.39.50": {
   "ip": "103.148.39.50",
@@ -5052,6 +5690,21 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "103.152.239.37": {
+  "ip": "103.152.239.37",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "APRIN",
+  "asn": "AS140448 PT Acces Prima Nusantara",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.153.134.27": {
   "ip": "103.153.134.27",
   "risk": 85,
@@ -5066,6 +5719,21 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796659268
+ },
+ "103.153.134.89": {
+  "ip": "103.153.134.89",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "WMINET",
+  "asn": "AS140464 PT Widara Media Informasi",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "103.153.149.50": {
   "ip": "103.153.149.50",
@@ -5352,6 +6020,21 @@
   "confirmed": true,
   "checked_at": 1796658234
  },
+ "103.154.53.67": {
+  "ip": "103.154.53.67",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "WIFIKITA",
+  "asn": "AS140479 PT Inditech Global Network",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.154.77.62": {
   "ip": "103.154.77.62",
   "risk": 85,
@@ -5366,6 +6049,21 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796653675
+ },
+ "103.155.130.134": {
+  "ip": "103.155.130.134",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Haash Media",
+  "asn": "AS141480 Haash Media",
+  "country": "IN",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "103.155.130.94": {
   "ip": "103.155.130.94",
@@ -5532,6 +6230,21 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "103.155.168.99": {
+  "ip": "103.155.168.99",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Arozak Bima Yudho Sangkara",
+  "asn": "AS141065 PT Arozak Bima Yudho Sangkara",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.155.169.200": {
   "ip": "103.155.169.200",
   "risk": 85,
@@ -5636,6 +6349,21 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "103.155.199.185": {
+  "ip": "103.155.199.185",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Lintas Jaringan Nusantara",
+  "asn": "AS58821 PT Lintas Jaringan Nusantara",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "103.156.0.249": {
   "ip": "103.156.0.249",
@@ -5773,6 +6501,21 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "103.156.17.125": {
+  "ip": "103.156.17.125",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "RSTNET",
+  "asn": "AS141077 RSTNET",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.156.17.137": {
   "ip": "103.156.17.137",
   "risk": 85,
@@ -5817,6 +6560,21 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796660683
+ },
+ "103.156.17.35": {
+  "ip": "103.156.17.35",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "RSTNET",
+  "asn": "AS141077 RSTNET",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "103.156.17.40": {
   "ip": "103.156.17.40",
@@ -5877,6 +6635,21 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796658234
+ },
+ "103.156.233.21": {
+  "ip": "103.156.233.21",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "MULTIMEDIALINKTECH",
+  "asn": "AS141098 PT Multimedia Link Technology",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "103.156.233.33": {
   "ip": "103.156.233.33",
@@ -6074,6 +6847,38 @@
   "confirmed": true,
   "checked_at": 1796658234
  },
+ "103.157.83.231": {
+  "ip": "103.157.83.231",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT. Fiber Networks Indonesia",
+  "asn": "AS58369 PT. Fiber Networks Indonesia",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
+ "103.158.121.59": {
+  "ip": "103.158.121.59",
+  "risk": 95,
+  "level": "high",
+  "type": "datacenter",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy",
+   "ip-api:hosting"
+  ],
+  "isp": "CDN",
+  "asn": "AS141127 PT Anugerah Cimanuk Raya",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.158.155.100": {
   "ip": "103.158.155.100",
   "risk": 85,
@@ -6255,6 +7060,37 @@
   "confirmed": true,
   "checked_at": 1796660683
  },
+ "103.158.96.35": {
+  "ip": "103.158.96.35",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Dinar Wahana Gemilang",
+  "asn": "AS141130 PT Dinar Wahana Gemilang",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
+ "103.158.96.38": {
+  "ip": "103.158.96.38",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "PT Dinar Wahana Gemilang",
+  "asn": "AS141130 PT Dinar Wahana Gemilang",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.158.96.65": {
   "ip": "103.158.96.65",
   "risk": 85,
@@ -6269,6 +7105,22 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "103.158.96.75": {
+  "ip": "103.158.96.75",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "PT Dinar Wahana Gemilang",
+  "asn": "AS141130 PT Dinar Wahana Gemilang",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "103.158.97.116": {
   "ip": "103.158.97.116",
@@ -6391,6 +7243,21 @@
   "confirmed": true,
   "checked_at": 1796658234
  },
+ "103.160.205.86": {
+  "ip": "103.160.205.86",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PRIME",
+  "asn": "AS141595 PT Akbar Prima Media",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.160.216.102": {
   "ip": "103.160.216.102",
   "risk": 85,
@@ -6406,6 +7273,21 @@
   "confirmed": true,
   "checked_at": 1796658234
  },
+ "103.160.40.250": {
+  "ip": "103.160.40.250",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Wistel Teknologi Solusi",
+  "asn": "AS141596 PT Wistel Teknologi Solusi",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.160.41.8": {
   "ip": "103.160.41.8",
   "risk": 85,
@@ -6420,6 +7302,21 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "103.160.69.161": {
+  "ip": "103.160.69.161",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Gayatri Lintas Nusantara",
+  "asn": "AS141607 PT Gayatri Lintas Nusantara",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "103.161.1.34": {
   "ip": "103.161.1.34",
@@ -6677,6 +7574,21 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796658234
+ },
+ "103.162.221.3": {
+  "ip": "103.162.221.3",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Trisari Data Indonusa",
+  "asn": "AS139952 PT Trisari Data Indonusa",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "103.162.221.4": {
   "ip": "103.162.221.4",
@@ -7237,6 +8149,21 @@
   "confirmed": true,
   "checked_at": 1796658234
  },
+ "103.166.159.93": {
+  "ip": "103.166.159.93",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Timor Lintas Nusantara",
+  "asn": "AS141955 PT Timor Lintas Nusantara",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.166.171.97": {
   "ip": "103.166.171.97",
   "risk": 85,
@@ -7251,6 +8178,21 @@
   "country": "BD",
   "confirmed": true,
   "checked_at": 1796653675
+ },
+ "103.166.182.144": {
+  "ip": "103.166.182.144",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "ZOZO",
+  "asn": "AS135905 VIETNAM POSTS AND TELECOMMUNICATIONS GROUP",
+  "country": "VN",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "103.166.197.34": {
   "ip": "103.166.197.34",
@@ -7627,6 +8569,21 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "103.169.128.154": {
+  "ip": "103.169.128.154",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Media Akses Data",
+  "asn": "AS142342 PT Media Akses Data",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.169.130.130": {
   "ip": "103.169.130.130",
   "risk": 85,
@@ -7989,6 +8946,21 @@
   "confirmed": true,
   "checked_at": 1796658234
  },
+ "103.171.182.57": {
+  "ip": "103.171.182.57",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Hayat Teknologi Informatika",
+  "asn": "AS142375 PT Hayat Teknologi Informatika",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.171.182.80": {
   "ip": "103.171.182.80",
   "risk": 85,
@@ -8003,6 +8975,22 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "103.171.183.129": {
+  "ip": "103.171.183.129",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "PT Hayat Teknologi Informatika",
+  "asn": "AS142375 PT Hayat Teknologi Informatika",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "103.171.194.52": {
   "ip": "103.171.194.52",
@@ -8184,6 +9172,21 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "103.171.255.178": {
+  "ip": "103.171.255.178",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Zona Kolektif Indonesia",
+  "asn": "AS142399 PT Zona Kolektif Indonesia",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.171.255.188": {
   "ip": "103.171.255.188",
   "risk": 85,
@@ -8319,6 +9322,21 @@
   "confirmed": true,
   "checked_at": 1796658234
  },
+ "103.172.120.219": {
+  "ip": "103.172.120.219",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Digital Akses Nusantara",
+  "asn": "AS142398 PT Digital Akses Nusantara",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.172.120.33": {
   "ip": "103.172.120.33",
   "risk": 85,
@@ -8363,6 +9381,21 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "103.172.122.54": {
+  "ip": "103.172.122.54",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PRIME",
+  "asn": "AS141595 PT Akbar Prima Media",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "103.172.152.13": {
   "ip": "103.172.152.13",
@@ -8634,6 +9667,21 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "103.172.42.37": {
+  "ip": "103.172.42.37",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Media Solusi Sukses",
+  "asn": "AS142393 PT Media Solusi Sukses",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.172.42.43": {
   "ip": "103.172.42.43",
   "risk": 85,
@@ -8709,6 +9757,21 @@
   "confirmed": true,
   "checked_at": 1796659268
  },
+ "103.172.70.195": {
+  "ip": "103.172.70.195",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "AZNET",
+  "asn": "AS142386 PT JARINGAN LINTAS ARTHA",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.172.70.203": {
   "ip": "103.172.70.203",
   "risk": 85,
@@ -8783,6 +9846,21 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796658234
+ },
+ "103.172.71.140": {
+  "ip": "103.172.71.140",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "AZNET",
+  "asn": "AS142386 PT JARINGAN LINTAS ARTHA",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "103.172.71.165": {
   "ip": "103.172.71.165",
@@ -8873,6 +9951,37 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796659268
+ },
+ "103.173.100.213": {
+  "ip": "103.173.100.213",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "Tomato Web (Pvt) Limited",
+  "asn": "AS56264 Tomato Web (Pvt) Limited",
+  "country": "BD",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
+ "103.173.138.225": {
+  "ip": "103.173.138.225",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Serayu Multi Connection",
+  "asn": "AS147078 PT Serayu Multi Connection",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "103.173.138.236": {
   "ip": "103.173.138.236",
@@ -9084,6 +10193,21 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "103.173.163.199": {
+  "ip": "103.173.163.199",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Paket Data Andal",
+  "asn": "AS154628 PT Sinergi Multidata Utama",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.173.72.24": {
   "ip": "103.173.72.24",
   "risk": 85,
@@ -9144,6 +10268,21 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796659268
+ },
+ "103.174.12.240": {
+  "ip": "103.174.12.240",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "TierOne Communications International Inc",
+  "asn": "AS147178 TierOne Communications International Inc",
+  "country": "PH",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "103.174.122.120": {
   "ip": "103.174.122.120",
@@ -9386,6 +10525,21 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "103.175.237.232": {
+  "ip": "103.175.237.232",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Marva Global Telekomunikasi",
+  "asn": "AS147121 PT Marva Global Telekomunikasi",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.175.237.234": {
   "ip": "103.175.237.234",
   "risk": 85,
@@ -9461,6 +10615,21 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796658234
+ },
+ "103.175.241.40": {
+  "ip": "103.175.241.40",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "LDP",
+  "asn": "AS45305 Lintas Data Prima, PT",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "103.175.241.49": {
   "ip": "103.175.241.49",
@@ -9642,6 +10811,21 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "103.176.97.223": {
+  "ip": "103.176.97.223",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Global Sarana Elektronika",
+  "asn": "AS147131 PT Global Sarana Elektronika",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.177.106.83": {
   "ip": "103.177.106.83",
   "risk": 85,
@@ -9762,6 +10946,21 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "103.177.199.37": {
+  "ip": "103.177.199.37",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Eyza Kausa Sinergi Abadi",
+  "asn": "AS147113 PT Eyza Kausa Sinergi Abadi",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.177.20.27": {
   "ip": "103.177.20.27",
   "risk": 85,
@@ -9851,6 +11050,21 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796659268
+ },
+ "103.178.171.113": {
+  "ip": "103.178.171.113",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Trisari Data Indonusa",
+  "asn": "AS139952 PT Trisari Data Indonusa",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "103.178.171.161": {
   "ip": "103.178.171.161",
@@ -10213,6 +11427,21 @@
   "confirmed": true,
   "checked_at": 1796658234
  },
+ "103.179.252.229": {
+  "ip": "103.179.252.229",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Pusaka Kreasi Mandiri",
+  "asn": "AS149350 PT Pusaka Kreasi Mandiri",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.179.252.81": {
   "ip": "103.179.252.81",
   "risk": 85,
@@ -10227,6 +11456,21 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "103.179.253.25": {
+  "ip": "103.179.253.25",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Pusaka Kreasi Mandiri",
+  "asn": "AS149350 PT Pusaka Kreasi Mandiri",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "103.179.46.49": {
   "ip": "103.179.46.49",
@@ -10532,6 +11776,21 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "103.180.123.27": {
+  "ip": "103.180.123.27",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Indo Telemedia Solusi",
+  "asn": "AS149360 PT Indo Telemedia Solusi",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.180.123.49": {
   "ip": "103.180.123.49",
   "risk": 85,
@@ -10820,6 +12079,21 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "103.186.193.135": {
+  "ip": "103.186.193.135",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Lentera Digital Nusantara",
+  "asn": "AS149713 PT Lentera Digital Nusantara",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.187.113.100": {
   "ip": "103.187.113.100",
   "risk": 85,
@@ -10894,6 +12168,21 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "103.188.168.225": {
+  "ip": "103.188.168.225",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Lintas Jaringan Nusantara",
+  "asn": "AS149725 PT Lintas Jaringan Nusantara",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "103.188.169.94": {
   "ip": "103.188.169.94",
@@ -11106,6 +12395,21 @@
   "confirmed": true,
   "checked_at": 1796659268
  },
+ "103.189.197.103": {
+  "ip": "103.189.197.103",
+  "risk": 0,
+  "level": "low",
+  "type": "residential_or_business",
+  "pure": true,
+  "reasons": [
+   "scamalytics:0"
+  ],
+  "isp": "PT Graha Sumber Teknologi",
+  "asn": "AS149912 PT Graha Sumber Teknologi",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.189.197.185": {
   "ip": "103.189.197.185",
   "risk": 85,
@@ -11225,6 +12529,21 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "103.189.249.145": {
+  "ip": "103.189.249.145",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Berkah Media Kusuma Vision",
+  "asn": "AS149888 PT Berkah Media Kusuma Vision",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "103.189.249.152": {
   "ip": "103.189.249.152",
@@ -11468,6 +12787,21 @@
   "confirmed": true,
   "checked_at": 1796659268
  },
+ "103.191.171.158": {
+  "ip": "103.191.171.158",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Sahabat Manjur Grup",
+  "asn": "AS149933 PT Sahabat Manjur Grup",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.191.196.211": {
   "ip": "103.191.196.211",
   "risk": 85,
@@ -11482,6 +12816,21 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "103.191.196.212": {
+  "ip": "103.191.196.212",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Pangkalan Lintas Data",
+  "asn": "AS149934 PT Pangkalan Lintas Data",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "103.191.196.219": {
   "ip": "103.191.196.219",
@@ -12281,6 +13630,21 @@
   "confirmed": true,
   "checked_at": 1796659268
  },
+ "103.216.48.124": {
+  "ip": "103.216.48.124",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Today Communication Co",
+  "asn": "AS135375 Today Communication Co.,Ltd",
+  "country": "KH",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.216.49.147": {
   "ip": "103.216.49.147",
   "risk": 85,
@@ -12596,6 +13960,21 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "103.227.187.11": {
+  "ip": "103.227.187.11",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Master Star Network",
+  "asn": "AS142370 PT Master Star Network",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.227.187.15": {
   "ip": "103.227.187.15",
   "risk": 0,
@@ -12625,6 +14004,21 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796658234
+ },
+ "103.227.187.19": {
+  "ip": "103.227.187.19",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Master Star Network",
+  "asn": "AS142370 PT Master Star Network",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "103.227.187.193": {
   "ip": "103.227.187.193",
@@ -12822,6 +14216,21 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "103.23.98.12": {
+  "ip": "103.23.98.12",
+  "risk": 0,
+  "level": "low",
+  "type": "residential_or_business",
+  "pure": true,
+  "reasons": [
+   "scamalytics:0"
+  ],
+  "isp": "PT Sakti Media Telekomunikasi",
+  "asn": "AS150245 PT Sakti Media Telekomunikasi",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "103.23.98.13": {
   "ip": "103.23.98.13",
@@ -13050,6 +14459,21 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "103.235.181.245": {
+  "ip": "103.235.181.245",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Top Class Universal",
+  "asn": "AS151517 PT Top Class Universal",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.235.181.246": {
   "ip": "103.235.181.246",
   "risk": 85,
@@ -13064,6 +14488,22 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796658234
+ },
+ "103.236.190.197": {
+  "ip": "103.236.190.197",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "PT Victory Network Indonesia",
+  "asn": "AS63878 PT Victory Network Indonesia",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "103.237.134.242": {
   "ip": "103.237.134.242",
@@ -13109,6 +14549,36 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796658234
+ },
+ "103.238.232.50": {
+  "ip": "103.238.232.50",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Digital Netcom Solution",
+  "asn": "AS151540 PT Digital Netcom Solution",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
+ "103.238.232.70": {
+  "ip": "103.238.232.70",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Digital Netcom Solution",
+  "asn": "AS151540 PT Digital Netcom Solution",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "103.238.232.98": {
   "ip": "103.238.232.98",
@@ -13382,6 +14852,21 @@
   "confirmed": true,
   "checked_at": 1796658234
  },
+ "103.245.96.161": {
+  "ip": "103.245.96.161",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "OptiMax Communication Ltd",
+  "asn": "AS141731 Max Hub Limited",
+  "country": "BD",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.245.96.165": {
   "ip": "103.245.96.165",
   "risk": 85,
@@ -13501,6 +14986,21 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796659268
+ },
+ "103.247.23.103": {
+  "ip": "103.247.23.103",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT wifian Solution",
+  "asn": "AS58485 WIFIAN ID",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "103.247.23.201": {
   "ip": "103.247.23.201",
@@ -13697,6 +15197,22 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796659268
+ },
+ "103.25.208.172": {
+  "ip": "103.25.208.172",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "TRANSDATA",
+  "asn": "AS132653 PT Transdata Sejahtera",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "103.25.209.202": {
   "ip": "103.25.209.202",
@@ -14166,6 +15682,21 @@
   "confirmed": true,
   "checked_at": 1796658234
  },
+ "103.26.176.25": {
+  "ip": "103.26.176.25",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Lintas Jaringan Nusantara",
+  "asn": "AS58821 PT Lintas Jaringan Nusantara",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.26.176.31": {
   "ip": "103.26.176.31",
   "risk": 85,
@@ -14210,6 +15741,22 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796660683
+ },
+ "103.31.232.179": {
+  "ip": "103.31.232.179",
+  "risk": 85,
+  "level": "high",
+  "type": "datacenter",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy",
+   "ip-api:hosting"
+  ],
+  "isp": "PT. Usaha Adisanggoro",
+  "asn": "AS55701 PT. Usaha Adisanggoro",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "103.31.235.102": {
   "ip": "103.31.235.102",
@@ -14379,6 +15926,21 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796660683
+ },
+ "103.39.51.130": {
+  "ip": "103.39.51.130",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT. Mega Mentari Mandiri",
+  "asn": "AS63501 PT Mega Mentari Mandiri",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "103.39.51.157": {
   "ip": "103.39.51.157",
@@ -14650,6 +16212,21 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796653675
+ },
+ "103.42.242.45": {
+  "ip": "103.42.242.45",
+  "risk": 0,
+  "level": "low",
+  "type": "residential_or_business",
+  "pure": true,
+  "reasons": [
+   "scamalytics:0"
+  ],
+  "isp": "PT. Jet Cyber Network Nusantara",
+  "asn": "AS151992 PT Jet Cyber Network Nusantara",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "103.44.19.220": {
   "ip": "103.44.19.220",
@@ -14951,6 +16528,36 @@
   "confirmed": true,
   "checked_at": 1796660683
  },
+ "103.48.69.57": {
+  "ip": "103.48.69.57",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Country Online Services PVT LTD",
+  "asn": "AS136290 Country Online Services PVT LTD",
+  "country": "IN",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
+ "103.48.69.70": {
+  "ip": "103.48.69.70",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Country Online Services PVT LTD",
+  "asn": "AS136290 Country Online Services PVT LTD",
+  "country": "IN",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.48.69.98": {
   "ip": "103.48.69.98",
   "risk": 85,
@@ -14966,6 +16573,21 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "103.48.70.105": {
+  "ip": "103.48.70.105",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Country Online Services PVT LTD",
+  "asn": "AS136290 Country Online Services PVT LTD",
+  "country": "IN",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.48.70.200": {
   "ip": "103.48.70.200",
   "risk": 85,
@@ -14980,6 +16602,21 @@
   "country": "IN",
   "confirmed": true,
   "checked_at": 1796659268
+ },
+ "103.48.70.29": {
+  "ip": "103.48.70.29",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Country Online Services PVT LTD",
+  "asn": "AS136290 Country Online Services PVT LTD",
+  "country": "IN",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "103.48.71.126": {
   "ip": "103.48.71.126",
@@ -15267,6 +16904,21 @@
   "confirmed": true,
   "checked_at": 1796660683
  },
+ "103.55.106.81": {
+  "ip": "103.55.106.81",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "SBR Telecom Pvt. Ltd",
+  "asn": "AS133989 SBR Telecom Pvt. Ltd",
+  "country": "IN",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.55.22.236": {
   "ip": "103.55.22.236",
   "risk": 85,
@@ -15447,6 +17099,21 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "103.60.137.49": {
+  "ip": "103.60.137.49",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Velocity Internet India Private Ltd",
+  "asn": "AS134016 Velocity Internet India Private Ltd",
+  "country": "IN",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.61.16.20": {
   "ip": "103.61.16.20",
   "risk": 85,
@@ -15568,6 +17235,21 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "103.66.47.9": {
+  "ip": "103.66.47.9",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Iconmedia Lintas Nusantara",
+  "asn": "AS23694 PT Iconmedia Lintas Nusantara",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.66.62.177": {
   "ip": "103.66.62.177",
   "risk": 85,
@@ -15598,6 +17280,21 @@
   "confirmed": true,
   "checked_at": 1796658234
  },
+ "103.67.49.117": {
+  "ip": "103.67.49.117",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Nuansa Online Mitrakom",
+  "asn": "AS141672 PT Nuansa Online Mitrakom",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.67.80.153": {
   "ip": "103.67.80.153",
   "risk": 85,
@@ -15627,6 +17324,21 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "103.68.214.141": {
+  "ip": "103.68.214.141",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Media Grasi Internet",
+  "asn": "AS150517 PT Media Grasi Internet",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "103.68.214.175": {
   "ip": "103.68.214.175",
@@ -15839,6 +17551,21 @@
   "confirmed": true,
   "checked_at": 1796660683
  },
+ "103.71.162.45": {
+  "ip": "103.71.162.45",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT. Menaksopal Link Nusantara",
+  "asn": "AS139981 PT. Menaksopal Link Nusantara",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.72.137.209": {
   "ip": "103.72.137.209",
   "risk": 85,
@@ -15883,6 +17610,21 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "103.72.89.28": {
+  "ip": "103.72.89.28",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Insolikh Jaringan Multimedia",
+  "asn": "AS150235 PT Insolikh Jaringan Multimedia",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "103.74.144.34": {
   "ip": "103.74.144.34",
@@ -16080,6 +17822,21 @@
   "confirmed": true,
   "checked_at": 1796659268
  },
+ "103.78.98.74": {
+  "ip": "103.78.98.74",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT. Mora Telematika Indonesia",
+  "asn": "AS131111 PT Mora Telematika Indonesia",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.80.214.107": {
   "ip": "103.80.214.107",
   "risk": 85,
@@ -16155,6 +17912,21 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "103.80.83.27": {
+  "ip": "103.80.83.27",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Jaringanku Sarana Nusantara",
+  "asn": "AS64300 PT JARINGANKU SARANA NUSANTARA",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.80.88.75": {
   "ip": "103.80.88.75",
   "risk": 85,
@@ -16200,6 +17972,22 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "103.81.110.178": {
+  "ip": "103.81.110.178",
+  "risk": 80,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip2location:proxy",
+   "scamalytics:0"
+  ],
+  "isp": "PT Fiber Data Nusantara",
+  "asn": "AS150958 PT Fiber Data Nusantara",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.81.195.150": {
   "ip": "103.81.195.150",
   "risk": 85,
@@ -16229,6 +18017,22 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796653675
+ },
+ "103.82.246.129": {
+  "ip": "103.82.246.129",
+  "risk": 80,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip2location:proxy",
+   "scamalytics:0"
+  ],
+  "isp": "PT Master Star Network",
+  "asn": "AS142370 PT Master Star Network",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "103.82.246.19": {
   "ip": "103.82.246.19",
@@ -16289,6 +18093,21 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796658234
+ },
+ "103.82.246.75": {
+  "ip": "103.82.246.75",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Master Star Network",
+  "asn": "AS142370 PT Master Star Network",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "103.84.228.73": {
   "ip": "103.84.228.73",
@@ -16367,6 +18186,21 @@
   "confirmed": true,
   "checked_at": 1796658234
  },
+ "103.86.117.27": {
+  "ip": "103.86.117.27",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Link Data Sumber Barokah",
+  "asn": "AS150552 PT Link Data Sumber Barokah",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.87.85.198": {
   "ip": "103.87.85.198",
   "risk": 85,
@@ -16431,6 +18265,21 @@
   "country": "BD",
   "confirmed": true,
   "checked_at": 1796653675
+ },
+ "103.90.27.150": {
+  "ip": "103.90.27.150",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT. Arana Teknologi Indonesia",
+  "asn": "AS132673 PT Arana Teknologi Indonesia",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "103.90.66.19": {
   "ip": "103.90.66.19",
@@ -16627,6 +18476,21 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "103.97.141.40": {
+  "ip": "103.97.141.40",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Jembatan Data Pangrango",
+  "asn": "AS141071 PT Jembatan Data Pangrango",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "103.97.141.85": {
   "ip": "103.97.141.85",
   "risk": 85,
@@ -16656,6 +18520,21 @@
   "country": "IN",
   "confirmed": true,
   "checked_at": 1796660683
+ },
+ "103.98.116.13": {
+  "ip": "103.98.116.13",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "TESOLCITYNET",
+  "asn": "AS136820 PT. LISAR INTERNATIONAL NETWORKING",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "103.98.117.126": {
   "ip": "103.98.117.126",
@@ -16732,6 +18611,22 @@
   "confirmed": true,
   "checked_at": 1796658234
  },
+ "103.98.118.14": {
+  "ip": "103.98.118.14",
+  "risk": 80,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip2location:proxy",
+   "scamalytics:0"
+  ],
+  "isp": "TESOLCITYNET",
+  "asn": "AS136820 PT. LISAR INTERNATIONAL NETWORKING",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "104.128.228.69": {
   "ip": "104.128.228.69",
   "risk": 85,
@@ -16793,6 +18688,22 @@
   "country": "US",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "104.168.132.89": {
+  "ip": "104.168.132.89",
+  "risk": 95,
+  "level": "high",
+  "type": "datacenter",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:hosting"
+  ],
+  "isp": "HostPapa",
+  "asn": "AS54290 HostPapa",
+  "country": "US",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "104.168.133.121": {
   "ip": "104.168.133.121",
@@ -16976,6 +18887,21 @@
   "confirmed": true,
   "checked_at": 1796659268
  },
+ "104.243.157.1": {
+  "ip": "104.243.157.1",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "LiteWire Internet Services, Inc.",
+  "asn": "AS32003 LiteWire Internet Services, Inc.",
+  "country": "US",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "104.244.210.242": {
   "ip": "104.244.210.242",
   "risk": 85,
@@ -17008,6 +18934,21 @@
   "country": "SG",
   "confirmed": true,
   "checked_at": 1796658234
+ },
+ "104.36.236.101": {
+  "ip": "104.36.236.101",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Desert Winds Wireless",
+  "asn": "AS54755 Desert Winds Wireless Inc",
+  "country": "US",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "104.36.237.230": {
   "ip": "104.36.237.230",
@@ -17069,6 +19010,21 @@
   "country": "US",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "106.0.158.114": {
+  "ip": "106.0.158.114",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Ministry of Education - EMISC",
+  "asn": "AS23974 Ministry of education",
+  "country": "TH",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "106.14.104.209": {
   "ip": "106.14.104.209",
@@ -17138,6 +19094,22 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "106.15.204.234": {
+  "ip": "106.15.204.234",
+  "risk": 60,
+  "level": "medium",
+  "type": "datacenter",
+  "pure": false,
+  "reasons": [
+   "ip-api:hosting",
+   "asn:hosting"
+  ],
+  "isp": "Hangzhou Alibaba Advertising Co",
+  "asn": "AS37963 Hangzhou Alibaba Advertising Co.,Ltd.",
+  "country": "CN",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "106.15.58.163": {
   "ip": "106.15.58.163",
   "risk": 85,
@@ -17169,6 +19141,21 @@
   "country": "IN",
   "confirmed": true,
   "checked_at": 1796653675
+ },
+ "106.51.36.181": {
+  "ip": "106.51.36.181",
+  "risk": 0,
+  "level": "low",
+  "type": "residential_or_business",
+  "pure": true,
+  "reasons": [
+   "scamalytics:0"
+  ],
+  "isp": "Atria Convergence Technologies Pvt. Ltd",
+  "asn": "AS24309 Atria Convergence Technologies Pvt. Ltd. Broadband Internet Service Provider INDIA",
+  "country": "IN",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "107.152.98.5": {
   "ip": "107.152.98.5",
@@ -17491,6 +19478,37 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "109.122.240.157": {
+  "ip": "109.122.240.157",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Avini cultural and Art Institute",
+  "asn": "AS62048 Avini cultural and Art Institute",
+  "country": "IR",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
+ "109.124.73.231": {
+  "ip": "109.124.73.231",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "North-West Branch of PJSC MegaFon",
+  "asn": "AS20632 PJSC MegaFon",
+  "country": "RU",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "109.194.34.246": {
   "ip": "109.194.34.246",
   "risk": 85,
@@ -17522,6 +19540,24 @@
   "country": "FR",
   "confirmed": true,
   "checked_at": 1796653675
+ },
+ "109.199.96.116": {
+  "ip": "109.199.96.116",
+  "risk": 95,
+  "level": "high",
+  "type": "datacenter",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy",
+   "ip-api:hosting",
+   "asn:hosting"
+  ],
+  "isp": "Contabo GmbH",
+  "asn": "AS51167 Contabo GmbH",
+  "country": "FR",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "109.204.35.65": {
   "ip": "109.204.35.65",
@@ -17599,6 +19635,21 @@
   "country": "TR",
   "confirmed": true,
   "checked_at": 1796660683
+ },
+ "109.224.242.98": {
+  "ip": "109.224.242.98",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "High Speed For Internet Services L.L.C",
+  "asn": "AS216472 High Speed For Internet Services L.L.C",
+  "country": "TR",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "109.230.83.178": {
   "ip": "109.230.83.178",
@@ -17782,6 +19833,22 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "110.38.233.122": {
+  "ip": "110.38.233.122",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "Wateen Telecom Limited",
+  "asn": "AS38264 National WiMAX/IMS environment",
+  "country": "PK",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "110.39.13.162": {
   "ip": "110.39.13.162",
   "risk": 95,
@@ -17812,6 +19879,22 @@
   "country": "PK",
   "confirmed": true,
   "checked_at": 1796653675
+ },
+ "110.39.156.195": {
+  "ip": "110.39.156.195",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "Wateen Telecom Limited",
+  "asn": "AS38264 National WiMAX/IMS environment",
+  "country": "PK",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "110.39.41.11": {
   "ip": "110.39.41.11",
@@ -18030,6 +20113,21 @@
   "confirmed": true,
   "checked_at": 1796659268
  },
+ "111.118.149.40": {
+  "ip": "111.118.149.40",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "VIETTEL (CAMBODIA) PTE., LTD",
+  "asn": "AS38623 ISP/IXP IN CAMBODIA WITH THE BEST VERVICE IN THERE.",
+  "country": "KH",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "111.119.162.248": {
   "ip": "111.119.162.248",
   "risk": 85,
@@ -18059,6 +20157,21 @@
   "country": "IN",
   "confirmed": true,
   "checked_at": 1796658234
+ },
+ "111.199.234.107": {
+  "ip": "111.199.234.107",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "China Unicom Beijing Province Network",
+  "asn": "AS4808 China Unicom Beijing Province Network",
+  "country": "CN",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "111.67.103.162": {
   "ip": "111.67.103.162",
@@ -18246,6 +20359,21 @@
   "country": "PH",
   "confirmed": true,
   "checked_at": 1796653675
+ },
+ "112.201.179.242": {
+  "ip": "112.201.179.242",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Philippine Long Distance Telephone Co.",
+  "asn": "AS9299 Philippine Long Distance Telephone Company",
+  "country": "PH",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "112.201.227.236": {
   "ip": "112.201.227.236",
@@ -18442,6 +20570,22 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "112.215.62.81": {
+  "ip": "112.215.62.81",
+  "risk": 85,
+  "level": "high",
+  "type": "mobile",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "XL-AXIATA Tbk GSM",
+  "asn": "AS17885 PT XL Axiata Tbk",
+  "mobile": true,
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "112.78.134.134": {
   "ip": "112.78.134.134",
   "risk": 85,
@@ -18487,6 +20631,22 @@
   "confirmed": true,
   "checked_at": 1796659268
  },
+ "113.11.179.98": {
+  "ip": "113.11.179.98",
+  "risk": 80,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip2location:proxy",
+   "scamalytics:0"
+  ],
+  "isp": "BIZNET",
+  "asn": "AS17451 BIZNET NETWORKS",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "113.11.37.81": {
   "ip": "113.11.37.81",
   "risk": 85,
@@ -18501,6 +20661,21 @@
   "country": "BD",
   "confirmed": true,
   "checked_at": 1796653675
+ },
+ "113.160.130.82": {
+  "ip": "113.160.130.82",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "VietNam Post and Telecom Corporation",
+  "asn": "AS45899 VNPT Corp",
+  "country": "VN",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "113.160.154.23": {
   "ip": "113.160.154.23",
@@ -18607,6 +20782,21 @@
   "country": "VN",
   "confirmed": true,
   "checked_at": 1796660683
+ },
+ "113.176.46.96": {
+  "ip": "113.176.46.96",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "VNPT",
+  "asn": "AS45899 VNPT Corp",
+  "country": "VN",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "113.192.30.27": {
   "ip": "113.192.30.27",
@@ -18820,6 +21010,21 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "113.53.29.115": {
+  "ip": "113.53.29.115",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "TOT Public Company Limited",
+  "asn": "AS23969 TOT Public Company Limited",
+  "country": "TH",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "113.53.29.133": {
   "ip": "113.53.29.133",
   "risk": 85,
@@ -18864,6 +21069,21 @@
   "country": "TH",
   "confirmed": true,
   "checked_at": 1796659268
+ },
+ "113.53.29.143": {
+  "ip": "113.53.29.143",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "TOT Public Company Limited",
+  "asn": "AS23969 TOT Public Company Limited",
+  "country": "TH",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "113.53.29.144": {
   "ip": "113.53.29.144",
@@ -19046,6 +21266,21 @@
   "confirmed": true,
   "checked_at": 1796658234
  },
+ "114.130.175.18": {
+  "ip": "114.130.175.18",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Bangladesh Telegraph \u0026 Telephone Board",
+  "asn": "AS45588 Bangladesh Telecommunications Company Limited (BTCL), Nationwide PSTN Operator and Data and Internet Service Provider.",
+  "country": "BD",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "114.141.50.146": {
   "ip": "114.141.50.146",
   "risk": 80,
@@ -19156,6 +21391,22 @@
   "country": "CN",
   "confirmed": true,
   "checked_at": 1796658234
+ },
+ "114.55.186.165": {
+  "ip": "114.55.186.165",
+  "risk": 60,
+  "level": "medium",
+  "type": "datacenter",
+  "pure": false,
+  "reasons": [
+   "ip-api:hosting",
+   "asn:hosting"
+  ],
+  "isp": "Hangzhou Alibaba Advertising Co",
+  "asn": "AS37963 Hangzhou Alibaba Advertising Co.,Ltd.",
+  "country": "CN",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "114.69.225.6": {
   "ip": "114.69.225.6",
@@ -19461,6 +21712,22 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "115.178.50.126": {
+  "ip": "115.178.50.126",
+  "risk": 85,
+  "level": "high",
+  "type": "datacenter",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy",
+   "ip-api:hosting"
+  ],
+  "isp": "NOC SIMAYA",
+  "asn": "AS38783 PT. Simaya Jejaring Mandiri",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "115.178.50.71": {
   "ip": "115.178.50.71",
   "risk": 85,
@@ -19492,6 +21759,22 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796660683
+ },
+ "115.178.52.12": {
+  "ip": "115.178.52.12",
+  "risk": 85,
+  "level": "high",
+  "type": "datacenter",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy",
+   "ip-api:hosting"
+  ],
+  "isp": "NOC SIMAYA",
+  "asn": "AS131717 PT Citra Jelajah Informatika",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "115.178.52.13": {
   "ip": "115.178.52.13",
@@ -19556,6 +21839,22 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796658234
+ },
+ "115.178.55.219": {
+  "ip": "115.178.55.219",
+  "risk": 85,
+  "level": "high",
+  "type": "datacenter",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy",
+   "ip-api:hosting"
+  ],
+  "isp": "NOC SIMAYA",
+  "asn": "AS38783 PT. Simaya Jejaring Mandiri",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "115.178.55.221": {
   "ip": "115.178.55.221",
@@ -19693,6 +21992,24 @@
   "country": "DE",
   "confirmed": true,
   "checked_at": 1796659268
+ },
+ "116.203.139.209": {
+  "ip": "116.203.139.209",
+  "risk": 95,
+  "level": "high",
+  "type": "datacenter",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy",
+   "ip-api:hosting",
+   "asn:hosting"
+  ],
+  "isp": "Hetzner Online GmbH",
+  "asn": "AS24940 Hetzner Online GmbH",
+  "country": "DE",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "116.204.166.132": {
   "ip": "116.204.166.132",
@@ -20209,6 +22526,21 @@
   "confirmed": true,
   "checked_at": 1796658234
  },
+ "118.172.43.253": {
+  "ip": "118.172.43.253",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "TOT Public Company Limited",
+  "asn": "AS23969 TOT Public Company Limited",
+  "country": "TH",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "118.179.136.122": {
   "ip": "118.179.136.122",
   "risk": 85,
@@ -20284,6 +22616,22 @@
   "country": "BD",
   "confirmed": true,
   "checked_at": 1796658234
+ },
+ "118.179.27.153": {
+  "ip": "118.179.27.153",
+  "risk": 95,
+  "level": "high",
+  "type": "residential_or_business",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "scamalytics:0"
+  ],
+  "isp": "bdHUB",
+  "asn": "AS58656 bdHUB Limited",
+  "country": "BD",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "118.179.84.131": {
   "ip": "118.179.84.131",
@@ -20374,6 +22722,22 @@
   "country": "VN",
   "confirmed": true,
   "checked_at": 1796653675
+ },
+ "119.148.7.10": {
+  "ip": "119.148.7.10",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "Agni Systems Limited",
+  "asn": "AS23923 Agni Systems Limited",
+  "country": "BD",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "119.159.233.2": {
   "ip": "119.159.233.2",
@@ -20557,6 +22921,21 @@
   "confirmed": true,
   "checked_at": 1796659268
  },
+ "119.93.151.254": {
+  "ip": "119.93.151.254",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Philippine Long Distance Telephone Co.",
+  "asn": "AS9299 Philippine Long Distance Telephone Company",
+  "country": "PH",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "119.93.153.10": {
   "ip": "119.93.153.10",
   "risk": 85,
@@ -20646,6 +23025,22 @@
   "country": "PH",
   "confirmed": true,
   "checked_at": 1796659268
+ },
+ "119.93.69.83": {
+  "ip": "119.93.69.83",
+  "risk": 80,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip2location:proxy",
+   "scamalytics:4"
+  ],
+  "isp": "Philippine Long Distance Telephone Co.",
+  "asn": "AS9299 Philippine Long Distance Telephone Company",
+  "country": "PH",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "119.93.87.65": {
   "ip": "119.93.87.65",
@@ -21300,6 +23695,23 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "121.43.196.213": {
+  "ip": "121.43.196.213",
+  "risk": 85,
+  "level": "high",
+  "type": "datacenter",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy",
+   "ip-api:hosting",
+   "asn:hosting"
+  ],
+  "isp": "Hangzhou Alibaba Advertising Co., Ltd.",
+  "asn": "AS37963 Hangzhou Alibaba Advertising Co.,Ltd.",
+  "country": "CN",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "121.52.155.39": {
   "ip": "121.52.155.39",
   "risk": 0,
@@ -21659,6 +24071,21 @@
   "country": "PH",
   "confirmed": true,
   "checked_at": 1796660683
+ },
+ "122.54.141.104": {
+  "ip": "122.54.141.104",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Philippine Long Distance Telephone Co.",
+  "asn": "AS9299 Philippine Long Distance Telephone Company",
+  "country": "PH",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "122.54.147.110": {
   "ip": "122.54.147.110",
@@ -22197,6 +24624,21 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "124.121.69.29": {
+  "ip": "124.121.69.29",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "TRUEBB",
+  "asn": "AS17552 True Online",
+  "country": "TH",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "124.122.241.220": {
   "ip": "124.122.241.220",
   "risk": 85,
@@ -22499,6 +24941,21 @@
   "country": "TH",
   "confirmed": true,
   "checked_at": 1796659268
+ },
+ "125.25.167.196": {
+  "ip": "125.25.167.196",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "TOT Public Company Limited",
+  "asn": "AS23969 TOT Public Company Limited",
+  "country": "TH",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "125.25.167.208": {
   "ip": "125.25.167.208",
@@ -23070,6 +25527,21 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "13.143.240.243": {
+  "ip": "13.143.240.243",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "MARATEL CA",
+  "asn": "AS271875 MARATEL CA",
+  "country": "VE",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "13.208.246.143": {
   "ip": "13.208.246.143",
   "risk": 85,
@@ -23415,6 +25887,23 @@
   "country": "BR",
   "confirmed": true,
   "checked_at": 1796658234
+ },
+ "132.145.164.194": {
+  "ip": "132.145.164.194",
+  "risk": 85,
+  "level": "high",
+  "type": "datacenter",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy",
+   "ip-api:hosting",
+   "asn:hosting"
+  ],
+  "isp": "Oracle Corporation",
+  "asn": "AS31898 Oracle Corporation",
+  "country": "US",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "132.145.50.180": {
   "ip": "132.145.50.180",
@@ -25122,6 +27611,21 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "138.59.11.224": {
+  "ip": "138.59.11.224",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Distribuidora Ofic Tech De Venezuela C.A.",
+  "asn": "AS269788 DISTRIBUIDORA OFIC TECH DE VENEZUELA C.A.",
+  "country": "VE",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "138.59.11.48": {
   "ip": "138.59.11.48",
   "risk": 80,
@@ -26435,6 +28939,24 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "144.24.72.155": {
+  "ip": "144.24.72.155",
+  "risk": 95,
+  "level": "high",
+  "type": "datacenter",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy",
+   "ip-api:hosting",
+   "asn:hosting"
+  ],
+  "isp": "Oracle Corporation",
+  "asn": "AS31898 Oracle Corporation",
+  "country": "KR",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "144.31.66.195": {
   "ip": "144.31.66.195",
   "risk": 85,
@@ -26587,6 +29109,24 @@
   "country": "BD",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "144.91.82.211": {
+  "ip": "144.91.82.211",
+  "risk": 95,
+  "level": "high",
+  "type": "datacenter",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy",
+   "ip-api:hosting",
+   "asn:hosting"
+  ],
+  "isp": "Contabo GmbH",
+  "asn": "AS51167 Contabo GmbH",
+  "country": "FR",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "146.148.34.56": {
   "ip": "146.148.34.56",
@@ -26842,6 +29382,21 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "147.161.246.35": {
+  "ip": "147.161.246.35",
+  "risk": 60,
+  "level": "medium",
+  "type": "datacenter",
+  "pure": false,
+  "reasons": [
+   "ip-api:hosting"
+  ],
+  "isp": "Zscaler Switzerland GmbH",
+  "asn": "AS62044 Zscaler Switzerland GmbH",
+  "country": "CH",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "147.161.246.36": {
   "ip": "147.161.246.36",
   "risk": 60,
@@ -26949,6 +29504,21 @@
   "confirmed": true,
   "checked_at": 1796659268
  },
+ "147.90.45.50": {
+  "ip": "147.90.45.50",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Datacamp Limited",
+  "asn": "AS212238 Datacamp Limited",
+  "country": "US",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "148.113.202.99": {
   "ip": "148.113.202.99",
   "risk": 85,
@@ -27055,6 +29625,21 @@
   "country": "MX",
   "confirmed": true,
   "checked_at": 1796660683
+ },
+ "148.230.27.77": {
+  "ip": "148.230.27.77",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Comcel Guatemala S.A.",
+  "asn": "AS23243 COMCEL GUATEMALA S.A.",
+  "country": "GT",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "148.230.4.146": {
   "ip": "148.230.4.146",
@@ -27682,6 +30267,21 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "149.86.203.217": {
+  "ip": "149.86.203.217",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Sirius Technology SRL",
+  "asn": "AS60501 Sirius Technology SRL",
+  "country": "IT",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "149.88.104.225": {
   "ip": "149.88.104.225",
   "risk": 85,
@@ -28001,6 +30601,21 @@
   "country": "IN",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "150.140.148.235": {
+  "ip": "150.140.148.235",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "UPATRAS",
+  "asn": "AS5408 National Infrastructures for Research and Technology S.A.",
+  "country": "GR",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "150.228.10.232": {
   "ip": "150.228.10.232",
@@ -28415,6 +31030,22 @@
   "country": "CA",
   "confirmed": true,
   "checked_at": 1796659268
+ },
+ "151.244.243.188": {
+  "ip": "151.244.243.188",
+  "risk": 85,
+  "level": "high",
+  "type": "datacenter",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy",
+   "ip-api:hosting"
+  ],
+  "isp": "Hostkey B.V.",
+  "asn": "AS57043 HOSTKEY B.V.",
+  "country": "NL",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "151.249.105.106": {
   "ip": "151.249.105.106",
@@ -30654,6 +33285,21 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "157.66.0.68": {
+  "ip": "157.66.0.68",
+  "risk": 0,
+  "level": "low",
+  "type": "residential_or_business",
+  "pure": true,
+  "reasons": [
+   "scamalytics:0"
+  ],
+  "isp": "PT Zigma Teknologi Indonesia",
+  "asn": "AS140477 PT Zigma Teknologi Indonesia",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "157.66.16.33": {
   "ip": "157.66.16.33",
   "risk": 85,
@@ -30789,6 +33435,21 @@
   "confirmed": true,
   "checked_at": 1796660683
  },
+ "157.66.36.47": {
+  "ip": "157.66.36.47",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Trik Media Data",
+  "asn": "AS140016 PT Trik Media Data",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "157.66.37.52": {
   "ip": "157.66.37.52",
   "risk": 85,
@@ -30897,6 +33558,22 @@
   "country": "US",
   "confirmed": true,
   "checked_at": 1796659268
+ },
+ "158.140.181.116": {
+  "ip": "158.140.181.116",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "MYREPUBLIC",
+  "asn": "AS63859 PT. Eka Mas Republik",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "158.160.246.20": {
   "ip": "158.160.246.20",
@@ -31010,6 +33687,23 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "158.178.246.35": {
+  "ip": "158.178.246.35",
+  "risk": 85,
+  "level": "high",
+  "type": "datacenter",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy",
+   "ip-api:hosting",
+   "asn:hosting"
+  ],
+  "isp": "Oracle Corporation",
+  "asn": "AS31898 Oracle Corporation",
+  "country": "SG",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "158.247.125.5": {
   "ip": "158.247.125.5",
   "risk": 85,
@@ -31057,6 +33751,22 @@
   "country": "IR",
   "confirmed": true,
   "checked_at": 1796653675
+ },
+ "159.195.110.240": {
+  "ip": "159.195.110.240",
+  "risk": 85,
+  "level": "high",
+  "type": "datacenter",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy",
+   "ip-api:hosting"
+  ],
+  "isp": "netcup GmbH",
+  "asn": "AS197540 netcup GmbH",
+  "country": "AT",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "159.196.182.72": {
   "ip": "159.196.182.72",
@@ -31224,6 +33934,24 @@
   "country": "ZA",
   "confirmed": true,
   "checked_at": 1796659268
+ },
+ "16.51.5.77": {
+  "ip": "16.51.5.77",
+  "risk": 95,
+  "level": "high",
+  "type": "datacenter",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy",
+   "ip-api:hosting",
+   "asn:hosting"
+  ],
+  "isp": "Amazon.com",
+  "asn": "AS16509 Amazon.com, Inc.",
+  "country": "AU",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "16.51.53.116": {
   "ip": "16.51.53.116",
@@ -31952,6 +34680,21 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "160.20.38.66": {
+  "ip": "160.20.38.66",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT SAMUDRA DIGITAL NETWORK",
+  "asn": "AS152767 PT SAMUDRA DIGITAL NETWORK",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "160.20.39.23": {
   "ip": "160.20.39.23",
   "risk": 85,
@@ -32281,6 +35024,21 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796660683
+ },
+ "160.236.4.53": {
+  "ip": "160.236.4.53",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Pandawa Nusantara Solusindo",
+  "asn": "AS154719 PT Pandawa Nusantara Solusindo",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "160.248.7.177": {
   "ip": "160.248.7.177",
@@ -32738,6 +35496,21 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "161.22.39.125": {
+  "ip": "161.22.39.125",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "THUNDERNET, C.A.",
+  "asn": "AS272809 THUNDERNET, C.A.",
+  "country": "VE",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "161.22.39.127": {
   "ip": "161.22.39.127",
   "risk": 80,
@@ -32995,6 +35768,24 @@
   "country": "TH",
   "confirmed": true,
   "checked_at": 1796659268
+ },
+ "161.97.107.63": {
+  "ip": "161.97.107.63",
+  "risk": 95,
+  "level": "high",
+  "type": "datacenter",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy",
+   "ip-api:hosting",
+   "asn:hosting"
+  ],
+  "isp": "Contabo GmbH",
+  "asn": "AS51167 Contabo GmbH",
+  "country": "FR",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "161.97.109.2": {
   "ip": "161.97.109.2",
@@ -33554,6 +36345,22 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "163.227.149.135": {
+  "ip": "163.227.149.135",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "PT Andalas Solusi Network",
+  "asn": "AS153840 PT Andalas Solusi Network",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "163.227.149.137": {
   "ip": "163.227.149.137",
   "risk": 85,
@@ -33962,6 +36769,21 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "163.61.225.180": {
+  "ip": "163.61.225.180",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT. Jaringan Internet Terpadu",
+  "asn": "AS64300 PT JARINGANKU SARANA NUSANTARA",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "163.61.245.4": {
   "ip": "163.61.245.4",
   "risk": 85,
@@ -34288,6 +37110,22 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "165.101.43.241": {
+  "ip": "165.101.43.241",
+  "risk": 80,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip2location:proxy",
+   "scamalytics:0"
+  ],
+  "isp": "PT Lintas Jaringan Nusantara",
+  "asn": "AS58821 PT Lintas Jaringan Nusantara",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "165.101.43.43": {
   "ip": "165.101.43.43",
   "risk": 85,
@@ -34440,6 +37278,21 @@
   "country": "LY",
   "confirmed": true,
   "checked_at": 1796660683
+ },
+ "165.16.58.131": {
+  "ip": "165.16.58.131",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Aljeel Aljadeed For Technology",
+  "asn": "AS37284 Aljeel Aljadeed For Technology",
+  "country": "LY",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "165.22.107.222": {
   "ip": "165.22.107.222",
@@ -34685,6 +37538,21 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "165.99.192.41": {
+  "ip": "165.99.192.41",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT IDN NUSANTARA NETWORK",
+  "asn": "AS134129 PT IDN NUSANTARA NETWORK",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "165.99.194.139": {
   "ip": "165.99.194.139",
@@ -35082,6 +37950,24 @@
   "country": "US",
   "confirmed": true,
   "checked_at": 1796653675
+ },
+ "168.110.106.228": {
+  "ip": "168.110.106.228",
+  "risk": 95,
+  "level": "high",
+  "type": "datacenter",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy",
+   "ip-api:hosting",
+   "asn:hosting"
+  ],
+  "isp": "Oracle Corporation",
+  "asn": "AS31898 Oracle Corporation",
+  "country": "KR",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "168.138.9.147": {
   "ip": "168.138.9.147",
@@ -35556,6 +38442,21 @@
   "country": "MX",
   "confirmed": true,
   "checked_at": 1796658234
+ },
+ "170.78.212.74": {
+  "ip": "170.78.212.74",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "UNIFIQUE TELECOMUNICACOES S/A",
+  "asn": "AS28343 UNIFIQUE TELECOMUNICACOES S/A",
+  "country": "BR",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "170.79.90.110": {
   "ip": "170.79.90.110",
@@ -36265,6 +39166,21 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "175.100.35.103": {
+  "ip": "175.100.35.103",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "VIETTEL (CAMBODIA) PTE., LTD",
+  "asn": "AS38623 ISP/IXP IN CAMBODIA WITH THE BEST VERVICE IN THERE.",
+  "country": "KH",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "175.106.13.114": {
   "ip": "175.106.13.114",
   "risk": 80,
@@ -36521,6 +39437,22 @@
   "confirmed": true,
   "checked_at": 1796659268
  },
+ "176.197.114.86": {
+  "ip": "176.197.114.86",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "Goodline.info",
+  "asn": "AS39927 E-Light-Telecom Ltd.",
+  "country": "RU",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "176.208.93.34": {
   "ip": "176.208.93.34",
   "risk": 85,
@@ -36702,6 +39634,21 @@
   "country": "TR",
   "confirmed": true,
   "checked_at": 1796659268
+ },
+ "176.88.65.164": {
+  "ip": "176.88.65.164",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Superonline Iletisim Hizmetleri A.S.",
+  "asn": "AS34984 Superonline Iletisim Hizmetleri A.S.",
+  "country": "TR",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "176.94.74.21": {
   "ip": "176.94.74.21",
@@ -36958,6 +39905,22 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "177.200.42.200": {
+  "ip": "177.200.42.200",
+  "risk": 80,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip2location:proxy",
+   "scamalytics:1"
+  ],
+  "isp": "LINQ TELECOMUNICAÇOES LTDA ME",
+  "asn": "AS266539 LINQ TELECOMUNICACOES",
+  "country": "BR",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "177.229.193.69": {
   "ip": "177.229.193.69",
   "risk": 85,
@@ -37018,6 +39981,21 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "177.23.156.192": {
+  "ip": "177.23.156.192",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "netstore tecnologia ltda",
+  "asn": "AS52911 netstore tecnologia ltda",
+  "country": "BR",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "177.23.156.8": {
   "ip": "177.23.156.8",
   "risk": 85,
@@ -37032,6 +40010,36 @@
   "country": "BR",
   "confirmed": true,
   "checked_at": 1796660683
+ },
+ "177.23.157.128": {
+  "ip": "177.23.157.128",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "netstore tecnologia ltda",
+  "asn": "AS52911 netstore tecnologia ltda",
+  "country": "BR",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
+ "177.234.194.172": {
+  "ip": "177.234.194.172",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Ufinet Panama S.A.",
+  "asn": "AS52468 UFINET PANAMA S.A.",
+  "country": "EC",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "177.234.199.88": {
   "ip": "177.234.199.88",
@@ -37138,6 +40146,21 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "177.234.217.44": {
+  "ip": "177.234.217.44",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Ufinet Panama S.A.",
+  "asn": "AS52468 UFINET PANAMA S.A.",
+  "country": "EC",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "177.234.217.45": {
   "ip": "177.234.217.45",
   "risk": 85,
@@ -37183,6 +40206,21 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "177.234.217.83": {
+  "ip": "177.234.217.83",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Ufinet Panama S.A.",
+  "asn": "AS52468 UFINET PANAMA S.A.",
+  "country": "EC",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "177.234.217.84": {
   "ip": "177.234.217.84",
   "risk": 85,
@@ -37212,6 +40250,21 @@
   "country": "EC",
   "confirmed": true,
   "checked_at": 1796653675
+ },
+ "177.234.217.89": {
+  "ip": "177.234.217.89",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Ufinet Panama S.A.",
+  "asn": "AS52468 UFINET PANAMA S.A.",
+  "country": "EC",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "177.234.217.92": {
   "ip": "177.234.217.92",
@@ -37243,6 +40296,36 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "177.234.222.106": {
+  "ip": "177.234.222.106",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Ufinet Panama S.A.",
+  "asn": "AS52468 UFINET PANAMA S.A.",
+  "country": "EC",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
+ "177.234.222.109": {
+  "ip": "177.234.222.109",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Ufinet Panama S.A.",
+  "asn": "AS52468 UFINET PANAMA S.A.",
+  "country": "EC",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "177.234.245.231": {
   "ip": "177.234.245.231",
   "risk": 85,
@@ -37257,6 +40340,21 @@
   "country": "EC",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "177.240.243.4": {
+  "ip": "177.240.243.4",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Mega Cable, S.A. de C.V.",
+  "asn": "AS13999 Mega Cable, S.A. de C.V.",
+  "country": "MX",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "177.242.132.38": {
   "ip": "177.242.132.38",
@@ -37393,6 +40491,21 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "177.52.221.114": {
+  "ip": "177.52.221.114",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "TELERY NETWORKS, S.R.L",
+  "asn": "AS271799 TELERY NETWORKS, S.R.L",
+  "country": "DO",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "177.52.221.115": {
   "ip": "177.52.221.115",
   "risk": 85,
@@ -37407,6 +40520,21 @@
   "country": "DO",
   "confirmed": true,
   "checked_at": 1796653675
+ },
+ "177.52.221.99": {
+  "ip": "177.52.221.99",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "TELERY NETWORKS, S.R.L",
+  "asn": "AS271799 TELERY NETWORKS, S.R.L",
+  "country": "DO",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "177.53.153.168": {
   "ip": "177.53.153.168",
@@ -37589,6 +40717,36 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "177.73.155.242": {
+  "ip": "177.73.155.242",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Dobleclick Software E Ingeneria",
+  "asn": "AS264646 DOBLECLICK SOFTWARE E INGENERIA",
+  "country": "CO",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
+ "177.73.155.245": {
+  "ip": "177.73.155.245",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Dobleclick Software E Ingeneria",
+  "asn": "AS264646 DOBLECLICK SOFTWARE E INGENERIA",
+  "country": "CO",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "177.73.155.246": {
   "ip": "177.73.155.246",
   "risk": 85,
@@ -37603,6 +40761,21 @@
   "country": "CO",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "177.73.155.247": {
+  "ip": "177.73.155.247",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Dobleclick Software E Ingeneria",
+  "asn": "AS264646 DOBLECLICK SOFTWARE E INGENERIA",
+  "country": "CO",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "177.87.15.141": {
   "ip": "177.87.15.141",
@@ -37648,6 +40821,21 @@
   "country": "CO",
   "confirmed": true,
   "checked_at": 1796653675
+ },
+ "177.93.33.76": {
+  "ip": "177.93.33.76",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "TV AZTECA SUCURSAL COLOMBIA",
+  "asn": "AS262186 TV AZTECA SUCURSAL COLOMBIA",
+  "country": "CO",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "177.93.36.153": {
   "ip": "177.93.36.153",
@@ -38044,6 +41232,22 @@
   "confirmed": true,
   "checked_at": 1796658234
  },
+ "178.57.102.50": {
+  "ip": "178.57.102.50",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "SEVER-TELECOM",
+  "asn": "AS61403 Sever Telecom JSC",
+  "country": "RU",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "178.92.72.205": {
   "ip": "178.92.72.205",
   "risk": 85,
@@ -38060,6 +41264,21 @@
   "country": "IN",
   "confirmed": true,
   "checked_at": 1796653675
+ },
+ "179.1.126.25": {
+  "ip": "179.1.126.25",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Internexa S.a. E.S.P",
+  "asn": "AS18678 INTERNEXA S.A. E.S.P",
+  "country": "CO",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "179.1.126.46": {
   "ip": "179.1.126.46",
@@ -38391,6 +41610,21 @@
   "confirmed": true,
   "checked_at": 1796660683
  },
+ "179.48.80.9": {
+  "ip": "179.48.80.9",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Fbnet Telecom",
+  "asn": "AS271241 Fbnet Telecom",
+  "country": "BR",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "179.49.113.230": {
   "ip": "179.49.113.230",
   "risk": 85,
@@ -38450,6 +41684,36 @@
   "country": "DO",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "179.61.101.9": {
+  "ip": "179.61.101.9",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "SOC. TELEVISIVA CABLE SANTA JUANA LIMITADA.",
+  "asn": "AS266900 SOC. TELEVISIVA CABLE SANTA JUANA LIMITADA.",
+  "country": "CL",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
+ "179.61.98.3": {
+  "ip": "179.61.98.3",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "SOC. TELEVISIVA CABLE SANTA JUANA LIMITADA.",
+  "asn": "AS266900 SOC. TELEVISIVA CABLE SANTA JUANA LIMITADA.",
+  "country": "CL",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "179.63.6.249": {
   "ip": "179.63.6.249",
@@ -38620,6 +41884,24 @@
   "confirmed": true,
   "checked_at": 1796658234
  },
+ "18.231.126.121": {
+  "ip": "18.231.126.121",
+  "risk": 95,
+  "level": "high",
+  "type": "datacenter",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy",
+   "ip-api:hosting",
+   "asn:hosting"
+  ],
+  "isp": "Amazon Technologies Inc.",
+  "asn": "AS16509 Amazon.com, Inc.",
+  "country": "BR",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "18.61.230.250": {
   "ip": "18.61.230.250",
   "risk": 85,
@@ -38727,6 +42009,21 @@
   "country": "TH",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "180.180.156.117": {
+  "ip": "180.180.156.117",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "TOT Public Company Limited",
+  "asn": "AS23969 TOT Public Company Limited",
+  "country": "TH",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "180.180.156.53": {
   "ip": "180.180.156.53",
@@ -39313,6 +42610,21 @@
   "confirmed": true,
   "checked_at": 1796659268
  },
+ "180.191.142.206": {
+  "ip": "180.191.142.206",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Globe Telecom",
+  "asn": "AS4775 Globe Telecoms",
+  "country": "PH",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "180.191.142.94": {
   "ip": "180.191.142.94",
   "risk": 4,
@@ -39451,6 +42763,22 @@
   "confirmed": true,
   "checked_at": 1796659268
  },
+ "180.191.20.5": {
+  "ip": "180.191.20.5",
+  "risk": 85,
+  "level": "high",
+  "type": "mobile",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Globe Telecom",
+  "asn": "AS132199 Globe Telecom Inc.",
+  "mobile": true,
+  "country": "PH",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "180.191.21.49": {
   "ip": "180.191.21.49",
   "risk": 85,
@@ -39495,6 +42823,22 @@
   "country": "PH",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "180.191.23.21": {
+  "ip": "180.191.23.21",
+  "risk": 85,
+  "level": "high",
+  "type": "mobile",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Globe Telecom",
+  "asn": "AS132199 Globe Telecom Inc.",
+  "mobile": true,
+  "country": "PH",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "180.191.230.115": {
   "ip": "180.191.230.115",
@@ -39910,6 +43254,37 @@
   "confirmed": true,
   "checked_at": 1796658234
  },
+ "180.232.171.210": {
+  "ip": "180.232.171.210",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Eastern Telecommunications Philippines, Inc.",
+  "asn": "AS9658 Eastern Telecoms Phils., Inc.",
+  "country": "PH",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
+ "180.253.136.127": {
+  "ip": "180.253.136.127",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "PT. TELKOM INDONESIA",
+  "asn": "AS7713 PT Telekomunikasi Indonesia",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "180.74.105.95": {
   "ip": "180.74.105.95",
   "risk": 85,
@@ -40211,6 +43586,22 @@
   "confirmed": true,
   "checked_at": 1796659268
  },
+ "181.129.183.19": {
+  "ip": "181.129.183.19",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "EPM Telecomunicaciones S.A. E.S.P.",
+  "asn": "AS13489 UNE EPM TELECOMUNICACIONES S.A.",
+  "country": "CO",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "181.129.252.124": {
   "ip": "181.129.252.124",
   "risk": 85,
@@ -40287,6 +43678,21 @@
   "confirmed": true,
   "checked_at": 1796658234
  },
+ "181.174.228.175": {
+  "ip": "181.174.228.175",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Sinergy Soluciones Integrales",
+  "asn": "AS265688 SINERGY SOLUCIONES INTEGRALES",
+  "country": "CO",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "181.174.231.139": {
   "ip": "181.174.231.139",
   "risk": 85,
@@ -40301,6 +43707,21 @@
   "country": "CO",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "181.174.231.152": {
+  "ip": "181.174.231.152",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Sinergy Soluciones Integrales",
+  "asn": "AS265688 SINERGY SOLUCIONES INTEGRALES",
+  "country": "CO",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "181.174.231.26": {
   "ip": "181.174.231.26",
@@ -40543,6 +43964,21 @@
   "country": "AR",
   "confirmed": true,
   "checked_at": 1796659268
+ },
+ "181.209.110.27": {
+  "ip": "181.209.110.27",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "ARSAT - Empresa Argentina de Soluciones Satelitales S.A",
+  "asn": "AS52361 ARSAT - Empresa Argentina de Soluciones Satelitales S.A.",
+  "country": "AR",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "181.209.118.252": {
   "ip": "181.209.118.252",
@@ -40789,6 +44225,21 @@
   "country": "CO",
   "confirmed": true,
   "checked_at": 1796660683
+ },
+ "181.232.190.121": {
+  "ip": "181.232.190.121",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Airtime Technology SRL",
+  "asn": "AS271935 AIRTIME TECHNOLOGY SRL",
+  "country": "DO",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "181.232.191.248": {
   "ip": "181.232.191.248",
@@ -41106,6 +44557,21 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "181.78.25.252": {
+  "ip": "181.78.25.252",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Ufinet Panama S.A.",
+  "asn": "AS52468 UFINET PANAMA S.A.",
+  "country": "CO",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "181.78.27.34": {
   "ip": "181.78.27.34",
   "risk": 85,
@@ -41165,6 +44631,21 @@
   "country": "CO",
   "confirmed": true,
   "checked_at": 1796653675
+ },
+ "181.78.79.11": {
+  "ip": "181.78.79.11",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Ufinet Panama S.A.",
+  "asn": "AS52468 UFINET PANAMA S.A.",
+  "country": "CO",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "181.78.79.139": {
   "ip": "181.78.79.139",
@@ -41315,6 +44796,22 @@
   "country": "CO",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "181.79.86.103": {
+  "ip": "181.79.86.103",
+  "risk": 80,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip2location:proxy",
+   "scamalytics:1"
+  ],
+  "isp": "Ufinet Panama S.A.",
+  "asn": "AS52468 UFINET PANAMA S.A.",
+  "country": "CO",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "181.79.89.140": {
   "ip": "181.79.89.140",
@@ -41615,6 +45112,21 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796658234
+ },
+ "182.48.82.33": {
+  "ip": "182.48.82.33",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Corporate Office",
+  "asn": "AS58715 EARTH TELECOMMUNICATION (Pvt) LTD.",
+  "country": "BD",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "182.50.65.145": {
   "ip": "182.50.65.145",
@@ -42465,6 +45977,21 @@
   "confirmed": true,
   "checked_at": 1796658234
  },
+ "185.112.35.184": {
+  "ip": "185.112.35.184",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "ASIATECH-DC",
+  "asn": "AS43754 Asiatech Data Transmission company",
+  "country": "IR",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "185.118.153.110": {
   "ip": "185.118.153.110",
   "risk": 85,
@@ -42587,6 +46114,21 @@
   "confirmed": true,
   "checked_at": 1796658234
  },
+ "185.146.138.151": {
+  "ip": "185.146.138.151",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Abdul Rahman Mustafa trading as Alfateh Company for Communications",
+  "asn": "AS213812 Abdul Rahman Mustafa trading as Alfateh Company for Communications",
+  "country": "SY",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "185.146.138.159": {
   "ip": "185.146.138.159",
   "risk": 85,
@@ -42646,6 +46188,22 @@
   "country": "UA",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "185.151.86.86": {
+  "ip": "185.151.86.86",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "Omega Telecom",
+  "asn": "AS199995 Omega Telecom LLC",
+  "country": "UA",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "185.153.231.35": {
   "ip": "185.153.231.35",
@@ -42757,6 +46315,21 @@
   "country": "IS",
   "confirmed": true,
   "checked_at": 1796653675
+ },
+ "185.166.24.191": {
+  "ip": "185.166.24.191",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Online Company Ltd",
+  "asn": "AS207097 Online Company for Technological Information, Supply of Electronic Equipment and Internet Services Through Wifi Ltd.",
+  "country": "IQ",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "185.166.24.221": {
   "ip": "185.166.24.221",
@@ -43033,6 +46606,24 @@
   "country": "IT",
   "confirmed": true,
   "checked_at": 1796653675
+ },
+ "185.213.91.24": {
+  "ip": "185.213.91.24",
+  "risk": 95,
+  "level": "high",
+  "type": "datacenter",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy",
+   "ip-api:hosting",
+   "asn:hosting"
+  ],
+  "isp": "MAN",
+  "asn": "AS32338 Hostiserver Ltd",
+  "country": "US",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "185.214.39.2": {
   "ip": "185.214.39.2",
@@ -43405,6 +46996,21 @@
   "confirmed": true,
   "checked_at": 1796658234
  },
+ "185.32.4.210": {
+  "ip": "185.32.4.210",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "AS Consulting Sp. z o. o.",
+  "asn": "AS60645 AS Consulting Sp. z o. o.",
+  "country": "PL",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "185.36.142.237": {
   "ip": "185.36.142.237",
   "risk": 60,
@@ -43605,6 +47211,21 @@
   "confirmed": true,
   "checked_at": 1796659268
  },
+ "186.148.47.254": {
+  "ip": "186.148.47.254",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "TELEFÓNICA CHILE S.A.",
+  "asn": "AS7004 TELEFÓNICA CHILE S.A.",
+  "country": "CL",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "186.167.83.178": {
   "ip": "186.167.83.178",
   "risk": 85,
@@ -43740,6 +47361,22 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "186.219.210.255": {
+  "ip": "186.219.210.255",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "Minas Telecomunicacoes E Informatica Ltda ME",
+  "asn": "AS262996 MEGAMINAS TELECOMUNICACOES LTDA",
+  "country": "BR",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "186.226.167.191": {
   "ip": "186.226.167.191",
   "risk": 85,
@@ -43785,6 +47422,21 @@
   "country": "BR",
   "confirmed": true,
   "checked_at": 1796658234
+ },
+ "186.250.160.177": {
+  "ip": "186.250.160.177",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "g j pereira",
+  "asn": "AS262818 g j pereira",
+  "country": "BR",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "186.250.160.37": {
   "ip": "186.250.160.37",
@@ -44056,6 +47708,21 @@
   "country": "EC",
   "confirmed": true,
   "checked_at": 1796658234
+ },
+ "186.65.104.52": {
+  "ip": "186.65.104.52",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Bahiadados Telecom Ltda.",
+  "asn": "AS266142 Bahiadados Telecom Ltda.",
+  "country": "BR",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "186.67.94.10": {
   "ip": "186.67.94.10",
@@ -44568,6 +48235,21 @@
   "country": "BR",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "187.49.178.237": {
+  "ip": "187.49.178.237",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PBR SERVICOS DE TELECOMUNICACOES LTDA",
+  "asn": "AS264562 PBR SERVICOS DE TELECOMUNICACOES LTDA",
+  "country": "BR",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "187.49.83.162": {
   "ip": "187.49.83.162",
@@ -45117,6 +48799,38 @@
   "confirmed": true,
   "checked_at": 1796659268
  },
+ "188.233.187.89": {
+  "ip": "188.233.187.89",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "CJSC \"ER-Telecom Holding\" Volgograd branch",
+  "asn": "AS39435 JSC \"ER-Telecom Holding\"",
+  "country": "RU",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
+ "188.235.21.247": {
+  "ip": "188.235.21.247",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "CJSC \"ER-Telecom Holding\" Voronezh branch",
+  "asn": "AS50542 JSC \"ER-Telecom Holding\"",
+  "country": "RU",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "188.246.186.54": {
   "ip": "188.246.186.54",
   "risk": 85,
@@ -45161,6 +48875,21 @@
   "country": "ES",
   "confirmed": true,
   "checked_at": 1796653675
+ },
+ "189.124.85.217": {
+  "ip": "189.124.85.217",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Vero S.A",
+  "asn": "AS28287 VERO S.A",
+  "country": "BR",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "189.124.85.233": {
   "ip": "189.124.85.233",
@@ -45435,6 +49164,21 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "190.109.1.58": {
+  "ip": "190.109.1.58",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Lazus Medellin",
+  "asn": "AS262191 LIBERTY NETWORKS DE COLOMBIA S.A.S",
+  "country": "CO",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "190.109.126.24": {
   "ip": "190.109.126.24",
   "risk": 85,
@@ -45569,6 +49313,21 @@
   "country": "VE",
   "confirmed": true,
   "checked_at": 1796653675
+ },
+ "190.114.242.155": {
+  "ip": "190.114.242.155",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Gold Data USA Inc",
+  "asn": "AS394684 GOLD DATA USA INC",
+  "country": "VE",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "190.116.183.178": {
   "ip": "190.116.183.178",
@@ -45887,6 +49646,21 @@
   "confirmed": true,
   "checked_at": 1796658234
  },
+ "190.2.213.170": {
+  "ip": "190.2.213.170",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "TV AZTECA SUCURSAL COLOMBIA",
+  "asn": "AS262186 TV AZTECA SUCURSAL COLOMBIA",
+  "country": "CO",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "190.211.250.139": {
   "ip": "190.211.250.139",
   "risk": 85,
@@ -46021,6 +49795,21 @@
   "country": "CL",
   "confirmed": true,
   "checked_at": 1796658234
+ },
+ "190.60.39.196": {
+  "ip": "190.60.39.196",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Ufinet Panama S.A.",
+  "asn": "AS52468 UFINET PANAMA S.A.",
+  "country": "CO",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "190.60.39.230": {
   "ip": "190.60.39.230",
@@ -46369,6 +50158,21 @@
   "confirmed": true,
   "checked_at": 1796658234
  },
+ "190.9.109.79": {
+  "ip": "190.9.109.79",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Megabit Telecomunicaciones SA De CV",
+  "asn": "AS270200 MEGABIT TELECOMUNICACIONES SA DE CV",
+  "country": "MX",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "190.9.109.92": {
   "ip": "190.9.109.92",
   "risk": 85,
@@ -46429,6 +50233,21 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "190.93.179.1": {
+  "ip": "190.93.179.1",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Multi Link S.A.",
+  "asn": "AS262183 MULTI LINK S.A.",
+  "country": "PY",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "190.93.179.125": {
   "ip": "190.93.179.125",
   "risk": 85,
@@ -46488,6 +50307,21 @@
   "country": "CL",
   "confirmed": true,
   "checked_at": 1796660683
+ },
+ "190.94.212.244": {
+  "ip": "190.94.212.244",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "IFX Networks Venezuela C.A.",
+  "asn": "AS8053 IFX Networks Venezuela C.A.",
+  "country": "VE",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "190.94.212.249": {
   "ip": "190.94.212.249",
@@ -46579,6 +50413,21 @@
   "country": "VE",
   "confirmed": true,
   "checked_at": 1796659268
+ },
+ "190.94.218.60": {
+  "ip": "190.94.218.60",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "IFX Networks Venezuela C.A.",
+  "asn": "AS8053 IFX Networks Venezuela C.A.",
+  "country": "VE",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "190.94.218.61": {
   "ip": "190.94.218.61",
@@ -46760,6 +50609,21 @@
   "country": "VE",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "190.97.243.2": {
+  "ip": "190.97.243.2",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Viginet C.A",
+  "asn": "AS263703 VIGINET C.A",
+  "country": "VE",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "190.97.249.30": {
   "ip": "190.97.249.30",
@@ -47050,6 +50914,21 @@
   "country": "FR",
   "confirmed": true,
   "checked_at": 1796659268
+ },
+ "191.44.91.53": {
+  "ip": "191.44.91.53",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "High Speed For Internet Services L.L.C",
+  "asn": "AS216472 High Speed For Internet Services L.L.C",
+  "country": "FR",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "191.5.38.6": {
   "ip": "191.5.38.6",
@@ -52251,6 +56130,24 @@
   "confirmed": true,
   "checked_at": 1796659268
  },
+ "195.201.246.53": {
+  "ip": "195.201.246.53",
+  "risk": 95,
+  "level": "high",
+  "type": "datacenter",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy",
+   "ip-api:hosting",
+   "asn:hosting"
+  ],
+  "isp": "Hetzner Online GmbH",
+  "asn": "AS24940 Hetzner Online GmbH",
+  "country": "DE",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "195.226.213.251": {
   "ip": "195.226.213.251",
   "risk": 85,
@@ -52463,6 +56360,21 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "195.90.215.186": {
+  "ip": "195.90.215.186",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "EVANZO e-commerce GmbH",
+  "asn": "AS42730 EVANZO e-commerce GmbH",
+  "country": "DE",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "195.91.129.101": {
   "ip": "195.91.129.101",
   "risk": 85,
@@ -52539,6 +56451,21 @@
   "country": "DK",
   "confirmed": true,
   "checked_at": 1796653675
+ },
+ "196.204.26.243": {
+  "ip": "196.204.26.243",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Vodafone Data - Egypt",
+  "asn": "AS24835 Vodafone Data",
+  "country": "EG",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "196.204.80.107": {
   "ip": "196.204.80.107",
@@ -52705,6 +56632,36 @@
   "confirmed": true,
   "checked_at": 1796660683
  },
+ "196.251.222.222": {
+  "ip": "196.251.222.222",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Info-Gro (PTY) Ltd",
+  "asn": "AS37403 Info-Gro (PTY) Ltd",
+  "country": "ZA",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
+ "196.251.222.234": {
+  "ip": "196.251.222.234",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Info-Gro (PTY) Ltd",
+  "asn": "AS37403 Info-Gro (PTY) Ltd",
+  "country": "ZA",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "196.251.223.45": {
   "ip": "196.251.223.45",
   "risk": 85,
@@ -52749,6 +56706,21 @@
   "country": "MA",
   "confirmed": true,
   "checked_at": 1796658234
+ },
+ "196.75.156.162": {
+  "ip": "196.75.156.162",
+  "risk": 1,
+  "level": "low",
+  "type": "residential_or_business",
+  "pure": true,
+  "reasons": [
+   "scamalytics:1"
+  ],
+  "isp": "ADSL Maroc telecom",
+  "asn": "AS36903 Office National des Postes et Telecommunications ONPT (Maroc Telecom) / IAM",
+  "country": "MA",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "197.164.101.10": {
   "ip": "197.164.101.10",
@@ -54132,6 +58104,36 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "200.10.31.158": {
+  "ip": "200.10.31.158",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Super Redes S.A.S",
+  "asn": "AS270075 SUPER REDES S.A.S",
+  "country": "CO",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
+ "200.106.165.77": {
+  "ip": "200.106.165.77",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Cybernetworks S.A De C.V",
+  "asn": "AS28458 IENTC S DE RL DE CV",
+  "country": "MX",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "200.106.165.81": {
   "ip": "200.106.165.81",
   "risk": 85,
@@ -55411,6 +59413,21 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "201.4.69.38": {
+  "ip": "201.4.69.38",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "High Speed For Internet Services L.L.C",
+  "asn": "AS216472 High Speed For Internet Services L.L.C",
+  "country": "TR",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "201.4.69.40": {
   "ip": "201.4.69.40",
   "risk": 85,
@@ -55666,6 +59683,21 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "201.71.2.58": {
+  "ip": "201.71.2.58",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "INVERSIONES FAROCA, C.A.",
+  "asn": "AS269920 INVERSIONES FAROCA, C.A.",
+  "country": "VE",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "201.71.24.65": {
   "ip": "201.71.24.65",
   "risk": 85,
@@ -55816,6 +59848,21 @@
   "confirmed": true,
   "checked_at": 1796658234
  },
+ "202.138.242.31": {
+  "ip": "202.138.242.31",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Melvar Lintasnusa",
+  "asn": "AS9657 Melsa-i-net AS",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "202.142.153.220": {
   "ip": "202.142.153.220",
   "risk": 85,
@@ -55905,6 +59952,21 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796653675
+ },
+ "202.152.142.99": {
+  "ip": "202.152.142.99",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Jembatan Citra Nusantara",
+  "asn": "AS23951 PT JEMBATAN CITRA NUSANTARA",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "202.152.198.31": {
   "ip": "202.152.198.31",
@@ -56330,6 +60392,22 @@
   "confirmed": true,
   "checked_at": 1796659268
  },
+ "202.40.190.74": {
+  "ip": "202.40.190.74",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "Ranks ITT",
+  "asn": "AS23991 Ranks ITT Ltd.",
+  "country": "BD",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "202.47.162.58": {
   "ip": "202.47.162.58",
   "risk": 85,
@@ -56574,6 +60652,22 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796653675
+ },
+ "202.58.66.90": {
+  "ip": "202.58.66.90",
+  "risk": 85,
+  "level": "high",
+  "type": "datacenter",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy",
+   "ip-api:hosting"
+  ],
+  "isp": "PT Mamura Inter Media",
+  "asn": "AS141673 PT Mamura Inter Media",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "202.58.75.98": {
   "ip": "202.58.75.98",
@@ -57517,6 +61611,22 @@
   "confirmed": true,
   "checked_at": 1796658234
  },
+ "203.189.152.79": {
+  "ip": "203.189.152.79",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "ONLINE",
+  "asn": "AS23673 Cogetel Online, Cambodia, ISP",
+  "country": "KH",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "203.189.155.68": {
   "ip": "203.189.155.68",
   "risk": 85,
@@ -57651,6 +61761,21 @@
   "country": "PH",
   "confirmed": true,
   "checked_at": 1796660683
+ },
+ "203.201.190.36": {
+  "ip": "203.201.190.36",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT WIRA HASTA JITU",
+  "asn": "AS154833 PT WIRA HASTA JITU",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "203.201.190.43": {
   "ip": "203.201.190.43",
@@ -58032,6 +62157,21 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "204.199.139.75": {
+  "ip": "204.199.139.75",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Ingbell Chile SPA",
+  "asn": "AS273237 INGBELL CHILE SPA",
+  "country": "CL",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "204.199.201.133": {
   "ip": "204.199.201.133",
   "risk": 85,
@@ -58213,6 +62353,21 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "206.135.20.106": {
+  "ip": "206.135.20.106",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "GTT Americas",
+  "asn": "AS28458 IENTC S DE RL DE CV",
+  "country": "MX",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "206.135.38.38": {
   "ip": "206.135.38.38",
   "risk": 85,
@@ -58349,6 +62504,21 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "206.135.62.8": {
+  "ip": "206.135.62.8",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "GTT Americas",
+  "asn": "AS28458 IENTC S DE RL DE CV",
+  "country": "MX",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "206.135.63.146": {
   "ip": "206.135.63.146",
   "risk": 85,
@@ -58408,6 +62578,21 @@
   "country": "MX",
   "confirmed": true,
   "checked_at": 1796659268
+ },
+ "206.135.78.58": {
+  "ip": "206.135.78.58",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "GTT Americas",
+  "asn": "AS28458 IENTC S DE RL DE CV",
+  "country": "MX",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "206.135.80.194": {
   "ip": "206.135.80.194",
@@ -58702,6 +62887,22 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "208.92.216.54": {
+  "ip": "208.92.216.54",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "Route 256",
+  "asn": "AS53292 ManagedWay",
+  "country": "US",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "209.14.108.102": {
   "ip": "209.14.108.102",
   "risk": 85,
@@ -58746,6 +62947,21 @@
   "country": "PE",
   "confirmed": true,
   "checked_at": 1796653675
+ },
+ "209.14.109.211": {
+  "ip": "209.14.109.211",
+  "risk": 0,
+  "level": "low",
+  "type": "residential_or_business",
+  "pure": true,
+  "reasons": [
+   "scamalytics:0"
+  ],
+  "isp": "Corporacion Tarazona Catv S.A.C",
+  "asn": "AS272106 CORPORACION TARAZONA CATV S.A.C.",
+  "country": "PE",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "209.14.109.214": {
   "ip": "209.14.109.214",
@@ -59006,6 +63222,22 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "210.245.52.136": {
+  "ip": "210.245.52.136",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "FPT Telecom Company",
+  "asn": "AS18403 FPT Telecom Company",
+  "country": "VN",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "210.4.73.190": {
   "ip": "210.4.73.190",
   "risk": 85,
@@ -59157,6 +63389,21 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "210.87.124.215": {
+  "ip": "210.87.124.215",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "CV Brawijaya Giga Network",
+  "asn": "AS152059 CV Brawijaya Giga Network",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "210.87.124.28": {
   "ip": "210.87.124.28",
   "risk": 85,
@@ -59293,6 +63540,21 @@
   "confirmed": true,
   "checked_at": 1796659268
  },
+ "212.115.17.195": {
+  "ip": "212.115.17.195",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Borusan Telekom",
+  "asn": "AS15924 Vodafone Net Iletisim Hizmetler AS",
+  "country": "TR",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "212.115.17.196": {
   "ip": "212.115.17.196",
   "risk": 85,
@@ -59339,6 +63601,21 @@
   "country": "KZ",
   "confirmed": true,
   "checked_at": 1796660683
+ },
+ "212.174.242.114": {
+  "ip": "212.174.242.114",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "TurkTelecom",
+  "asn": "AS9121 Turk Telekomunikasyon Anonim Sirketi",
+  "country": "TR",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "212.175.50.76": {
   "ip": "212.175.50.76",
@@ -59415,6 +63692,21 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "212.252.73.18": {
+  "ip": "212.252.73.18",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Superonline Iletisim Hizmetleri A.S.",
+  "asn": "AS34984 Superonline Iletisim Hizmetleri A.S.",
+  "country": "TR",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "212.252.73.30": {
   "ip": "212.252.73.30",
   "risk": 85,
@@ -59460,6 +63752,21 @@
   "country": "RU",
   "confirmed": true,
   "checked_at": 1796653675
+ },
+ "212.44.134.166": {
+  "ip": "212.44.134.166",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PJSC \"Vimpelcom\"",
+  "asn": "AS3216 PJSC \"Vimpelcom\"",
+  "country": "RU",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "213.109.163.119": {
   "ip": "213.109.163.119",
@@ -60150,6 +64457,21 @@
   "confirmed": true,
   "checked_at": 1796658234
  },
+ "217.75.208.178": {
+  "ip": "217.75.208.178",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Grape SC V",
+  "asn": "AS210712 ISP Alliance a.s.",
+  "country": "CZ",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "217.76.243.2": {
   "ip": "217.76.243.2",
   "risk": 85,
@@ -60347,6 +64669,21 @@
   "confirmed": true,
   "checked_at": 1796660683
  },
+ "220.134.5.4": {
+  "ip": "220.134.5.4",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Chunghwa Telecom Co., Ltd.",
+  "asn": "AS3462 Data Communication Business Group",
+  "country": "TW",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "220.158.232.118": {
   "ip": "220.158.232.118",
   "risk": 85,
@@ -60457,6 +64794,21 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "221.225.48.68": {
+  "ip": "221.225.48.68",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "CHINANET jiangsu province network",
+  "asn": "AS140292 CHINATELECOM Jiangsu province Suzhou 5G network",
+  "country": "CN",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "222.127.167.169": {
   "ip": "222.127.167.169",
   "risk": 85,
@@ -60536,6 +64888,22 @@
   "confirmed": true,
   "checked_at": 1796660683
  },
+ "222.167.236.73": {
+  "ip": "222.167.236.73",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "High Speed For Internet Services L.L.C",
+  "asn": "AS216472 High Speed For Internet Services L.L.C",
+  "country": "TR",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "222.252.97.26": {
   "ip": "222.252.97.26",
   "risk": 85,
@@ -60550,6 +64918,21 @@
   "country": "VN",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "222.71.55.147": {
+  "ip": "222.71.55.147",
+  "risk": 0,
+  "level": "low",
+  "type": "residential_or_business",
+  "pure": true,
+  "reasons": [
+   "scamalytics:0"
+  ],
+  "isp": "China Telecom (Group)",
+  "asn": "AS4812 China Telecom (Group)",
+  "country": "CN",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "223.205.59.191": {
   "ip": "223.205.59.191",
@@ -61344,6 +65727,23 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "27.112.78.34": {
+  "ip": "27.112.78.34",
+  "risk": 85,
+  "level": "high",
+  "type": "datacenter",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy",
+   "ip-api:hosting",
+   "asn:hosting"
+  ],
+  "isp": "PT Cloud Hosting Indonesia",
+  "asn": "AS136052 PT Cloud Hosting Indonesia",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "27.123.254.114": {
   "ip": "27.123.254.114",
   "risk": 80,
@@ -61421,6 +65821,24 @@
   "confirmed": true,
   "checked_at": 1796659268
  },
+ "3.134.245.77": {
+  "ip": "3.134.245.77",
+  "risk": 95,
+  "level": "high",
+  "type": "datacenter",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy",
+   "ip-api:hosting",
+   "asn:hosting"
+  ],
+  "isp": "Amazon.com, Inc.",
+  "asn": "AS16509 Amazon.com, Inc.",
+  "country": "US",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "3.21.156.147": {
   "ip": "3.21.156.147",
   "risk": 85,
@@ -61471,6 +65889,22 @@
   "country": "US",
   "confirmed": true,
   "checked_at": 1796653675
+ },
+ "3.26.98.202": {
+  "ip": "3.26.98.202",
+  "risk": 60,
+  "level": "medium",
+  "type": "datacenter",
+  "pure": false,
+  "reasons": [
+   "ip-api:hosting",
+   "asn:hosting"
+  ],
+  "isp": "Amazon Technologies Inc.",
+  "asn": "AS16509 Amazon.com, Inc.",
+  "country": "AU",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "3.96.141.200": {
   "ip": "3.96.141.200",
@@ -62027,6 +66461,24 @@
   "confirmed": true,
   "checked_at": 1796659268
  },
+ "34.229.190.39": {
+  "ip": "34.229.190.39",
+  "risk": 95,
+  "level": "high",
+  "type": "datacenter",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy",
+   "ip-api:hosting",
+   "asn:hosting"
+  ],
+  "isp": "Amazon.com, Inc.",
+  "asn": "AS14618 Amazon.com, Inc.",
+  "country": "US",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "34.43.46.91": {
   "ip": "34.43.46.91",
   "risk": 85,
@@ -62382,6 +66834,21 @@
   "confirmed": true,
   "checked_at": 1796660683
  },
+ "36.50.56.237": {
+  "ip": "36.50.56.237",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Andromega Data Nusantara",
+  "asn": "AS152029 PT Andromega Data Nusantara",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "36.50.92.145": {
   "ip": "36.50.92.145",
   "risk": 85,
@@ -62561,6 +67028,21 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796653675
+ },
+ "36.67.165.162": {
+  "ip": "36.67.165.162",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT. Telekomunikasi Indonesia",
+  "asn": "AS7713 PT Telekomunikasi Indonesia",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "36.67.165.163": {
   "ip": "36.67.165.163",
@@ -62832,6 +67314,21 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "36.95.169.154": {
+  "ip": "36.95.169.154",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT. Telekomunikasi Indonesia",
+  "asn": "AS7713 PT Telekomunikasi Indonesia",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "36.95.223.193": {
   "ip": "36.95.223.193",
   "risk": 85,
@@ -62877,6 +67374,22 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796660683
+ },
+ "37.110.1.165": {
+  "ip": "37.110.1.165",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "NCNET",
+  "asn": "AS42610 OJSC National Cable Networks",
+  "country": "RU",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "37.110.147.13": {
   "ip": "37.110.147.13",
@@ -63283,6 +67796,21 @@
   "confirmed": true,
   "checked_at": 1796658234
  },
+ "38.103.250.204": {
+  "ip": "38.103.250.204",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Erajaya Telco Indonesia / Eratel /Eratelindo",
+  "asn": "AS152436 PT Erajaya Telco Indonesia",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "38.103.250.83": {
   "ip": "38.103.250.83",
   "risk": 85,
@@ -63493,6 +68021,21 @@
   "confirmed": true,
   "checked_at": 1796660683
  },
+ "38.156.23.27": {
+  "ip": "38.156.23.27",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Visnetwork SRL",
+  "asn": "AS64134 VISNETWORK SRL",
+  "country": "DO",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "38.156.23.30": {
   "ip": "38.156.23.30",
   "risk": 85,
@@ -63657,6 +68200,21 @@
   "country": "DO",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "38.156.238.77": {
+  "ip": "38.156.238.77",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "BITNET DOMINICANA, S.R.L",
+  "asn": "AS272882 BITNET DOMINICANA, S.R.L.",
+  "country": "DO",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "38.156.238.96": {
   "ip": "38.156.238.96",
@@ -64219,6 +68777,21 @@
   "confirmed": true,
   "checked_at": 1796659268
  },
+ "38.188.201.10": {
+  "ip": "38.188.201.10",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "SPEEDNET, C.A",
+  "asn": "AS273007 SPEEDNET, C.A",
+  "country": "VE",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "38.188.247.12": {
   "ip": "38.188.247.12",
   "risk": 85,
@@ -64445,6 +69018,21 @@
   "country": "CO",
   "confirmed": true,
   "checked_at": 1796658234
+ },
+ "38.19.42.177": {
+  "ip": "38.19.42.177",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Super Redes S.A.S",
+  "asn": "AS270075 SUPER REDES S.A.S",
+  "country": "CO",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "38.19.42.183": {
   "ip": "38.19.42.183",
@@ -64776,6 +69364,21 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "38.191.203.229": {
+  "ip": "38.191.203.229",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Hola Telecomunicacines Colombia S.A.S",
+  "asn": "AS273134 HOLA TELECOMUNICACINES COLOMBIA S.A.S",
+  "country": "CO",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "38.191.204.103": {
   "ip": "38.191.204.103",
   "risk": 85,
@@ -64851,6 +69454,21 @@
   "confirmed": true,
   "checked_at": 1796660683
  },
+ "38.191.208.41": {
+  "ip": "38.191.208.41",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Netslink SAS",
+  "asn": "AS273131 NETSLINK SAS",
+  "country": "CO",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "38.191.210.109": {
   "ip": "38.191.210.109",
   "risk": 0,
@@ -64880,6 +69498,36 @@
   "country": "CO",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "38.191.211.238": {
+  "ip": "38.191.211.238",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Servicios De Telecomunicaciones E Informatica S.A.S.",
+  "asn": "AS273850 SERVICIOS DE TELECOMUNICACIONES E INFORMATICA S.A.S.",
+  "country": "CO",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
+ "38.191.211.250": {
+  "ip": "38.191.211.250",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Servicios De Telecomunicaciones E Informatica S.A.S.",
+  "asn": "AS273850 SERVICIOS DE TELECOMUNICACIONES E INFORMATICA S.A.S.",
+  "country": "CO",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "38.191.211.252": {
   "ip": "38.191.211.252",
@@ -65167,6 +69815,21 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "38.210.179.156": {
+  "ip": "38.210.179.156",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Jair Lozano / Intercom Internet",
+  "asn": "AS272405 Jair Lozano",
+  "country": "MX",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "38.210.179.168": {
   "ip": "38.210.179.168",
   "risk": 85,
@@ -65317,6 +69980,36 @@
   "country": "MX",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "38.210.179.8": {
+  "ip": "38.210.179.8",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Jair Lozano / Intercom Internet",
+  "asn": "AS272405 Jair Lozano",
+  "country": "MX",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
+ "38.211.24.114": {
+  "ip": "38.211.24.114",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Cogent Communications",
+  "asn": "AS152032 PT Putra Garsel Interkoneksi",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "38.211.24.130": {
   "ip": "38.211.24.130",
@@ -65906,6 +70599,22 @@
   "country": "AR",
   "confirmed": true,
   "checked_at": 1796653675
+ },
+ "38.226.48.43": {
+  "ip": "38.226.48.43",
+  "risk": 80,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip2location:proxy",
+   "scamalytics:0"
+  ],
+  "isp": "Gotv S De RL De CV",
+  "asn": "AS274404 GOTV",
+  "country": "MX",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "38.226.49.195": {
   "ip": "38.226.49.195",
@@ -67657,6 +72366,21 @@
   "confirmed": true,
   "checked_at": 1796659268
  },
+ "38.76.251.115": {
+  "ip": "38.76.251.115",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Cogent Communications",
+  "asn": "AS274105 LINKZONE, S.R.L.",
+  "country": "DO",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "38.76.251.238": {
   "ip": "38.76.251.238",
   "risk": 85,
@@ -68512,6 +73236,24 @@
   "confirmed": true,
   "checked_at": 1796660683
  },
+ "40.192.70.191": {
+  "ip": "40.192.70.191",
+  "risk": 95,
+  "level": "high",
+  "type": "datacenter",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy",
+   "ip-api:hosting",
+   "asn:hosting"
+  ],
+  "isp": "Amazon.com, Inc.",
+  "asn": "AS16509 Amazon.com, Inc.",
+  "country": "IN",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "40.67.240.160": {
   "ip": "40.67.240.160",
   "risk": 60,
@@ -68937,6 +73679,21 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "41.254.48.188": {
+  "ip": "41.254.48.188",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "LTT Network Backbone and POPs",
+  "asn": "AS21003 General Post and Telecommunication Company (GPTC)",
+  "country": "LY",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "41.33.203.117": {
   "ip": "41.33.203.117",
   "risk": 85,
@@ -69028,6 +73785,21 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "41.65.71.133": {
+  "ip": "41.65.71.133",
+  "risk": 0,
+  "level": "low",
+  "type": "residential_or_business",
+  "pure": true,
+  "reasons": [
+   "scamalytics:0"
+  ],
+  "isp": "Etisalat Misr",
+  "asn": "AS36992 ETISALAT MISR",
+  "country": "EG",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "41.65.71.140": {
   "ip": "41.65.71.140",
   "risk": 85,
@@ -69102,6 +73874,21 @@
   "country": "CD",
   "confirmed": true,
   "checked_at": 1796653675
+ },
+ "41.79.9.229": {
+  "ip": "41.79.9.229",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Frontier Optical Networks Ltd",
+  "asn": "AS37305 Frontier Optical Networks Ltd",
+  "country": "KE",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "41.90.103.85": {
   "ip": "41.90.103.85",
@@ -69212,6 +73999,23 @@
   "country": "KR",
   "confirmed": true,
   "checked_at": 1796653675
+ },
+ "43.129.31.69": {
+  "ip": "43.129.31.69",
+  "risk": 85,
+  "level": "high",
+  "type": "datacenter",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy",
+   "ip-api:hosting",
+   "asn:hosting"
+  ],
+  "isp": "Aceville Pte.ltd",
+  "asn": "AS132203 Tencent Building, Kejizhongyi Avenue",
+  "country": "HK",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "43.130.38.45": {
   "ip": "43.130.38.45",
@@ -69934,6 +74738,21 @@
   "confirmed": true,
   "checked_at": 1796660683
  },
+ "45.123.142.17": {
+  "ip": "45.123.142.17",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Anten Sarana Teknologi",
+  "asn": "AS152026 PT Anten Sarana Teknologi",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "45.123.143.10": {
   "ip": "45.123.143.10",
   "risk": 85,
@@ -69963,6 +74782,21 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "45.126.250.34": {
+  "ip": "45.126.250.34",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT WIFIKCB LINTAS DATA",
+  "asn": "AS154191 PT WIFIKCB LINTAS DATA",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "45.127.205.10": {
   "ip": "45.127.205.10",
@@ -70458,6 +75292,21 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "45.162.132.129": {
+  "ip": "45.162.132.129",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Lara Ingenieria EN Tecnologia Y Telecomunicaciones Limitada",
+  "asn": "AS271843 LARA INGENIERIA EN TECNOLOGIA Y TELECOMUNICACIONES LIMITADA (SOLUCIONES INTERLAN)",
+  "country": "CL",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "45.162.132.7": {
   "ip": "45.162.132.7",
   "risk": 85,
@@ -70472,6 +75321,21 @@
   "country": "CL",
   "confirmed": true,
   "checked_at": 1796660683
+ },
+ "45.163.196.50": {
+  "ip": "45.163.196.50",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Odete A dos Santos ME",
+  "asn": "AS268565 Odete A dos Santos ME",
+  "country": "BR",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "45.163.199.227": {
   "ip": "45.163.199.227",
@@ -71497,6 +76361,21 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "45.178.68.250": {
+  "ip": "45.178.68.250",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "ISP GROUP SRL",
+  "asn": "AS264758 ISP GROUP SRL",
+  "country": "AR",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "45.178.73.106": {
   "ip": "45.178.73.106",
   "risk": 85,
@@ -71796,6 +76675,37 @@
   "country": "EC",
   "confirmed": true,
   "checked_at": 1796653675
+ },
+ "45.185.206.115": {
+  "ip": "45.185.206.115",
+  "risk": 80,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip2location:proxy",
+   "scamalytics:0"
+  ],
+  "isp": "Escom Comunicaciones SRL",
+  "asn": "AS270070 ESCOM COMUNICACIONES SRL",
+  "country": "AR",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
+ "45.185.206.47": {
+  "ip": "45.185.206.47",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Escom Comunicaciones SRL",
+  "asn": "AS270070 ESCOM COMUNICACIONES SRL",
+  "country": "AR",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "45.186.151.186": {
   "ip": "45.186.151.186",
@@ -72310,6 +77220,21 @@
   "confirmed": true,
   "checked_at": 1796659268
  },
+ "45.198.10.82": {
+  "ip": "45.198.10.82",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT Jaringan Lintas Artha",
+  "asn": "AS142386 PT JARINGAN LINTAS ARTHA",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "45.198.11.115": {
   "ip": "45.198.11.115",
   "risk": 95,
@@ -72385,6 +77310,21 @@
   "country": "ID",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "45.198.20.166": {
+  "ip": "45.198.20.166",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT IKHLAS CIPTA TEKNOLOGI",
+  "asn": "AS140457 PT Ikhlas Cipta Teknologi",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "45.198.20.192": {
   "ip": "45.198.20.192",
@@ -72507,6 +77447,21 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "45.198.33.37": {
+  "ip": "45.198.33.37",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "PT.Global Media Data Prima",
+  "asn": "AS138089 PT.Global Media Data Prima",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "45.198.33.65": {
   "ip": "45.198.33.65",
   "risk": 85,
@@ -72566,6 +77521,21 @@
   "country": "EC",
   "confirmed": true,
   "checked_at": 1796658234
+ },
+ "45.224.22.63": {
+  "ip": "45.224.22.63",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Ufinet Panama S.A.",
+  "asn": "AS52468 UFINET PANAMA S.A.",
+  "country": "EC",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "45.224.96.173": {
   "ip": "45.224.96.173",
@@ -72732,6 +77702,21 @@
   "country": "CL",
   "confirmed": true,
   "checked_at": 1796658234
+ },
+ "45.225.207.163": {
+  "ip": "45.225.207.163",
+  "risk": 0,
+  "level": "low",
+  "type": "residential_or_business",
+  "pure": true,
+  "reasons": [
+   "scamalytics:0"
+  ],
+  "isp": "Netdelsur Telecomunicaciones SPA",
+  "asn": "AS265858 NETDELSUR TELECOMUNICACIONES SPA",
+  "country": "CL",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "45.225.207.164": {
   "ip": "45.225.207.164",
@@ -72988,6 +77973,21 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "45.230.170.13": {
+  "ip": "45.230.170.13",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Soluciones DCN Network C.A",
+  "asn": "AS266742 SOLUCIONES DCN NETWORK C.A",
+  "country": "VE",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "45.230.170.30": {
   "ip": "45.230.170.30",
   "risk": 85,
@@ -73002,6 +78002,36 @@
   "country": "VE",
   "confirmed": true,
   "checked_at": 1796653675
+ },
+ "45.231.220.79": {
+  "ip": "45.231.220.79",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Distrokom S De RL De CV",
+  "asn": "AS28424 DISTROKOM S DE RL DE CV",
+  "country": "MX",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
+ "45.231.221.193": {
+  "ip": "45.231.221.193",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Distrokom S De RL De CV",
+  "asn": "AS28424 DISTROKOM S DE RL DE CV",
+  "country": "MX",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "45.231.223.252": {
   "ip": "45.231.223.252",
@@ -73048,6 +78078,21 @@
   "confirmed": true,
   "checked_at": 1796660683
  },
+ "45.233.90.10": {
+  "ip": "45.233.90.10",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "D.R SERVICOS DE COMUNICACAO LTDA - ME",
+  "asn": "AS267317 D.R SERVICOS DE COMUNICACAO LTDA - ME",
+  "country": "BR",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "45.234.218.5": {
   "ip": "45.234.218.5",
   "risk": 85,
@@ -73092,6 +78137,21 @@
   "country": "PE",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "45.236.66.163": {
+  "ip": "45.236.66.163",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Tcpnet Informatica E Comunicacao Eireli - ME",
+  "asn": "AS268224 TCPNET INFORMATICA E COMUNICACAO EIRELI - ME",
+  "country": "BR",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "45.238.112.228": {
   "ip": "45.238.112.228",
@@ -73537,6 +78597,38 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "45.71.114.185": {
+  "ip": "45.71.114.185",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Ufinet Panama S.A.",
+  "asn": "AS52468 UFINET PANAMA S.A.",
+  "country": "EC",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
+ "45.77.27.98": {
+  "ip": "45.77.27.98",
+  "risk": 95,
+  "level": "high",
+  "type": "datacenter",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy",
+   "ip-api:hosting"
+  ],
+  "isp": "The Constant Company",
+  "asn": "AS20473 The Constant Company, LLC",
+  "country": "JP",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "45.87.140.155": {
   "ip": "45.87.140.155",
   "risk": 85,
@@ -73970,6 +79062,23 @@
   "country": "SE",
   "confirmed": true,
   "checked_at": 1796658234
+ },
+ "46.99.181.38": {
+  "ip": "46.99.181.38",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip2location:proxy",
+   "scamalytics:0"
+  ],
+  "isp": "IPKO Telecommunications LLC",
+  "asn": "AS21246 IPKO Telecommunications LLC",
+  "country": "XK",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "47.100.130.127": {
   "ip": "47.100.130.127",
@@ -74634,6 +79743,24 @@
   "confirmed": true,
   "checked_at": 1796658234
  },
+ "47.129.130.0": {
+  "ip": "47.129.130.0",
+  "risk": 95,
+  "level": "high",
+  "type": "datacenter",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy",
+   "ip-api:hosting",
+   "asn:hosting"
+  ],
+  "isp": "Amazon Technologies Inc",
+  "asn": "AS16509 Amazon.com, Inc.",
+  "country": "SG",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "47.176.240.250": {
   "ip": "47.176.240.250",
   "risk": 85,
@@ -74869,6 +79996,23 @@
   "country": "DE",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "47.245.30.253": {
+  "ip": "47.245.30.253",
+  "risk": 85,
+  "level": "high",
+  "type": "datacenter",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy",
+   "ip-api:hosting",
+   "asn:hosting"
+  ],
+  "isp": "Alibaba Cloud LLC",
+  "asn": "AS45102 Alibaba (US) Technology Co., Ltd.",
+  "country": "JP",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "47.245.99.1": {
   "ip": "47.245.99.1",
@@ -75711,6 +80855,22 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "49.0.26.97": {
+  "ip": "49.0.26.97",
+  "risk": 85,
+  "level": "high",
+  "type": "datacenter",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy",
+   "ip-api:hosting"
+  ],
+  "isp": "SIMS Jabar Banten Medianet",
+  "asn": "AS149359 PT Persada Data Multimedia",
+  "country": "ID",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "49.12.188.170": {
   "ip": "49.12.188.170",
   "risk": 85,
@@ -75760,6 +80920,21 @@
   "confirmed": true,
   "checked_at": 1796660683
  },
+ "49.145.53.217": {
+  "ip": "49.145.53.217",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Philippine Long Distance Telephone Co.",
+  "asn": "AS9299 Philippine Long Distance Telephone Company",
+  "country": "PH",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "49.151.179.5": {
   "ip": "49.151.179.5",
   "risk": 85,
@@ -75805,6 +80980,21 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "49.151.189.78": {
+  "ip": "49.151.189.78",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Philippine Long Distance Telephone Co.",
+  "asn": "AS9299 Philippine Long Distance Telephone Company",
+  "country": "PH",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "49.151.193.233": {
   "ip": "49.151.193.233",
   "risk": 85,
@@ -75834,6 +81024,36 @@
   "country": "KH",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "49.156.44.166": {
+  "ip": "49.156.44.166",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "WiCAM Corporation Ltd",
+  "asn": "AS24492 WiCAM Corporation Ltd.",
+  "country": "KH",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
+ "49.157.158.178": {
+  "ip": "49.157.158.178",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Eastern Telecommunications Philippines",
+  "asn": "AS9658 Eastern Telecoms Phils., Inc.",
+  "country": "PH",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "49.200.116.80": {
   "ip": "49.200.116.80",
@@ -76690,6 +81910,40 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "51.159.66.158": {
+  "ip": "51.159.66.158",
+  "risk": 85,
+  "level": "high",
+  "type": "datacenter",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy",
+   "ip-api:hosting"
+  ],
+  "isp": "SCALEWAY",
+  "asn": "AS12876 Scaleway SAS",
+  "country": "FR",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
+ "51.16.4.39": {
+  "ip": "51.16.4.39",
+  "risk": 95,
+  "level": "high",
+  "type": "datacenter",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy",
+   "ip-api:hosting",
+   "asn:hosting"
+  ],
+  "isp": "Amazon.com, Inc.",
+  "asn": "AS16509 Amazon.com, Inc.",
+  "country": "IL",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "51.161.131.235": {
   "ip": "51.161.131.235",
   "risk": 85,
@@ -76842,6 +82096,24 @@
   "country": "FR",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "51.85.44.149": {
+  "ip": "51.85.44.149",
+  "risk": 95,
+  "level": "high",
+  "type": "datacenter",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy",
+   "ip-api:hosting",
+   "asn:hosting"
+  ],
+  "isp": "Amazon.com, Inc.",
+  "asn": "AS16509 Amazon.com, Inc.",
+  "country": "IL",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "51.85.44.162": {
   "ip": "51.85.44.162",
@@ -77225,6 +82497,21 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "58.84.16.214": {
+  "ip": "58.84.16.214",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Extreme Broadband",
+  "asn": "AS38182 Extreme Broadband - Total Broadband Experience",
+  "country": "MY",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "59.103.44.149": {
   "ip": "59.103.44.149",
   "risk": 85,
@@ -77436,6 +82723,23 @@
   "country": "NL",
   "confirmed": true,
   "checked_at": 1796658234
+ },
+ "62.113.114.246": {
+  "ip": "62.113.114.246",
+  "risk": 85,
+  "level": "high",
+  "type": "datacenter",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy",
+   "ip-api:hosting",
+   "asn:hosting"
+  ],
+  "isp": "Hosting technology LTD",
+  "asn": "AS48282 Hosting technology LTD",
+  "country": "RU",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "62.122.207.173": {
   "ip": "62.122.207.173",
@@ -77832,6 +83136,24 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "65.108.159.129": {
+  "ip": "65.108.159.129",
+  "risk": 95,
+  "level": "high",
+  "type": "datacenter",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy",
+   "ip-api:hosting",
+   "asn:hosting"
+  ],
+  "isp": "Hetzner Online GmbH",
+  "asn": "AS24940 Hetzner Online GmbH",
+  "country": "FI",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "65.155.249.100": {
   "ip": "65.155.249.100",
   "risk": 4,
@@ -77924,6 +83246,36 @@
   "country": "US",
   "confirmed": true,
   "checked_at": 1796659268
+ },
+ "66.163.119.33": {
+  "ip": "66.163.119.33",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "GTHost",
+  "asn": "AS63023 GTHost",
+  "country": "IT",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
+ "66.163.119.84": {
+  "ip": "66.163.119.84",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "GTHost",
+  "asn": "AS63023 GTHost",
+  "country": "IT",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "66.186.199.33": {
   "ip": "66.186.199.33",
@@ -78125,6 +83477,22 @@
   "country": "US",
   "confirmed": true,
   "checked_at": 1796653675
+ },
+ "67.204.153.223": {
+  "ip": "67.204.153.223",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "TDS TELECOM",
+  "asn": "AS4181 TDS TELECOM",
+  "country": "US",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "67.206.213.202": {
   "ip": "67.206.213.202",
@@ -78607,6 +83975,21 @@
   "country": "CA",
   "confirmed": true,
   "checked_at": 1796659268
+ },
+ "70.61.188.34": {
+  "ip": "70.61.188.34",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Spectrum",
+  "asn": "AS10796 Charter Communications Inc",
+  "country": "US",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "70.91.247.164": {
   "ip": "70.91.247.164",
@@ -79267,6 +84650,22 @@
   "confirmed": true,
   "checked_at": 1796660683
  },
+ "77.51.182.67": {
+  "ip": "77.51.182.67",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "CTC-JNPR",
+  "asn": "AS25515 PJSC Rostelecom",
+  "country": "RU",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "77.52.187.196": {
   "ip": "77.52.187.196",
   "risk": 85,
@@ -79451,6 +84850,22 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "78.156.229.34": {
+  "ip": "78.156.229.34",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "OJSC \"Dagsvyazinform\"",
+  "asn": "AS43574 PJSC Rostelecom",
+  "country": "RU",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "78.187.157.235": {
   "ip": "78.187.157.235",
   "risk": 85,
@@ -79526,6 +84941,21 @@
   "country": "RU",
   "confirmed": true,
   "checked_at": 1796653675
+ },
+ "78.39.253.48": {
+  "ip": "78.39.253.48",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Iran Telecommunication Company PJS",
+  "asn": "AS58224 Iran Telecommunication Company PJS",
+  "country": "IR",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "78.39.253.49": {
   "ip": "78.39.253.49",
@@ -79819,6 +85249,21 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "79.98.32.112": {
+  "ip": "79.98.32.112",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "High Speed For Internet Services L.L.C",
+  "asn": "AS216472 High Speed For Internet Services L.L.C",
+  "country": "TR",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "79.98.32.125": {
   "ip": "79.98.32.125",
   "risk": 95,
@@ -79850,6 +85295,21 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "79.98.32.43": {
+  "ip": "79.98.32.43",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "High Speed For Internet Services L.L.C",
+  "asn": "AS216472 High Speed For Internet Services L.L.C",
+  "country": "TR",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "79.98.32.62": {
   "ip": "79.98.32.62",
   "risk": 85,
@@ -79864,6 +85324,21 @@
   "country": "TR",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "79.98.32.68": {
+  "ip": "79.98.32.68",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "High Speed For Internet Services L.L.C",
+  "asn": "AS216472 High Speed For Internet Services L.L.C",
+  "country": "TR",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "79.98.32.72": {
   "ip": "79.98.32.72",
@@ -80126,6 +85601,23 @@
   "country": "CN",
   "confirmed": true,
   "checked_at": 1796653675
+ },
+ "8.137.98.117": {
+  "ip": "8.137.98.117",
+  "risk": 85,
+  "level": "high",
+  "type": "datacenter",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy",
+   "ip-api:hosting",
+   "asn:hosting"
+  ],
+  "isp": "Hangzhou Alibaba Advertising Co., Ltd.",
+  "asn": "AS37963 Hangzhou Alibaba Advertising Co.,Ltd.",
+  "country": "CN",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "8.138.125.130": {
   "ip": "8.138.125.130",
@@ -81176,6 +86668,21 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "8.243.126.136": {
+  "ip": "8.243.126.136",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Corporacion Tarazona Catv Sociedad Anonima Cerrada - .A.C.",
+  "asn": "AS272106 CORPORACION TARAZONA CATV S.A.C.",
+  "country": "PE",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "8.243.163.58": {
   "ip": "8.243.163.58",
   "risk": 85,
@@ -81220,6 +86727,22 @@
   "country": "US",
   "confirmed": true,
   "checked_at": 1796658234
+ },
+ "8.40.19.147": {
+  "ip": "8.40.19.147",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "Level 3 Communications, Inc.",
+  "asn": "AS3356 Level 3 Parent, LLC",
+  "country": "US",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "80.124.109.22": {
   "ip": "80.124.109.22",
@@ -81345,6 +86868,22 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "80.249.81.179": {
+  "ip": "80.249.81.179",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "Business network jv",
+  "asn": "AS12406 Business Network Ltd",
+  "country": "BY",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "80.252.137.246": {
   "ip": "80.252.137.246",
   "risk": 85,
@@ -81453,6 +86992,22 @@
   "country": "RU",
   "confirmed": true,
   "checked_at": 1796659268
+ },
+ "80.82.40.129": {
+  "ip": "80.82.40.129",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "CenterTelecom Voronezh ISP",
+  "asn": "AS21017 PJSC Rostelecom",
+  "country": "RU",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "80.82.55.71": {
   "ip": "80.82.55.71",
@@ -81578,6 +87133,38 @@
   "confirmed": true,
   "checked_at": 1796658234
  },
+ "81.211.12.53": {
+  "ip": "81.211.12.53",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "EDN Sovintel",
+  "asn": "AS3216 PJSC \"Vimpelcom\"",
+  "country": "RU",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
+ "81.211.26.237": {
+  "ip": "81.211.26.237",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "PJSC \"Vimpelcom\"",
+  "asn": "AS3216 PJSC \"Vimpelcom\"",
+  "country": "RU",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "81.23.182.162": {
   "ip": "81.23.182.162",
   "risk": 85,
@@ -81622,6 +87209,37 @@
   "country": "RU",
   "confirmed": true,
   "checked_at": 1796658234
+ },
+ "81.31.234.70": {
+  "ip": "81.31.234.70",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Y.U.T Corporate Company Limited",
+  "asn": "AS149766 Y.U.T Corporate Company Limited",
+  "country": "TH",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
+ "81.34.115.5": {
+  "ip": "81.34.115.5",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "Telefonica de Espana SAU",
+  "asn": "AS3352 TELEFONICA DE ESPANA S.A.U.",
+  "country": "ES",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "81.8.59.178": {
   "ip": "81.8.59.178",
@@ -81809,6 +87427,22 @@
   "confirmed": true,
   "checked_at": 1796659268
  },
+ "82.165.182.74": {
+  "ip": "82.165.182.74",
+  "risk": 85,
+  "level": "high",
+  "type": "datacenter",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy",
+   "ip-api:hosting"
+  ],
+  "isp": "IONOS SE",
+  "asn": "AS8560 IONOS SE",
+  "country": "DE",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "82.180.146.251": {
   "ip": "82.180.146.251",
   "risk": 85,
@@ -81995,6 +87629,22 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "82.41.42.243": {
+  "ip": "82.41.42.243",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "PT Perwira Media Solusi",
+  "asn": "AS211407 AS Perwira Media",
+  "country": "SG",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "82.64.255.151": {
   "ip": "82.64.255.151",
   "risk": 85,
@@ -82145,6 +87795,23 @@
   "country": "UZ",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "83.237.11.138": {
+  "ip": "83.237.11.138",
+  "risk": 95,
+  "level": "high",
+  "type": "mobile",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "MTS PJSC",
+  "asn": "AS8359 MTS PJSC",
+  "mobile": true,
+  "country": "RU",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "83.237.213.34": {
   "ip": "83.237.213.34",
@@ -82711,6 +88378,21 @@
   "confirmed": true,
   "checked_at": 1796655408
  },
+ "84.44.39.159": {
+  "ip": "84.44.39.159",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Vodafone Net Iletisim Hizmetler",
+  "asn": "AS15924 Vodafone Net Iletisim Hizmetler AS",
+  "country": "TR",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "84.55.46.85": {
   "ip": "84.55.46.85",
   "risk": 85,
@@ -82726,6 +88408,23 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "84.8.248.36": {
+  "ip": "84.8.248.36",
+  "risk": 85,
+  "level": "high",
+  "type": "datacenter",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy",
+   "ip-api:hosting",
+   "asn:hosting"
+  ],
+  "isp": "Oracle Corporation",
+  "asn": "AS31898 Oracle Corporation",
+  "country": "IT",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "85.117.248.36": {
   "ip": "85.117.248.36",
   "risk": 85,
@@ -82740,6 +88439,21 @@
   "country": "ES",
   "confirmed": true,
   "checked_at": 1796653675
+ },
+ "85.117.56.115": {
+  "ip": "85.117.56.115",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Caucasus Online Ltd.",
+  "asn": "AS20771 Caucasus Online Ltd.",
+  "country": "GE",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "85.117.56.147": {
   "ip": "85.117.56.147",
@@ -83338,6 +89052,21 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "87.121.148.126": {
+  "ip": "87.121.148.126",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Open Fiber S.P.A.",
+  "asn": "AS210218 Open Fiber S.P.A.",
+  "country": "IT",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "87.192.231.122": {
   "ip": "87.192.231.122",
   "risk": 85,
@@ -83474,6 +89203,37 @@
   "country": "TR",
   "confirmed": true,
   "checked_at": 1796658234
+ },
+ "87.76.138.49": {
+  "ip": "87.76.138.49",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "High Speed For Internet Services L.L.C",
+  "asn": "AS216472 High Speed For Internet Services L.L.C",
+  "country": "TR",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
+ "87.76.211.236": {
+  "ip": "87.76.211.236",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "Wedeploy SAS",
+  "asn": "AS210699 WEDEPLOY SAS",
+  "country": "FR",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "87.98.174.157": {
   "ip": "87.98.174.157",
@@ -83617,6 +89377,22 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "88.84.204.217": {
+  "ip": "88.84.204.217",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "Flex Ltd.",
+  "asn": "AS21453 Flex Ltd.",
+  "country": "RU",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "88.87.6.135": {
   "ip": "88.87.6.135",
   "risk": 85,
@@ -83677,6 +89453,24 @@
   "country": "NL",
   "confirmed": true,
   "checked_at": 1796653675
+ },
+ "89.106.84.72": {
+  "ip": "89.106.84.72",
+  "risk": 95,
+  "level": "high",
+  "type": "datacenter",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy",
+   "ip-api:hosting",
+   "asn:hosting"
+  ],
+  "isp": "Budankailu Namrata Patra trading as AspireHosting",
+  "asn": "AS215030 Budankailu Namrata Patra trading as AspireHosting",
+  "country": "US",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "89.111.153.21": {
   "ip": "89.111.153.21",
@@ -84388,6 +90182,21 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "89.251.21.22": {
+  "ip": "89.251.21.22",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "High Speed For Internet Services L.L.C",
+  "asn": "AS216472 High Speed For Internet Services L.L.C",
+  "country": "TR",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "89.40.77.249": {
   "ip": "89.40.77.249",
   "risk": 85,
@@ -84478,6 +90287,21 @@
   "country": "SY",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "89.43.133.116": {
+  "ip": "89.43.133.116",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "High Speed For Internet Services L.L.C",
+  "asn": "AS216472 High Speed For Internet Services L.L.C",
+  "country": "SY",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "89.43.133.122": {
   "ip": "89.43.133.122",
@@ -84765,6 +90589,21 @@
   "country": "ES",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "90.161.220.67": {
+  "ip": "90.161.220.67",
+  "risk": 85,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ip-api:proxy"
+  ],
+  "isp": "UNI2-ABI",
+  "asn": "AS12479 Orange Espagne SA",
+  "country": "ES",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "90.188.20.181": {
   "ip": "90.188.20.181",
@@ -85379,6 +91218,22 @@
   "confirmed": true,
   "checked_at": 1796653675
  },
+ "92.43.166.54": {
+  "ip": "92.43.166.54",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "Infotelecom SP Ltd",
+  "asn": "AS62340 Infotelecom SP Ltd.",
+  "country": "RU",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "92.5.95.105": {
   "ip": "92.5.95.105",
   "risk": 85,
@@ -85797,6 +91652,22 @@
   "confirmed": true,
   "checked_at": 1796659268
  },
+ "94.41.126.107": {
+  "ip": "94.41.126.107",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "JSC \"Ufanet\"",
+  "asn": "AS24955 JSC \"Ufanet\"",
+  "country": "RU",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "94.43.164.242": {
   "ip": "94.43.164.242",
   "risk": 85,
@@ -86152,6 +92023,22 @@
   "confirmed": true,
   "checked_at": 1796658234
  },
+ "95.80.120.246": {
+  "ip": "95.80.120.246",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip-api:proxy"
+  ],
+  "isp": "Prostor Telecom Service Provider",
+  "asn": "AS12418 Quantum CJSC",
+  "country": "RU",
+  "confirmed": true,
+  "checked_at": 1796661604
+ },
  "95.83.154.186": {
   "ip": "95.83.154.186",
   "risk": 85,
@@ -86183,6 +92070,22 @@
   "country": "NL",
   "confirmed": true,
   "checked_at": 1796655408
+ },
+ "96.126.179.168": {
+  "ip": "96.126.179.168",
+  "risk": 60,
+  "level": "medium",
+  "type": "datacenter",
+  "pure": false,
+  "reasons": [
+   "ip-api:hosting",
+   "asn:hosting"
+  ],
+  "isp": "Ace Data Centers II",
+  "asn": "AS149440 Evoxt Sdn. Bhd.",
+  "country": "HK",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "96.3.60.222": {
   "ip": "96.3.60.222",
@@ -86320,6 +92223,23 @@
   "country": "US",
   "confirmed": true,
   "checked_at": 1796660683
+ },
+ "98.161.237.168": {
+  "ip": "98.161.237.168",
+  "risk": 95,
+  "level": "high",
+  "type": "proxy",
+  "pure": false,
+  "reasons": [
+   "ipsum:blacklist",
+   "ip2location:proxy",
+   "scamalytics:14"
+  ],
+  "isp": "Cox Communications Inc.",
+  "asn": "AS22773 Cox Communications, LLC",
+  "country": "US",
+  "confirmed": true,
+  "checked_at": 1796661604
  },
  "98.170.57.231": {
   "ip": "98.170.57.231",
