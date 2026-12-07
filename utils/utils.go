@@ -333,6 +333,33 @@ func GetActiveConns() int32 {
 // 防止goroutine 异步处理问题
 var addSocksMu sync.Mutex
 
+// SocksSnapshot 线程安全地返回当前采集列表副本
+func SocksSnapshot() []string {
+	addSocksMu.Lock()
+	defer addSocksMu.Unlock()
+	out := make([]string, len(SocksList))
+	copy(out, SocksList)
+	return out
+}
+
+// SampleProxies 跨段均匀取样，避免集中在同一来源/同一网段
+func SampleProxies(list []string, n int) []string {
+	if n <= 0 || len(list) == 0 {
+		return nil
+	}
+	if len(list) <= n {
+		out := make([]string, len(list))
+		copy(out, list)
+		return out
+	}
+	step := float64(len(list)) / float64(n)
+	out := make([]string, 0, n)
+	for i := 0; i < n; i++ {
+		out = append(out, list[int(float64(i)*step)])
+	}
+	return out
+}
+
 func addSocks(socks5 string) {
 	addSocksMu.Lock()
 	SocksList = append(SocksList, socks5)
@@ -1048,13 +1075,13 @@ func GetSocksInternal(config Config, includeLocalFile bool) {
 		defer sourceWg.Done()
 		ScrapeAllExternal()
 	}()
-	// FOFA 网页端匿名查询（无需 API Key，复用配置中的语法）
-	sourceWg.Add(1)
-	go func() {
-		defer sourceWg.Done()
-		GetProxiesFromFofaWeb(config.FOFA, nil)
-	}()
 	sourceWg.Wait()
+
+	// FOFA 网页端匿名查询（无需 API Key，复用配置中的语法）。
+	// 放在采集之后：用刚抓到的大量新代理逐条轮换出口——
+	// FOFA 的匿名额度和反爬都是按出口 IP 计算的，单一 IP 只够查两条。
+	fofaReq := newScrapeRequesterFrom(SampleProxies(SocksSnapshot(), 400))
+	GetProxiesFromFofaWeb(config.FOFA, fofaReq)
 	//去重（同一 IP:PORT 不同协议视为不同代理）
 	RemoveDuplicates(&SocksList)
 }

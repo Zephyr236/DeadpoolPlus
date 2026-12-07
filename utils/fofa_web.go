@@ -162,6 +162,8 @@ func GetProxiesFromFofaWeb(config FOFAConfig, req *scrapeRequester) (int, bool) 
 
 	state := &fofaRunState{req: req, gate: gate, retries: retries,
 		blockWait: blockWait, deadline: deadline}
+	// 有代理池时优先逐条轮换出口（匿名额度按 IP 计，单一出口只够查两条）
+	state.useProxy = len(req.proxies) > 0
 
 	count := 0
 	blocked := 0
@@ -255,16 +257,34 @@ func (st *fofaRunState) fetchPage(q string, page, size int) ([]fofaAsset, int, s
 			fofaSearchURL, url.QueryEscape(b64), size, page)
 		st.gate.wait()
 
-		body, used, err := st.req.FetchUsed(u, "GET", "", 12, st.useProxy)
+		var body, used string
+		var err error
+		if st.useProxy {
+			// 代理模式：只走代理，不回退直连（直连已被 FOFA 封禁）
+			used = st.req.nextProxy()
+			if used == "" {
+				return nil, 0, "无可用代理", false
+			}
+			body, err = st.req.viaProxy(u, "GET", "", 12, used)
+		} else {
+			body, err = fetchContent(u, "GET", 12, nil, nil, "")
+		}
 		if err != nil {
-			return nil, 0, err.Error(), false
+			if used != "" {
+				st.req.markBad(used)
+			}
+			continue
 		}
 		var resp fofaResp
 		if json.Unmarshal([]byte(body), &resp) != nil {
 			return nil, 0, "响应解析失败", false
 		}
 		if resp.Code == -3000 {
-			if used == "" {
+			if used != "" {
+				// 该出口被 FOFA 判为爬虫：换下一个代理
+				st.req.markBad(used)
+			} else {
+				// 直连被封：之后一律走代理并退避
 				st.useProxy = true
 				st.proxyMiss++
 				if st.proxyMiss >= 8 {
@@ -272,8 +292,6 @@ func (st *fofaRunState) fetchPage(q string, page, size int) ([]fofaAsset, int, s
 					return nil, resp.Code, resp.Message, false
 				}
 				time.Sleep(time.Duration(st.blockWait) * time.Second)
-			} else {
-				st.req.markBad(used)
 			}
 			continue
 		}

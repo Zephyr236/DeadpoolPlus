@@ -79,6 +79,24 @@ func newScrapeRequester(limit int) *scrapeRequester {
 	return &scrapeRequester{proxies: list, dead: map[string]int{}}
 }
 
+// newScrapeRequesterFrom 用给定代理列表构建抓取池（去重、截断）
+func newScrapeRequesterFrom(list []string) *scrapeRequester {
+	seen := map[string]struct{}{}
+	out := make([]string, 0, len(list))
+	for _, p := range list {
+		if p == "" {
+			continue
+		}
+		if _, ok := seen[p]; ok {
+			continue
+		}
+		seen[p] = struct{}{}
+		out = append(out, p)
+	}
+	fmt.Printf("  [scrape] FOFA 出口池：%d 个代理\n", len(out))
+	return &scrapeRequester{proxies: out, dead: map[string]int{}}
+}
+
 func (r *scrapeRequester) nextProxy() string {
 	r.mu.Lock()
 	defer r.mu.Unlock()
