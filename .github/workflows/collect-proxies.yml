@@ -105,16 +105,29 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          if [ -s lastData.txt ]; then
-            git add lastData.txt proxies geo_cache.json purity_cache.json
-            git commit -m "chore: update proxy list [skip ci] ($(date +%Y-%m-%d))" || echo "no changes"
-            # 运行期间若有人推了新代码，先 rebase 再重试，避免 push 被拒
-            for i in 1 2 3; do
-              if git pull --rebase --autostash origin main && git push origin HEAD:main; then
-                echo "pushed on attempt $i"; break
-              fi
-              echo "push 第 $i 次失败，重试..."; sleep 5
-            done
-          else
-            echo "lastData.txt empty or missing, skip commit"
+          if [ ! -s lastData.txt ]; then
+            echo "lastData.txt empty or missing, skip commit"; exit 0
           fi
+          # 数据文件每轮整份重写，与远端做 rebase 必然冲突。
+          # 因此先保存本轮结果，再以远端为基线重建工作区后覆盖提交。
+          TMP=$(mktemp -d)
+          cp -a lastData.txt proxies "$TMP"/ 2>/dev/null || true
+          [ -f geo_cache.json ] && cp -a geo_cache.json "$TMP"/ || true
+          [ -f purity_cache.json ] && cp -a purity_cache.json "$TMP"/ || true
+
+          for i in 1 2 3; do
+            git fetch origin main
+            git checkout -f -B main origin/main
+            cp -a "$TMP"/. .
+            git add lastData.txt proxies 2>/dev/null || true
+            [ -f geo_cache.json ] && git add geo_cache.json || true
+            [ -f purity_cache.json ] && git add purity_cache.json || true
+            if git diff --cached --quiet; then
+              echo "no changes to commit"; break
+            fi
+            git commit -m "chore: update proxy list [skip ci] ($(date +%Y-%m-%d))"
+            if git push origin main; then
+              echo "pushed on attempt $i"; break
+            fi
+            echo "push 第 $i 次失败，基于最新远端重试..."; sleep 5
+          done
