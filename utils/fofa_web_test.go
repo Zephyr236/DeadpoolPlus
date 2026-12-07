@@ -50,3 +50,27 @@ func TestFofaRespParsing(t *testing.T) {
 		t.Errorf("应识别 -3000，实际 %d", b.Code)
 	}
 }
+
+func TestSanitizeFofaQuery(t *testing.T) {
+	cases := []struct {
+		in      string
+		want    string
+		changed bool
+	}{
+		{`protocol=="socks5" && country="JP" && banner="Method:No Authentication"`,
+			`protocol=="socks5" && country="JP"`, true},
+		{`protocol=="socks5" && banner="x" && country="JP"`,
+			`protocol=="socks5" && country="JP"`, true},
+		{`banner="x" && protocol=="socks5"`,
+			`protocol=="socks5"`, true},
+		{`protocol=="socks5" && country="JP"`,
+			`protocol=="socks5" && country="JP"`, false},
+		{`banner="x"`, ``, true},
+	}
+	for _, c := range cases {
+		got, changed := sanitizeFofaQuery(c.in)
+		if got != c.want || changed != c.changed {
+			t.Errorf("sanitize(%q) = (%q,%v), want (%q,%v)", c.in, got, changed, c.want, c.changed)
+		}
+	}
+}

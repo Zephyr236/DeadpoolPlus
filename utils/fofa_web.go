@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/url"
+	"regexp"
 	"strconv"
 	"strings"
 	"sync"
@@ -40,6 +41,34 @@ func (g *fofaWebGate) wait() {
 		}
 	}
 	g.last = time.Now()
+}
+
+// fofaPremiumKeywords 是匿名用户不可用的高级语法字段。
+// 已实测 banner 返回 824001（仅限注册用户）；其余按同类高级字段一并剔除。
+var fofaPremiumKeywords = []string{"banner", "cert", "icon_hash", "body", "header", "js_name"}
+
+// sanitizeFofaQuery 移除匿名用户不可用的语法子句，返回清洗后的查询与是否改动。
+// 例如：protocol=="socks5" && country="JP" && banner="Method:No Authentication"
+//
+//	→  protocol=="socks5" && country=="JP" 之外的 banner 子句被去掉
+func sanitizeFofaQuery(q string) (string, bool) {
+	orig := q
+	for _, kw := range fofaPremiumKeywords {
+		// 匹配 && kw="..." / && kw="..."（放在末尾的情况）
+		re := regexp.MustCompile(`(?i)\s*&&\s*` + regexp.QuoteMeta(kw) + `\s*==?\s*("[^"]*"|'[^']*'|[^\s&]+)`)
+		q = re.ReplaceAllString(q, "")
+		// 匹配开头的 kw="..." &&
+		re2 := regexp.MustCompile(`(?i)^\s*` + regexp.QuoteMeta(kw) + `\s*==?\s*("[^"]*"|'[^']*'|[^\s&]+)\s*&&\s*`)
+		q = re2.ReplaceAllString(q, "")
+		// 整条只有该子句
+		re3 := regexp.MustCompile(`(?i)^\s*` + regexp.QuoteMeta(kw) + `\s*==?\s*("[^"]*"|'[^']*'|[^\s&]+)\s*$`)
+		q = re3.ReplaceAllString(q, "")
+	}
+	q = strings.TrimSpace(q)
+	q = strings.TrimPrefix(q, "&&")
+	q = strings.TrimSuffix(q, "&&")
+	q = strings.TrimSpace(q)
+	return q, q != orig
 }
 
 type fofaAsset struct {
@@ -140,6 +169,15 @@ func GetProxiesFromFofaWeb(config FOFAConfig, req *scrapeRequester) (int, bool) 
 		q = strings.TrimSpace(q)
 		if q == "" {
 			continue
+		}
+		if clean, changed := sanitizeFofaQuery(q); changed {
+			if clean == "" {
+				continue
+			}
+			if !Quiet {
+				fmt.Printf("  [fofa-web] 已移除匿名不可用语法：%s\n", q)
+			}
+			q = clean
 		}
 		b64 := base64.StdEncoding.EncodeToString([]byte(q))
 		for page := 1; page <= maxPages; page++ {
