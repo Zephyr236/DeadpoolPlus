@@ -135,6 +135,30 @@ func proxyCandidates(limit int) []string {
 	return out
 }
 
+// proxyCandidatesStratified 从上一轮已验证的池中跨全量均匀取样。
+// 直接取前 N 个会集中在同一协议/同一段，不利于分摊限速。
+func proxyCandidatesStratified(limit int) []string {
+	mu.Lock()
+	snapshot := make([]string, len(EffectiveList))
+	copy(snapshot, EffectiveList)
+	mu.Unlock()
+	if len(snapshot) == 0 {
+		snapshot = readProxyFile(LastDataFile, 200000)
+	}
+	if len(snapshot) == 0 {
+		return nil
+	}
+	if limit <= 0 || limit >= len(snapshot) {
+		return snapshot
+	}
+	step := float64(len(snapshot)) / float64(limit)
+	out := make([]string, 0, limit)
+	for i := 0; i < limit; i++ {
+		out = append(out, snapshot[int(float64(i)*step)])
+	}
+	return out
+}
+
 // readProxyFile 读取本地代理文件（每行一个），最多 max 条
 func readProxyFile(path string, max int) []string {
 	f, err := os.Open(path)

@@ -3,6 +3,7 @@ package utils
 import (
 	"encoding/json"
 	"fmt"
+	"path/filepath"
 	"regexp"
 	"strings"
 	"sync"
@@ -36,6 +37,153 @@ var (
 	portOnlyRe  = regexp.MustCompile(`^\d{1,5}$`)
 	protoRe     = regexp.MustCompile(`(?i)^(http|https|socks5|socks4|socks)$`)
 )
+
+// scrapeRequester 在抓取分页站点时轮流使用池内代理，分摊请求、规避限速。
+// 代理来自上一轮的有效池（collect-only 模式下从 lastData.txt 读取）。
+type scrapeRequester struct {
+	mu      sync.Mutex
+	proxies []string
+	idx     int
+	dead    map[string]int
+}
+
+// newScrapeRequester 构建抓取用的代理池。
+// 优先使用上一轮产出的 proxies/pure（高纯净出口 IP）：
+// 这类出口更不容易被目标站限速或封禁；不足时再用普通池内代理补齐。
+func newScrapeRequester(limit int) *scrapeRequester {
+	seen := map[string]struct{}{}
+	var list []string
+	purePath := filepath.Join(ProxyDataDir, PurityFileName)
+	for _, p := range readProxyFile(purePath, limit) {
+		if _, ok := seen[p]; ok {
+			continue
+		}
+		seen[p] = struct{}{}
+		list = append(list, p)
+	}
+	fromPure := len(list)
+	if len(list) < limit {
+		// 纯净代理不足时，从上一轮全量池跨段均匀取样，避免集中在同一段
+		for _, p := range proxyCandidatesStratified(limit * 4) {
+			if _, ok := seen[p]; ok {
+				continue
+			}
+			seen[p] = struct{}{}
+			list = append(list, p)
+			if len(list) >= limit {
+				break
+			}
+		}
+	}
+	fmt.Printf("  [scrape] 抓取代理池：高纯净 %d 个，合计 %d 个\n", fromPure, len(list))
+	return &scrapeRequester{proxies: list, dead: map[string]int{}}
+}
+
+func (r *scrapeRequester) nextProxy() string {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	n := len(r.proxies)
+	if n == 0 {
+		return ""
+	}
+	for i := 0; i < n; i++ {
+		p := r.proxies[r.idx%n]
+		r.idx++
+		if r.dead[p] < 2 {
+			return p
+		}
+	}
+	return ""
+}
+
+func (r *scrapeRequester) markBad(p string) {
+	r.mu.Lock()
+	r.dead[p]++
+	r.mu.Unlock()
+}
+
+func (r *scrapeRequester) viaProxy(rawURL, method, body string, timeout int, p string) (string, error) {
+	h := map[string]string{"X-Via-Proxy": p}
+	return fetchContent(rawURL, method, timeout, nil, h, body)
+}
+
+// Fetch 抓取一页。preferProxy 为 true 时优先走代理（用于被限速的站点），
+// 代理失败再回退直连；为 false 时直连优先，失败再用代理兜底。
+func (r *scrapeRequester) Fetch(rawURL, method, body string, timeout int, preferProxy bool) (string, error) {
+	direct := func() (string, error) {
+		return fetchContent(rawURL, method, timeout, nil, nil, body)
+	}
+	tryProxies := func(tries int) (string, error) {
+		var lastErr error
+		for i := 0; i < tries; i++ {
+			p := r.nextProxy()
+			if p == "" {
+				break
+			}
+			c, err := r.viaProxy(rawURL, method, body, timeout, p)
+			if err == nil && len(strings.TrimSpace(c)) > 0 {
+				return c, nil
+			}
+			lastErr = err
+			r.markBad(p)
+		}
+		if lastErr == nil {
+			lastErr = fmt.Errorf("无可用代理")
+		}
+		return "", lastErr
+	}
+
+	if preferProxy {
+		if c, err := tryProxies(2); err == nil {
+			return c, nil
+		}
+		return direct()
+	}
+	if c, err := direct(); err == nil {
+		return c, nil
+	}
+	return tryProxies(2)
+}
+
+// verifyProxies 先探测哪些代理能访问目标站点，只保留可用的用于后续分页抓取。
+// 这样避免在 800+ 页里反复撞到死代理。
+func (r *scrapeRequester) verifyProxies(target, label string, timeout, maxProbe, workers int) {
+	r.mu.Lock()
+	cands := append([]string(nil), r.proxies...)
+	r.mu.Unlock()
+	if len(cands) == 0 {
+		fmt.Printf("  [scrape] %-16s 无可用代理，改为直连\n", label)
+		return
+	}
+	if len(cands) > maxProbe {
+		cands = cands[:maxProbe]
+	}
+	var mu sync.Mutex
+	var working []string
+	var wg sync.WaitGroup
+	sem := make(chan struct{}, workers)
+	for _, p := range cands {
+		wg.Add(1)
+		sem <- struct{}{}
+		go func(p string) {
+			defer wg.Done()
+			defer func() { <-sem }()
+			c, err := r.viaProxy(target, "GET", "", timeout, p)
+			if err == nil && len(strings.TrimSpace(c)) > 1000 {
+				mu.Lock()
+				working = append(working, p)
+				mu.Unlock()
+			}
+		}(p)
+	}
+	wg.Wait()
+	r.mu.Lock()
+	r.proxies = working
+	r.idx = 0
+	r.dead = map[string]int{}
+	r.mu.Unlock()
+	fmt.Printf("  [scrape] %-16s 可用代理 %d/%d\n", label, len(working), len(cands))
+}
 
 func cellText(s string) string {
 	s = hiddenDivRe.ReplaceAllString(s, "")
@@ -163,9 +311,9 @@ func runScrape(name string, pages, workers int, one func(page int) []proxyTriple
 
 // ---------------------------------------------------------------- stormsia
 
-func ScrapeStormsia() int {
+func ScrapeStormsia(req *scrapeRequester) int {
 	const url = "https://raw.githubusercontent.com/stormsia/proxy-list/main/data/proxies.json"
-	content, err := fetchContent(url, "GET", 30, nil, nil, "")
+	content, err := req.Fetch(url, "GET", "", 30, false)
 	if err != nil {
 		fmt.Printf(ColorYellow+"  [scrape] stormsia 失败: %v\n"+ColorReset, err)
 		return 0
@@ -204,10 +352,10 @@ func ScrapeStormsia() int {
 
 // ---------------------------------------------------------------- 911proxy
 
-func Scrape911Proxy() int {
+func Scrape911Proxy(req *scrapeRequester) int {
 	return runScrape("911proxy", 29, 4, func(page int) []proxyTriple {
 		url := fmt.Sprintf("https://www.911proxy.com/proxy-api/free-list?page_size=60&page=%d", page+1)
-		content, err := fetchContent(url, "GET", 12, nil, nil, "")
+		content, err := req.Fetch(url, "GET", "", 12, false)
 		if err != nil {
 			return nil
 		}
@@ -283,7 +431,7 @@ func devalueResolve(arr []interface{}) interface{} {
 	return resolveValue(arr[0])
 }
 
-func ScrapeIPRoyal() int {
+func ScrapeIPRoyal(req *scrapeRequester) int {
 	return runScrape("iproyal", 617, 6, func(page int) []proxyTriple {
 		body := fmt.Sprintf(`{"country":"","page":%d}`, page+1)
 		content, err := fetchContent("https://iproyal.com/_actions/getFreeProxyList",
@@ -316,10 +464,10 @@ func ScrapeIPRoyal() int {
 
 // ---------------------------------------------------------------- freeproxy.world
 
-func ScrapeFreeProxyWorld() int {
+func ScrapeFreeProxyWorld(req *scrapeRequester) int {
 	return runScrape("freeproxy.world", 862, 4, func(page int) []proxyTriple {
 		url := fmt.Sprintf("https://www.freeproxy.world/?page=%d", page+1)
-		content, err := fetchContent(url, "GET", 12, nil, nil, "")
+		content, err := req.Fetch(url, "GET", "", 12, true)
 		if err != nil {
 			return nil
 		}
@@ -329,13 +477,13 @@ func ScrapeFreeProxyWorld() int {
 
 // ---------------------------------------------------------------- proxydb.net
 
-func ScrapeProxyDB() int {
+func ScrapeProxyDB(req *scrapeRequester) int {
 	const perPage = 30
 	const total = 9159
 	pages := (total + perPage - 1) / perPage
 	return runScrape("proxydb.net", pages, 6, func(page int) []proxyTriple {
 		url := fmt.Sprintf("https://proxydb.net/?offset=%d", page*perPage)
-		content, err := fetchContent(url, "GET", 12, nil, nil, "")
+		content, err := req.Fetch(url, "GET", "", 12, false)
 		if err != nil {
 			return nil
 		}
@@ -345,7 +493,12 @@ func ScrapeProxyDB() int {
 
 // ScrapeAllExternal 并发抓取全部站点，返回合计条数
 func ScrapeAllExternal() int {
-	sites := []func() int{
+	req := newScrapeRequester(80)
+	// freeproxy.world 页数最多（862），最容易触发限速：
+	// 先从池内挑出能访问它的代理，再轮询分摊请求。
+	req.verifyProxies("https://www.freeproxy.world/?page=1", "freeproxy.world", 10, 60, 20)
+
+	sites := []func(*scrapeRequester) int{
 		ScrapeStormsia,
 		Scrape911Proxy,
 		ScrapeIPRoyal,
@@ -356,9 +509,9 @@ func ScrapeAllExternal() int {
 	var wg sync.WaitGroup
 	for _, fn := range sites {
 		wg.Add(1)
-		go func(f func() int) {
+		go func(f func(*scrapeRequester) int) {
 			defer wg.Done()
-			atomic.AddInt64(&total, int64(f()))
+			atomic.AddInt64(&total, int64(f(req)))
 		}(fn)
 	}
 	wg.Wait()
