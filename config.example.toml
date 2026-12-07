@@ -69,11 +69,12 @@ resultSize=10000 #每条查询最大返回条数（最大10000）
 # FOFA 会检测爬虫：同一出口 IP 连续请求会返回 [-3000] IP访问异常，
 # 程序会优先用上一轮的高纯净代理轮换出口，并自动限速。
 webSwitch='open'   # open:启用 close:禁用
-webMaxPages=3      # 每条语法最多翻几页（翻页越多越容易触发封禁）
+webMaxPages=1      # 每条语法最多翻几页（匿名翻页容易触发 820004）
 webSize=10         # 每页条数；匿名访问设 100 会返回 820004 数量超限
+# 查询结果总数超过匿名额度时会返回 820004，程序会自动按端口拆分查询收窄结果
 webRetries=3       # 被 [-3000] IP访问异常 拒绝后的重试次数
 webBlockWait=15    # 直连被封后的退避秒数，再换纯净代理重试
-webInterval=8      # 两次 FOFA 请求的最小间隔（秒）
+webInterval=4      # 两次 FOFA 请求的最小间隔（秒）
 
 #=========代理池爬取=========
 #从FOFA搜索公开代理池服务（body="get all proxy from proxy pool"）

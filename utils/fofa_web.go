@@ -135,18 +135,15 @@ func GetProxiesFromFofaWeb(config FOFAConfig, req *scrapeRequester) (int, bool) 
 
 	maxPages := config.WebMaxPages
 	if maxPages <= 0 {
-		maxPages = 3
+		maxPages = 1
 	}
 	interval := config.WebInterval
 	if interval <= 0 {
-		interval = 8
+		interval = 4
 	}
 	pageSize := config.WebSize
 	if pageSize <= 0 {
-		pageSize = 10 // 匿名访问的常见单页上限；设 100 会返回 820004 数量超限
-	}
-	if pageSize > 100 {
-		pageSize = 100
+		pageSize = 10 // 匿名单页上限；100 会触发 820004
 	}
 	retries := config.WebRetries
 	if retries <= 0 {
@@ -159,25 +156,20 @@ func GetProxiesFromFofaWeb(config FOFAConfig, req *scrapeRequester) (int, bool) 
 	gate := &fofaWebGate{interval: time.Duration(interval) * time.Second}
 
 	if req == nil {
-		// FOFA 对出口很敏感，用更大的纯净代理池轮换
 		req = newScrapeRequester(120)
 	}
-	// 整个 FOFA 阶段的总时限，避免重试拖垮采集
 	deadline := time.Now().Add(10 * time.Minute)
+
+	state := &fofaRunState{req: req, gate: gate, retries: retries,
+		blockWait: blockWait, deadline: deadline}
 
 	count := 0
 	blocked := 0
-	// 先用直连（CI 的新出口 IP 通常可用）；一旦被 FOFA 判为爬虫，
-	// 后续请求切到纯净代理轮换。
-	useProxy := false
-	proxyMiss := 0
-	abort := false
-
-	for qi, q := range queries {
-		if abort {
+	for qi, raw := range queries {
+		if state.abort || time.Now().After(deadline) {
 			break
 		}
-		q = strings.TrimSpace(q)
+		q := strings.TrimSpace(raw)
 		if q == "" {
 			continue
 		}
@@ -190,78 +182,33 @@ func GetProxiesFromFofaWeb(config FOFAConfig, req *scrapeRequester) (int, bool) 
 			}
 			q = clean
 		}
-		b64 := base64.StdEncoding.EncodeToString([]byte(q))
-		for page := 1; page <= maxPages; page++ {
-			u := fmt.Sprintf("%s?qbase64=%s&size=%d&page=%d",
-				fofaSearchURL, url.QueryEscape(b64), pageSize, page)
-			gate.wait()
 
-			var body, used string
-			var err error
-			var resp fofaResp
-			got := false
-			for attempt := 0; attempt <= retries; attempt++ {
-				if time.Now().After(deadline) {
-					abort = true
+		assets, code, msg, ok := state.fetchPage(q, 1, pageSize)
+		if !ok {
+			blocked++
+			continue
+		}
+		switch {
+		case code == fofaCodeTooMany:
+			// 结果总数超过匿名额度：按端口拆分收窄后再查
+			assets = state.narrowByPort(q, pageSize)
+		case code != 0:
+			fmt.Printf(ColorYellow+"  [fofa-web] 跳过语法（code=%d %s）\n"+ColorReset, code, msg)
+			continue
+		}
+		addAssets(assets, &count)
+
+		// 后续页（若允许）。匿名翻页容易触发 820004，失败即止。
+		if len(assets) >= pageSize {
+			for page := 2; page <= maxPages; page++ {
+				more, c2, _, ok2 := state.fetchPage(q, page, pageSize)
+				if !ok2 || c2 != 0 {
 					break
 				}
-				body, used, err = req.FetchUsed(u, "GET", "", 12, useProxy)
-				if err != nil {
+				addAssets(more, &count)
+				if len(more) < pageSize {
 					break
 				}
-				if json.Unmarshal([]byte(body), &resp) != nil {
-					break
-				}
-				if resp.Code == -3000 {
-					if used == "" {
-						// 直连被禁：切代理，并退避等待新的出口
-						useProxy = true
-						proxyMiss++
-						if proxyMiss >= 8 {
-							abort = true
-							break
-						}
-						time.Sleep(time.Duration(blockWait) * time.Second)
-					} else {
-						// 该代理出口被禁：标记后立即换下一个，不额外等待
-						req.markBad(used)
-					}
-					gate.wait()
-					continue
-				}
-				got = true
-				break
-			}
-			if !got {
-				if err == nil {
-					blocked++
-				}
-				// 本条被拒不再中止整体，继续下一条语法
-				break
-			}
-			if resp.Code != 0 {
-				// 82xxxx 属于账号/权限类错误（如 820004 数量超限），
-				// 不是反爬，说明访问是通的；跳过该语法，继续下一条。
-				fmt.Printf(ColorYellow+"  [fofa-web] 跳过语法（code=%d %s）\n"+ColorReset,
-					resp.Code, resp.Message)
-				break
-			}
-			assets := resp.assets()
-			if len(assets) == 0 {
-				break
-			}
-			for _, a := range assets {
-				ip, port := a.hostPort()
-				if ip == "" || port == "" {
-					continue
-				}
-				if normalized, ok := normalizeProxy("socks5://" + ip + ":" + port); ok {
-					addSocks(normalized)
-					count++
-				}
-			}
-			if len(assets) < pageSize {
-				break // 已到末页
 			}
 		}
 		if !Quiet && (qi+1)%5 == 0 {
@@ -275,4 +222,92 @@ func GetProxiesFromFofaWeb(config FOFAConfig, req *scrapeRequester) (int, bool) 
 	}
 	fmt.Println()
 	return count, blocked > 0
+}
+
+const fofaCodeTooMany = 820004
+
+// fofaNarrowPorts 用于把「结果过多」的查询按端口拆小。
+// 这些是免费 socks5 最常见的端口。
+var fofaNarrowPorts = []string{"1080", "9050", "7890", "3128", "8080", "1081", "10808", "4145"}
+
+// 每条语法最多尝试几个端口子查询，控制总请求量
+const fofaPortProbes = 4
+
+type fofaRunState struct {
+	req       *scrapeRequester
+	gate      *fofaWebGate
+	retries   int
+	blockWait int
+	deadline  time.Time
+	useProxy  bool
+	proxyMiss int
+	abort     bool
+}
+
+// fetchPage 请求一页，内部处理 -3000 换出口与重试。ok 表示拿到了有效响应（可能是 82xxxx 错误码）。
+func (st *fofaRunState) fetchPage(q string, page, size int) ([]fofaAsset, int, string, bool) {
+	b64 := base64.StdEncoding.EncodeToString([]byte(q))
+	for attempt := 0; attempt <= st.retries; attempt++ {
+		if st.abort || time.Now().After(st.deadline) {
+			return nil, 0, "deadline", false
+		}
+		u := fmt.Sprintf("%s?qbase64=%s&size=%d&page=%d",
+			fofaSearchURL, url.QueryEscape(b64), size, page)
+		st.gate.wait()
+
+		body, used, err := st.req.FetchUsed(u, "GET", "", 12, st.useProxy)
+		if err != nil {
+			return nil, 0, err.Error(), false
+		}
+		var resp fofaResp
+		if json.Unmarshal([]byte(body), &resp) != nil {
+			return nil, 0, "响应解析失败", false
+		}
+		if resp.Code == -3000 {
+			if used == "" {
+				st.useProxy = true
+				st.proxyMiss++
+				if st.proxyMiss >= 8 {
+					st.abort = true
+					return nil, resp.Code, resp.Message, false
+				}
+				time.Sleep(time.Duration(st.blockWait) * time.Second)
+			} else {
+				st.req.markBad(used)
+			}
+			continue
+		}
+		return resp.assets(), resp.Code, resp.Message, true
+	}
+	return nil, 0, "重试耗尽", false
+}
+
+// narrowByPort 将一条结果过多的查询按端口拆分，逐个子查询取结果。
+func (st *fofaRunState) narrowByPort(q string, size int) []fofaAsset {
+	var out []fofaAsset
+	for i, port := range fofaNarrowPorts {
+		if i >= fofaPortProbes || st.abort || time.Now().After(st.deadline) {
+			break
+		}
+		sub := fmt.Sprintf(`%s && port="%s"`, q, port)
+		assets, code, _, ok := st.fetchPage(sub, 1, size)
+		if !ok || code != 0 {
+			continue
+		}
+		out = append(out, assets...)
+	}
+	return out
+}
+
+func addAssets(assets []fofaAsset, count *int) {
+	for _, a := range assets {
+		ip, port := a.hostPort()
+		if ip == "" || port == "" {
+			continue
+		}
+		if normalized, ok := normalizeProxy("socks5://" + ip + ":" + port); ok {
+			addSocks(normalized)
+			*count++
+		}
+	}
 }
