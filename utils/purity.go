@@ -11,6 +11,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"sort"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -32,6 +33,23 @@ const (
 	PurityFileName  = "pure" // proxies/pure
 )
 
+// PurityTTL 纯净度缓存有效期。
+// 与地理位置不同，纯净度会随滥用举报、名单更新、IP 重新分配而变化，
+// 因此必须过期重测，不能像 geo_cache 那样长期缓存。
+// 可用环境变量 PURITY_TTL_HOURS 覆盖，默认 6 小时。
+var PurityTTL = func() time.Duration {
+	if v := strings.TrimSpace(os.Getenv("PURITY_TTL_HOURS")); v != "" {
+		if h, err := strconv.ParseFloat(v, 64); err == nil && h > 0 {
+			return time.Duration(h * float64(time.Hour))
+		}
+	}
+	return 6 * time.Hour
+}()
+
+func purityFresh(r purityResult, now time.Time) bool {
+	return r.CheckedAt > 0 && now.Sub(time.Unix(r.CheckedAt, 0)) < PurityTTL
+}
+
 // purityResult 单个出口 IP 的纯净度结果（同时用于缓存）
 type purityResult struct {
 	IP      string   `json:"ip"`
@@ -46,6 +64,8 @@ type purityResult struct {
 	Country string   `json:"country,omitempty"`
 	// Confirmed 为 false 表示深检源全部失败，本轮不做判定且不缓存
 	Confirmed bool `json:"confirmed"`
+	// CheckedAt 检测时间（Unix 秒）。纯净度是动态的，缓存需按 TTL 过期。
+	CheckedAt int64 `json:"checked_at"`
 }
 
 // 机房/云厂商关键词，补充 ip-api 未标记的情况
@@ -264,15 +284,21 @@ func AnalyzePurity(nodes []string, cachePath string, workers int) ([]string, map
 	}
 
 	cache := LoadPurityCache(cachePath)
+	now := time.Now()
 	var todo []string
+	stale := 0
 	for ip := range ipSet {
-		if _, ok := cache[ip]; !ok {
+		if r, ok := cache[ip]; !ok {
+			todo = append(todo, ip)
+		} else if !purityFresh(r, now) {
+			stale++
 			todo = append(todo, ip)
 		}
 	}
 	sort.Strings(todo)
 	if !Quiet {
-		fmt.Printf(ColorCyan+"[purity] 共 %d 个出口 IP，其中 %d 个需检测\n"+ColorReset, len(ipSet), len(todo))
+		fmt.Printf(ColorCyan+"[purity] 共 %d 个出口 IP，%d 个需检测（其中 %d 个缓存已超过 %s）\n"+ColorReset,
+			len(ipSet), len(todo), stale, PurityTTL)
 	}
 
 	if len(todo) > 0 {
@@ -314,6 +340,7 @@ func AnalyzePurity(nodes []string, cachePath string, workers int) ([]string, map
 		for ip, res := range results {
 			// 深检未完成的 IP 不缓存，下一轮重试
 			if res.Confirmed {
+				res.CheckedAt = now.Unix()
 				cache[ip] = res
 			}
 		}
@@ -324,7 +351,7 @@ func AnalyzePurity(nodes []string, cachePath string, workers int) ([]string, map
 
 	pureIPs := map[string]struct{}{}
 	for ip, r := range cache {
-		if r.Pure {
+		if r.Pure && purityFresh(r, time.Now()) {
 			pureIPs[ip] = struct{}{}
 		}
 	}
