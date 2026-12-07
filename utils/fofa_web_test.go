@@ -2,6 +2,7 @@ package utils
 
 import (
 	"encoding/json"
+	"strings"
 	"testing"
 )
 
@@ -71,6 +72,25 @@ func TestSanitizeFofaQuery(t *testing.T) {
 		got, changed := sanitizeFofaQuery(c.in)
 		if got != c.want || changed != c.changed {
 			t.Errorf("sanitize(%q) = (%q,%v), want (%q,%v)", c.in, got, changed, c.want, c.changed)
+		}
+	}
+}
+
+func TestFofaUsesAllConfigQueries(t *testing.T) {
+	c, err := LoadConfig("../config.example.toml")
+	if err != nil {
+		t.Skipf("找不到配置: %v", err)
+	}
+	if len(c.FOFA.QueryStrings) != 23 {
+		t.Errorf("配置中应有 23 条 FOFA 查询，实际 %d", len(c.FOFA.QueryStrings))
+	}
+	for _, q := range c.FOFA.QueryStrings {
+		clean, _ := sanitizeFofaQuery(q)
+		if clean == "" {
+			t.Errorf("清洗后为空: %s", q)
+		}
+		if strings.Contains(strings.ToLower(clean), "banner") {
+			t.Errorf("banner 未被移除: %s", clean)
 		}
 	}
 }

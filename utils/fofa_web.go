@@ -135,7 +135,7 @@ func GetProxiesFromFofaWeb(config FOFAConfig, req *scrapeRequester) (int, bool) 
 
 	maxPages := config.WebMaxPages
 	if maxPages <= 0 {
-		maxPages = 1
+		maxPages = 3
 	}
 	interval := config.WebInterval
 	if interval <= 0 {
@@ -148,11 +148,22 @@ func GetProxiesFromFofaWeb(config FOFAConfig, req *scrapeRequester) (int, bool) 
 	if pageSize > 100 {
 		pageSize = 100
 	}
+	retries := config.WebRetries
+	if retries <= 0 {
+		retries = 3
+	}
+	blockWait := config.WebBlockWait
+	if blockWait <= 0 {
+		blockWait = 15
+	}
 	gate := &fofaWebGate{interval: time.Duration(interval) * time.Second}
 
 	if req == nil {
-		req = newScrapeRequester(40)
+		// FOFA 对出口很敏感，用更大的纯净代理池轮换
+		req = newScrapeRequester(120)
 	}
+	// 整个 FOFA 阶段的总时限，避免重试拖垮采集
+	deadline := time.Now().Add(10 * time.Minute)
 
 	count := 0
 	blocked := 0
@@ -189,7 +200,11 @@ func GetProxiesFromFofaWeb(config FOFAConfig, req *scrapeRequester) (int, bool) 
 			var err error
 			var resp fofaResp
 			got := false
-			for attempt := 0; attempt < 2; attempt++ {
+			for attempt := 0; attempt <= retries; attempt++ {
+				if time.Now().After(deadline) {
+					abort = true
+					break
+				}
 				body, used, err = req.FetchUsed(u, "GET", "", 12, useProxy)
 				if err != nil {
 					break
@@ -198,15 +213,18 @@ func GetProxiesFromFofaWeb(config FOFAConfig, req *scrapeRequester) (int, bool) 
 					break
 				}
 				if resp.Code == -3000 {
-					// IP 被判定为爬虫：直连被禁则切代理，代理被禁则换下一个
 					if used == "" {
+						// 直连被禁：切代理，并退避等待新的出口
 						useProxy = true
 						proxyMiss++
+						if proxyMiss >= 8 {
+							abort = true
+							break
+						}
+						time.Sleep(time.Duration(blockWait) * time.Second)
 					} else {
+						// 该代理出口被禁：标记后立即换下一个，不额外等待
 						req.markBad(used)
-					}
-					if useProxy && proxyMiss >= 3 && used == "" {
-						abort = true
 					}
 					gate.wait()
 					continue
@@ -218,6 +236,7 @@ func GetProxiesFromFofaWeb(config FOFAConfig, req *scrapeRequester) (int, bool) 
 				if err == nil {
 					blocked++
 				}
+				// 本条被拒不再中止整体，继续下一条语法
 				break
 			}
 			if resp.Code != 0 {
