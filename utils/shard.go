@@ -98,6 +98,14 @@ func MergeShards(config Config, shardPaths []string, lastDataFile string) (int, 
 	if unresolved > 0 {
 		fmt.Printf(ColorYellow+"[geo] %d 个 IP 未能解析归属地，归入 %s\n"+ColorReset, unresolved, UnknownRegion)
 	}
+
+	// 高纯净出口单独输出到 proxies/pure
+	pure, purityStats := AnalyzePurity(all, PurityCacheFile, 8)
+	if err := WritePurityFile(pure, ProxyDataDir); err != nil {
+		fmt.Printf(ColorYellow+"[purity] 写入失败: %v\n"+ColorReset, err)
+	} else {
+		printPuritySummary(purityStats)
+	}
 	return len(all), nil
 }
 

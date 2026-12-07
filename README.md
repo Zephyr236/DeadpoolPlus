@@ -92,6 +92,30 @@ curl -O https://raw.githubusercontent.com/Zephyr236/DeadpoolPlus/main/lastData.t
 
 ---
 
+## 高纯净出口 IP
+
+除按国家/地区分类外，还会检测**出口 IP 纯净度**，把高纯净代理单独写入 `proxies/pure`。
+
+判定方法参考 [xykt/IPQuality](https://github.com/xykt/IPQuality) 与
+[zouchenzhen/proxy-audit](https://github.com/zouchenzhen/proxy-audit)，按成本分两层：
+
+| 层 | 来源 | 用途 |
+|---|---|---|
+| 粗筛 | `ip-api.com`（批量 100 条/请求，45 次/分） | 全部 IP 的 proxy / hosting / mobile 标记 |
+| 复核 | `ip2location.io` 的 `is_proxy`、`scamalytics.com` 的 Fraud Score | 只查粗筛通过的少数 IP |
+
+评分取多源最大值，与 proxy-audit 一致：
+
+```
+risk = max(ip-api 代理 85, ip-api 机房 60, ASN 机房特征 55,
+           ip2location 代理 80, scamalytics Fraud Score)
+```
+
+高纯净 = **非代理 ∧ 非机房 ∧ risk < 40**。复核源全部失败时不做判定、不写缓存，
+留给下一轮重试。缓存文件为 `purity_cache.json`。
+
+---
+
 ## 按国家/地区分类的代理文件
 
 `--collect-only` 采集完成后，程序会查询每个代理 IP 的归属地，把有效代理按国家/地区代码写入 `proxies/` 目录，并随 CI 一起提交到仓库。

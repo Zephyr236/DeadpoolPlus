@@ -36,6 +36,15 @@ func writeRegionFiles() {
 		fmt.Printf(utils.ColorYellow+"[geo] 有 %d 个批次查询失败，相关 IP 暂归入 %s，下轮会重试\n"+utils.ColorReset,
 			failed, utils.UnknownRegion)
 	}
+	// 高纯净出口单独输出到 proxies/pure
+	pure, purityStats := utils.AnalyzePurity(snapshot, utils.PurityCacheFile, 8)
+	if err := utils.WritePurityFile(pure, utils.ProxyDataDir); err != nil {
+		fmt.Printf(utils.ColorYellow+"[purity] 写入失败: %v\n"+utils.ColorReset, err)
+	} else {
+		fmt.Printf(utils.ColorGreen+"[purity] 高纯净出口：%d/%d 个 IP，%d/%d 个节点\n"+utils.ColorReset,
+			purityStats["pure_ips"], purityStats["total_ips"],
+			purityStats["pure_nodes"], purityStats["total_nodes"])
+	}
 	fmt.Printf(utils.ColorGreen+"地区分类完成，用时 %ds，文件位于 %s/\n"+utils.ColorReset,
 		int(time.Since(start).Seconds()), utils.ProxyDataDir)
 }
