@@ -233,7 +233,7 @@ func parseHTMLProxyRows(html string) []proxyTriple {
 
 // runScrape 按 pages 逐页抓取，workers 控制并发。
 // 为防止个别站点限速/挂起拖垮整个采集，加入两项保护：
-//   - 总时限 4 分钟，超时后停止提交新页；
+//   - 总时限 10 分钟，超时后停止提交新页（freeproxy.world 有 862 页）；
 //   - 连续失败达到 threshold 后熔断，不再继续请求。
 func runScrape(name string, pages, workers int, one func(page int) []proxyTriple) int {
 	var total, failed int64
@@ -255,7 +255,7 @@ func runScrape(name string, pages, workers int, one func(page int) []proxyTriple
 		close(pageCh)
 	}()
 
-	deadline := time.After(4 * time.Minute)
+	deadline := time.After(10 * time.Minute)
 	start := time.Now()
 	threshold := int64(workers * 10)
 	if threshold < 10 {
@@ -472,7 +472,7 @@ func ScrapeIPRoyal(req *scrapeRequester) int {
 // ---------------------------------------------------------------- freeproxy.world
 
 func ScrapeFreeProxyWorld(req *scrapeRequester) int {
-	return runScrape("freeproxy.world", 862, 4, func(page int) []proxyTriple {
+	return runScrape("freeproxy.world", 862, 6, func(page int) []proxyTriple {
 		url := fmt.Sprintf("https://www.freeproxy.world/?page=%d", page+1)
 		content, err := req.Fetch(url, "GET", "", 12, true)
 		if err != nil {
