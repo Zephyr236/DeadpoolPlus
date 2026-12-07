@@ -1,6 +1,9 @@
 package utils
 
-import "testing"
+import (
+	"strings"
+	"testing"
+)
 
 func TestParseFineProxyJSON(t *testing.T) {
 	SocksList = nil
@@ -67,4 +70,61 @@ func parseSchemeForTest(s string) string {
 		}
 	}
 	return ""
+}
+
+func TestProtocolHintFromURL(t *testing.T) {
+	cases := []struct {
+		url  string
+		want []string
+	}{
+		{"https://x/y/proxies/socks5.txt", []string{"socks5"}},
+		{"https://x/y/protocols/socks4.txt", []string{}},
+		{"https://x/y/proxies/http.txt", []string{"http"}},
+		{"https://x/y/protocols/https.txt", []string{"http", "https"}},
+		{"https://x/y/proxies/all.txt", nil},
+		{"https://x/y/all-proxies.txt", nil},
+		{"https://x/y/proxies.json", nil},
+	}
+	for _, c := range cases {
+		got := protocolHintFromURL(c.url)
+		if len(got) != len(c.want) {
+			t.Errorf("%s: got %v want %v", c.url, got, c.want)
+			continue
+		}
+		for i := range got {
+			if got[i] != c.want[i] {
+				t.Errorf("%s: got %v want %v", c.url, got, c.want)
+			}
+		}
+	}
+}
+
+func TestParseTextProxyListWithHint(t *testing.T) {
+	SocksList = nil
+	parseTextProxyList("1.2.3.4:1080\n5.6.7.8:8080\n", []string{"socks5"})
+	if len(SocksList) != 2 {
+		t.Errorf("socks5 提示应产出 2 条，实际 %d: %v", len(SocksList), SocksList)
+	}
+	for _, s := range SocksList {
+		if !strings.HasPrefix(s, "socks5://") {
+			t.Errorf("不应产出其他协议: %s", s)
+		}
+	}
+
+	SocksList = nil
+	parseTextProxyList("1.2.3.4:1080\n", nil)
+	if len(SocksList) != 3 {
+		t.Errorf("无提示应展开 3 条，实际 %d: %v", len(SocksList), SocksList)
+	}
+}
+
+func TestLoadExampleConfig(t *testing.T) {
+	const path = "../config.example.toml"
+	c, err := LoadConfig(path)
+	if err != nil {
+		t.Skipf("找不到 %s: %v", path, err)
+	}
+	if len(c.FOFA.ProxyListURLs) < 100 {
+		t.Errorf("代理列表源过少: %d", len(c.FOFA.ProxyListURLs))
+	}
 }

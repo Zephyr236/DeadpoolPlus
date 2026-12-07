@@ -11,6 +11,35 @@ import (
 // parseTextProxyList；JSON 源按 URL 特征分派到对应解析器。
 
 // parseProxySource 根据 URL 与内容自动选择解析方式，返回新增数量。
+// protocolHintFromURL 从文件名推断该列表的协议，避免把纯 IP:PORT 盲目
+// 展开成 3 种协议（会产生大量错误变体、浪费检测配额）。
+// 返回 nil 表示无提示，按默认三协议展开。
+func protocolHintFromURL(rawURL string) []string {
+	u, err := url.Parse(rawURL)
+	if err != nil {
+		return nil
+	}
+	base := strings.ToLower(u.Path)
+	if i := strings.LastIndex(base, "/"); i >= 0 {
+		base = base[i+1:]
+	}
+	base = strings.TrimSuffix(base, ".txt")
+	base = strings.TrimSuffix(base, ".csv")
+	switch {
+	case strings.Contains(base, "socks5"):
+		return []string{"socks5"}
+	case strings.Contains(base, "socks4"):
+		// 运行时没有 socks4 拨号器，直接跳过
+		return []string{}
+	case base == "https" || strings.Contains(base, "https-"):
+		// 列表里的 https 多为「支持 HTTPS 的 HTTP 代理」，两种都试
+		return []string{"http", "https"}
+	case base == "http" || strings.Contains(base, "http-"):
+		return []string{"http"}
+	}
+	return nil
+}
+
 func parseProxySource(rawURL, content string) int {
 	u, _ := url.Parse(rawURL)
 	host := ""
@@ -56,12 +85,16 @@ func parseProxySource(rawURL, content string) int {
 			return n
 		}
 	}
-	return parseTextProxyList(content)
+	return parseTextProxyList(content, protocolHintFromURL(rawURL))
 }
 
 // parseTextProxyList 解析每行一个代理的文本列表
-func parseTextProxyList(content string) int {
+func parseTextProxyList(content string, hint []string) int {
 	count := 0
+	variants := hint
+	if variants == nil {
+		variants = []string{"socks5", "http", "https"}
+	}
 	for _, line := range strings.Split(content, "\n") {
 		line = strings.TrimSpace(line)
 		if line == "" || strings.HasPrefix(line, "#") || strings.HasPrefix(line, ";") {
@@ -75,9 +108,9 @@ func parseTextProxyList(content string) int {
 			continue
 		}
 		if normalized, ok := normalizeProxy("http://" + line); ok {
-			// 无协议前缀：同一 IP:PORT 可能是任意协议，全部生成由检测筛选
+			// 无协议前缀：按文件名提示的协议生成；无提示时三种都试
 			_, addr := parseProxyURL(normalized)
-			for _, proto := range []string{"socks5", "http", "https"} {
+			for _, proto := range variants {
 				addSocks(proto + "://" + addr)
 			}
 			count++
